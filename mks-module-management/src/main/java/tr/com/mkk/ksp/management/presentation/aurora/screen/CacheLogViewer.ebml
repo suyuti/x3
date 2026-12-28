@@ -1,0 +1,364 @@
+<ebml language="tr" pid="CacheLogViewer.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Cache İ&#xe7;erik Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnbutton">
+                    <style>
+                        <p name="bounds">6,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlResult">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,155,1000,485</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlResult.tblResult">
+                        <style>
+                            <p name="bounds">69,9,855,465</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENTITY_NAME" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Entity Adı" type="TEXT_ADAPTER" visible="true" width="356">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="INSTANCE_NAME" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Instance Adı" type="TEXT_ADAPTER" visible="true" width="110">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REQUEST_DATE" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Talep Tarihi" type="TEXT_ADAPTER" visible="true" width="125">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="USER_CODE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Kullanıcı Kodu" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SHOW_OLD_CACHE_CONTENT" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="&#xd6;nceki Cache" type="BUTTON_ADAPTER" visible="true" width="60">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/Popup.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SHOW_NEW_CACHE_CONTENT" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="G&#xfc;ncel Cache" type="BUTTON_ADAPTER" visible="true" width="60">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/Popup.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OLD_CACHE_CONTENT" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="&#xd6;nceki Cache İ&#xe7;eriği" type="TEXT_ADAPTER" visible="false" width="30">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="NEW_CACHE_CONTENT" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="G&#xfc;ncel Cache İ&#xe7;eriği" type="TEXT_ADAPTER" visible="false" width="30">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlResult.rgCacheViewer">
+                        <style>
+                            <p name="bounds">615,5,105,35</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">255,255,255</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_CacheViewer</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabbedPane" id="Page.tabbedPaneQuery">
+                    <style>
+                        <p name="bounds">5,10,1000,110</p>
+                        <p name="comment">Log Sorgulama</p>
+                        <p name="focusable">true</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabPage" id="Page.tabbedPaneQuery.tabPageCacheContent">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">3,24,994,83</p>
+                            <p name="tabTitle">Cache İ&#xe7;erik Sorgulama</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageCacheContent.lblEntityName">
+                            <style>
+                                <p name="bounds">25,13,65,25</p>
+                                <p name="text">Sınıf Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.tabbedPaneQuery.tabPageCacheContent.cmbEntityName">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">119,13,170,25</p>
+                                <p name="comment">Entity Adı bilgisi zorunludur</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="mustEnter">true</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageCacheContent.lblInstanceAdı">
+                            <style>
+                                <p name="bounds">25,43,80,25</p>
+                                <p name="text">Sunucu Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tabbedPaneQuery.tabPageCacheContent.txtInstanceName">
+                            <style>
+                                <p name="bounds">119,43,170,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.tabbedPaneQuery.tabPageCacheContent.btnWriteContent">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">309,13,100,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Service.gif</p>
+                                <p name="text">Veri Yaz</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageCacheContent.lblMessageID">
+                            <style>
+                                <p name="bounds">523,13,55,25</p>
+                                <p name="text">Mesaj ID</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tabbedPaneQuery.tabPageCacheContent.txtMessageID">
+                            <style>
+                                <p name="bounds">595,13,135,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.tabbedPaneQuery.tabPageCacheContent.btnSorgula">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">735,13,110,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/search.gif</p>
+                                <p name="text">Sorgula</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabPage" id="Page.tabbedPaneQuery.tabPageLogContent">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">3,24,994,83</p>
+                            <p name="tabTitle">Log Sorgulama</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageLogContent.lblEntityName">
+                            <style>
+                                <p name="bounds">25,13,65,25</p>
+                                <p name="text">Sınıf Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.tabbedPaneQuery.tabPageLogContent.cmbEntityName">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">119,13,170,25</p>
+                                <p name="comment">Entity Adı bilgisi zorunludur</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="mustEnter">true</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageLogContent.lblInstanceAdı">
+                            <style>
+                                <p name="bounds">25,43,80,25</p>
+                                <p name="text">Sunucu Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tabbedPaneQuery.tabPageLogContent.txtInstanceName">
+                            <style>
+                                <p name="bounds">119,43,170,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tabbedPaneQuery.tabPageLogContent.lblTalepTarihi">
+                            <style>
+                                <p name="bounds">382,13,75,25</p>
+                                <p name="text">Talep Tarihi</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.tabbedPaneQuery.tabPageLogContent.dtRequestDate">
+                            <style>
+                                <p name="bounds">459,13,110,25</p>
+                                <p name="comment">Talep Tarihi bilgisi zorunludur</p>
+                                <p name="mustEnter">true</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.tabbedPaneQuery.tabPageLogContent.btnSorgula">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">629,13,110,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/search.gif</p>
+                                <p name="text">Sorgula</p>
+                            </style>
+                        </bean>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="cleanCache" type="action">
+                <rC s="MKK_MANAGEMENT_CACHE_CLEAN" status="0">
+                    <inputs>
+                        <p id="Page.tabbedPaneQuery.tabPageLogContent.cmbEntityName" m="getSelectedText" n="ENTITY_NAME"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="cleanPage" type="action">
+                <p id="Page.pnlResult.tblResult" m="cleanup"/>
+                <p id="Page.tabbedPaneQuery" m="cleanup"/>
+            </lC>
+            <lC ref="closePopup" type="action">
+                <p id="Page.pnlResult.rgCacheViewer" m="closePopup"/>
+            </lC>
+            <lC ref="getCacheContent" type="action">
+                <p id="Page.tabbedPaneQuery.tabPageCacheContent.txtMessageID" m="setMustEnter">true</p>
+                <p id="Page.tabbedPaneQuery.tabPageLogContent.cmbEntityName" m="setMustEnter">false</p>
+                <p id="Page.tabbedPaneQuery.tabPageLogContent.dtRequestDate" m="setMustEnter">false</p>
+                <var id="V_MESSAGE_ID">
+                    <comp id="Page.tabbedPaneQuery.tabPageCacheContent.txtMessageID" m="getText"/>
+                </var>
+                <ref>listCacheLog</ref>
+            </lC>
+            <lC ref="getCacheLog" type="action">
+                <var id="V_MESSAGE_ID"/>
+                <ref>listCacheLog</ref>
+            </lC>
+            <lC ref="listCacheLog" type="action">
+                <rC s="MKK_CACHE_LOG_INFO" status="0">
+                    <inputs>
+                        <p id="Page.tabbedPaneQuery.tabPageLogContent.cmbEntityName" m="getSelectedText" n="ENTITY_NAME"/>
+                        <p id="Page.tabbedPaneQuery.tabPageLogContent.txtInstanceName" m="getText" n="INSTANCE_NAME"/>
+                        <p id="Page.tabbedPaneQuery.tabPageLogContent.dtRequestDate" m="getText" n="REQUEST_DATE"/>
+                        <var id="V_MESSAGE_ID" n="MESSAGE_ID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlResult.tblResult" m="getName" n="CACHE_UPDATE_LOG_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="onLoad" type="action">
+                <p id="Page.rgnbutton.Page.btnIptal" m="setVisible">false</p>
+                <rC s="MKK_MANAGEMENT_GET_CACHE_CONFIG_COMBO" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.tabbedPaneQuery.tabPageLogContent.cmbEntityName" m="getSelectedText" n="CACHE_CONFIG"/>
+                        <p id="Page.tabbedPaneQuery.tabPageCacheContent.cmbEntityName" m="getSelectedText" n="CACHE_CONFIG"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgnbutton.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnbutton.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgnbutton.Page.btnSil" m="setVisible">false</p>
+            </lC>
+            <lC ref="showNewCacheContent" type="action">
+                <p id="Page.pnlResult.rgCacheViewer.Page.cacheContentResult" m="setText">
+                    <table col="NEW_CACHE_CONTENT" id="Page.pnlResult.tblResult"/>
+                </p>
+                <p id="Page.pnlResult.rgCacheViewer" m="showPopup"/>
+            </lC>
+            <lC ref="showOldCacheContent" type="action">
+                <p id="Page.pnlResult.rgCacheViewer.Page.cacheContentResult" m="setText">
+                    <table col="OLD_CACHE_CONTENT" id="Page.pnlResult.tblResult"/>
+                </p>
+                <p id="Page.pnlResult.rgCacheViewer" m="showPopup"/>
+            </lC>
+            <lC ref="writeCacheContent" type="action">
+                <rC s="MKK_MANAGEMENT_WRITE_CACHE_CONTENT" status="0">
+                    <inputs>
+                        <p id="Page.tabbedPaneQuery.tabPageCacheContent.cmbEntityName" m="getSelectedText" n="ENTITY_NAME"/>
+                        <p id="Page.tabbedPaneQuery.tabPageCacheContent.txtInstanceName" m="getText" n="INSTANCE_NAME"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tabbedPaneQuery.tabPageCacheContent.txtMessageID" m="getText" n="MESSAGE_ID"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>onLoad</ref>
+            </lC>
+            <lC id="Page.rgnbutton.Page.btnSil" n="actionPerformed" type="event">
+                <ref>cleanCache</ref>
+            </lC>
+            <lC id="Page.rgnbutton.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>cleanPage</ref>
+            </lC>
+            <lC id="Page.tabbedPaneQuery.tabPageLogContent.btnSorgula" n="actionPerformed" type="event">
+                <ref>getCacheLog</ref>
+            </lC>
+            <lC id="Page.pnlResult.tblResult.SHOW_OLD_CACHE_CONTENT" n="actionPerformed" type="event">
+                <ref>showOldCacheContent</ref>
+            </lC>
+            <lC id="Page.pnlResult.tblResult.SHOW_NEW_CACHE_CONTENT" n="actionPerformed" type="event">
+                <ref>showNewCacheContent</ref>
+            </lC>
+            <lC id="Page.pnlResult.rgCacheViewer.Page.btnClose" n="actionPerformed" type="event">
+                <ref>closePopup</ref>
+            </lC>
+            <lC id="Page.tabbedPaneQuery.tabPageCacheContent.btnWriteContent" n="actionPerformed" type="event">
+                <ref>writeCacheContent</ref>
+            </lC>
+            <lC id="Page.tabbedPaneQuery.tabPageCacheContent.btnSorgula" n="actionPerformed" type="event">
+                <ref>getCacheContent</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="V_BATCH_TEST"/>
+        <var id="V_CACHE_CONSISTENT"/>
+        <var id="V_SHOW_DETAIL"/>
+        <var id="V_MESSAGE_ID"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

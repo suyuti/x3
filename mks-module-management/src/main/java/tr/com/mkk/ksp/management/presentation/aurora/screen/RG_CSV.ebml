@@ -1,0 +1,198 @@
+<ebml language="tr" pid="RG_CSV.ebml" size="1000x620" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1000,620</p>
+                    <p name="resizeable">false</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">0,0,1000,620</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblDosya">
+                        <style>
+                            <p name="bounds">15,60,160,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Aktarılacak CSV Dosyası</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSFilePicker" id="Page.pnlMain.fpCSVFile">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="binary">true</p>
+                            <p name="bounds">185,60,363,25</p>
+                            <p name="createFolders">false</p>
+                            <p name="dialogType">0</p>
+                            <p name="fileSizeLimit">0</p>
+                            <p name="focusable">true</p>
+                            <p name="initialDirectory">c:\</p>
+                            <p name="saveOverride">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblError">
+                        <style>
+                            <p name="bounds">20,110,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hatalar</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.pnlMain.txpError">
+                        <style>
+                            <p name="bounds">10,125,974,480</p>
+                            <p name="enabled">true</p>
+                            <p name="focusable">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.pnlMain.txpCSV">
+                        <style>
+                            <p name="bounds">610,100,252,30</p>
+                            <p name="editable">false</p>
+                            <p name="enabled">true</p>
+                            <p name="focusable">true</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblDurum">
+                        <style>
+                            <p name="bounds">10,100,201,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Y&#xfc;kleme / İşleme Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.pnlMain.StringUtil">
+                        <style>
+                            <p name="bounds">795,35,30,30</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSFileSystem" id="Page.pnlMain.FileUtil">		
+                        <style>		
+                            <p name="bounds">765,35,30,30</p>		
+                        </style>		
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblMsgFunction">
+                        <style>
+                            <p name="bounds">15,20,72,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj İşlevi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.cmMsgFunction">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">185,20,235,25</p>
+                            <p name="comment">&#xdc;ye T&#xfc;r&#xfc; alanı zorunludur</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="sorted">true</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSShell" id="Page.pnlMain.jcsShell">
+                        <style>
+                            <p name="bounds">190,190,1,1</p>
+	                        <p name="visible">false</p>                        
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page.pnlMain.fpCSVFile_fileSelected" type="action">
+                <var id="VAR_FILE_IS_COMPRESSED">
+                    <rule id="R_FILE_COMPRESSED"/>
+                </var>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <rC s="MKK_COMMON_GET_CSV_MSG_FUNCTIONS_AS_COMBO" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlMain.cmMsgFunction" m="getSelectedText" n="CSV_MSG_FUNCTIONS"/>
+                    </outputs>
+                </rC>
+                <rC s="MKK_COMMON_GET_GENERAL_PARAM" status="0">
+                    <inputs>
+                        <var id="FILE_SIZE_LIMIT_PARAM_KEY" n="GENERAL_PARAM_KEY"/>
+                        <var id="FILE_SIZE_LIMIT_DEFAULT_VALUE" n="DEFAULT_VALUE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="FILE_SIZE_LIMIT_PARAM_VALUE" n="VALUE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlMain.fpCSVFile" m="setFileSizeLimit">
+                    <var id="FILE_SIZE_LIMIT_PARAM_VALUE"/>
+                </p>
+            </lC>
+            <lC ref="validate" type="action"/>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlMain.fpCSVFile" n="fileSelected" type="event">
+                <ref>Page.pnlMain.fpCSVFile_fileSelected</ref>
+            </lC>
+            <lC id="Page.pnlMain.cmMsgFunction" n="itemStateChanged" type="event">
+            	<ref>Page.pnlMain.cmMsgFunction_itemStateChanged</ref>
+            </lC>
+            <lC ref="SHOW_CONTINUE_ON_MKS4" rule="CONTINUE_ON_MKS4" type="action"/>            
+            <lC ref="Page.pnlMain.cmMsgFunction_itemStateChanged" type="action">
+            	<rC s="CHECK_CSV_FOR_MKS4_AND_GET_URL" status="0">
+                    <inputs>
+						<p id="Page.pnlMain.cmMsgFunction" m="getSelectedValue" n="CSV_MSG_FUNCTION_OID"/>
+                    </inputs>
+                    <outputs>
+                    	<var id="OPEN_ON_MKS4" n="OPEN_ON_MKS4"/>
+                    	<var id="CSV_MKS4_URL" n="CSV_MKS4_URL"/>
+                    </outputs>
+                </rC>
+            	<rC rule="R_OPEN_ON_MKS4" s="MKK_SESSION_GET_MKS4_URL" status="0">
+                    <inputs>
+                    	<var id="CSV_MKS4_URL" n="PAGE_NAME"/>
+                    </inputs>
+                    <outputs>
+                    	<var id="MKS4_URL" n="URL"/>
+                    </outputs>
+                </rC>
+                <p rule="R_OPEN_ON_MKS4" id="Page.pnlMain.jcsShell" m="openBrowser"><var id="MKS4_URL"/></p>
+                <ref rule="R_OPEN_ON_MKS4">SHOW_CONTINUE_ON_MKS4</ref>
+			</lC>
+        </events>
+    </interface>
+    <data>
+        <var id="FileName"/>
+        <var id="VAR_EXT_RAR">rar</var>
+        <var id="VAR_EXT_ZIP">zip</var>
+        <var id="VAR_FILE_IS_COMPRESSED"/>
+        <var id="VAR_EXT"/>
+        <var id="FILE_SIZE_LIMIT_DEFAULT_VALUE">2</var>
+        <var id="FILE_SIZE_LIMIT_PARAM_KEY">CSV_MAX_INBAG_SIZE_MB</var>
+        <var id="FILE_SIZE_LIMIT_PARAM_VALUE"/>
+        <var id="MKS4_URL"/>
+        <var id="MKS4_PAGE_NAME">CSV</var>
+        <var id="OPEN_ON_MKS4" />
+        <var id="CSV_MKS4_URL" />
+    </data>
+    <ruleset>
+        <message id="M_FILE_NOT_SELECTED_MESSAGE" messageType="INFO" title="L&#xfc;tfen CSV Dosyasını se&#xe7;iniz" type="OK">L&#xfc;tfen CSV Dosyasını se&#xe7;iniz</message>
+        <message id="CONTINUE_ON_MKS4" messageType="WARNING" title="Lütfen MKS4 uygulamasına gidiniz." type="OK">Lütfen işleminize MKS4 uygulamasından devam ediniz.</message>
+        <rule id="R_FILE_SELECTED" op="NE" source="comp:Page.pnlMain.fpCSVFile" sourceMethod="getFileName" target="const:"/>
+        <rule id="R_MSG_FUNCTION_NOT_SELECTED" op="ISEMPTY" source="comp:Page.pnlMain.cmMsgFunction" sourceMethod="getSelectedText"/>
+        <rule id="R_RAR_FILE" op="EQ" source="comp:Page.pnlMain.fpCSVFile" sourceMethod="getFileExtension" target="var:VAR_EXT_RAR"/>
+        <rule id="R_ZIP_FILE" op="EQ" source="comp:Page.pnlMain.fpCSVFile" sourceMethod="getFileExtension" target="var:VAR_EXT_ZIP"/>
+        <rule id="R_ENABLE_LOAD_BTN"> R_FILE_SELECTED AND ! R_MSG_FUNCTION_NOT_SELECTED </rule>
+        <rule id="R_FILE_COMPRESSED"> R_ZIP_FILE </rule>
+        <rule id="R_OPEN_ON_MKS4"  op="EQ" source="var:OPEN_ON_MKS4" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,157 @@
+<ebml language="tr" pid="EM24.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">EM24 EMKT Şube Kodu Tanımlama G&#xfc;ncelleme Silme Onay İptal Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.JCSPanel22533">
+                    <style>
+                        <p name="bounds">5,20,1000,645</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.JCSPanel22533.tblDetay">
+                        <style>
+                            <p name="bounds">9,12,975,625</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECT" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="FUNC_TYPE" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="İşlem T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="150">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BRANCH_CODE" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Şube Kodu" type="TEXT_ADAPTER" visible="true" width="200">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BRANCH_DESC" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Şube Adı" type="TEXT_ADAPTER" visible="true" width="375">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BR_CITY_CODE" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Şube İl Kodu" type="TEXT_ADAPTER" visible="true" width="180">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="IPTAL" type="action">
+                <var id="PROCESS_TYPE">IP</var>
+                <rC s="MKK_EM24_PROCESS_APPCANC_EMKT_BRANCH_ENTRY" status="0">
+                    <inputs>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.JCSPanel22533.tblDetay" m="getName" n="BRANCH_LIST"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="ONAY" type="action">
+                <var id="PROCESS_TYPE">ON</var>
+                <rC s="MKK_EM24_PROCESS_APPCANC_EMKT_BRANCH_ENTRY" status="0">
+                    <inputs>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.JCSPanel22533.tblDetay" m="getName" n="BRANCH_LIST"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setText">Onay</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">true</p>
+                <rC s="MKK_EM24_GET_EMKT_BRANCH_ENTRY_LIST" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.JCSPanel22533.tblDetay" m="getName" n="BRANCH_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ONAY</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>IPTAL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="PROCESS_TYPE"/>
+        <d id="Page.JCSPanel22533.tblDetay">
+            <d id="FUNC_TYPE">
+                <data n="E">Ekleme</data>
+                <data n="D">D&#xfc;zeltme</data>
+                <data n="S">Silme</data>
+            </d>
+        </d>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

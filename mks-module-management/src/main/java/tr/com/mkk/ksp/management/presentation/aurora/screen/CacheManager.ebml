@@ -1,0 +1,424 @@
+<ebml language="tr" pid="CacheManager.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Cache Manager</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButton">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnCacheReset">
+                    <style>
+                        <p name="background">236,233,216</p>
+                        <p name="bounds">15,610,175,35</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Yenile</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblCacheList">
+                    <style>
+                        <p name="bounds">10,100,1000,480</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_NAME" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Cache Listesi" type="TEXT_ADAPTER" visible="true" width="175">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CLASS_NAME" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Class Adı" type="TEXT_ADAPTER" visible="true" width="400">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_TYPE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Cache Type" type="COMBO_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_LOAD_TYPE" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Load Type" type="COMBO_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_LOAD_TIME" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Load Time" type="COMBO_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_TTL" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="TTL" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_TIMEUNIT" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="TimeUnit" type="COMBO_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_INVALIDATE" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Cache Invalidate" type="CHECKBOX_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.jcsPanel">
+                    <style>
+                        <p name="bounds">260,35,465,55</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.jcsPanel.mksCache">
+                        <style>
+                            <p name="bounds">35,15,120,20</p>
+                            <p name="focusable">true</p>
+                            <p name="selected">true</p>
+                            <p name="text">MKS Cache</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.jcsPanel.auroraCache">
+                        <style>
+                            <p name="bounds">155,15,140,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">AURORA Cache</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.jcsPanel.batchReset">
+                        <style>
+                            <p name="bounds">305,15,145,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Periyodik İşlemler</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnAllCacheReset">
+                    <style>
+                        <p name="background">236,233,216</p>
+                        <p name="bounds">215,610,175,35</p>
+                        <p name="focusable">true</p>
+                        <p name="text">T&#xfc;m&#xfc;n&#xfc; Yenile</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnAllBatchReset">
+                    <style>
+                        <p name="background">236,233,216</p>
+                        <p name="bounds">320,265,355,35</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Periyodik İşlemleri Yeniden Y&#xfc;kle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblCacheListAurora">
+                    <style>
+                        <p name="bounds">10,100,1000,480</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CACHE_NAME" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Cache Listesi" type="TEXT_ADAPTER" visible="true" width="930">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnInitHazelcast">
+                    <style>
+                        <p name="background">236,233,216</p>
+                        <p name="bounds">805,610,200,35</p>
+                        <p name="focusable">true</p>
+                        <p name="foreground">255,0,0</p>
+                        <p name="text">Hazelcast Yeniden Başlat</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.cmbHazelcastGroups">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">658,615,130,25</p>
+                        <p name="directNavigation">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reverseNavigation">false</p>
+                        <p name="searchKeyDelay">700</p>
+                        <p name="useCommonSeparator">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblHazelcastGroups">
+                    <style>
+                        <p name="bounds">540,615,110,25</p>
+                        <p name="text">Hazelcast Grupları</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="BATCH_RESET" type="action">
+                <rC s="MKK_BATCH_RESET_BATCH" status="0">
+                    <inputs/>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="CACHE_TYPE" type="action">
+                <var id="CACHE_TYPE" rule="isMksCache">1</var>
+                <var id="CACHE_TYPE" rule="isAuroraCache">2</var>
+                <p id="Page.tblCacheList" m="setVisible" rule="isMksCache">true</p>
+                <p id="Page.tblCacheList" m="setVisible" rule="!isMksCache">false</p>
+                <p id="Page.tblCacheListAurora" m="setVisible" rule="isAuroraCache">true</p>
+                <p id="Page.tblCacheListAurora" m="setVisible" rule="!isAuroraCache">false</p>
+            </lC>
+            <lC ref="initHazelcast" type="action">
+                <rC rule="INIT_HAZELCAST_MESSAGE" s="MKK_MANAGEMENT_CACHE_RESET" status="0">
+                    <inputs>
+                        <var id="VAR_TRUE" n="INIT_HAZELCAST"/>
+                        <p id="Page.cmbHazelcastGroups" m="getSelectedText" n="GROUP_NAME"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="loadCaches" type="action">
+                <ref>CACHE_TYPE</ref>
+                <rC rule="isMksCache" s="MKK_MANAGEMENT_LOAD_CACHES" status="0">
+                    <inputs>
+                        <var id="CACHE_TYPE" n="CACHE_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblCacheList" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+                <rC rule="isAuroraCache" s="MKK_MANAGEMENT_LOAD_CACHES" status="0">
+                    <inputs>
+                        <var id="CACHE_TYPE" n="CACHE_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblCacheListAurora" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <ref>loadCaches</ref>
+                <ref>setBatchResetVisibilityFalse</ref>
+                <rC s="MKK_MANAGEMENT_GET_HAZELCAST_GROUP_NAMES" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.cmbHazelcastGroups" m="getSelectedText" n="GROUP_NAMES"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgnButton.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButton.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButton.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButton.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.cmbHazelcastGroups" m="setSelectedIndex">0</p>
+            </lC>
+            <lC ref="resetAllCache" rule="areYouSure" type="action">
+                <ref>CACHE_TYPE</ref>
+                <rC s="MKK_MANAGEMENT_CACHE_RESET" status="0">
+                    <inputs>
+                        <p id="Page.tblCacheList" m="getName" n="CACHE_CLASS_NAME"/>
+                        <var id="CACHE_TYPE" n="CACHE_TYPE"/>
+                        <var id="CACHE_TYPE" n="IS_ALL_CACHE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="resetCache" type="action">
+                <ref>CACHE_TYPE</ref>
+                <rC rule="isMksCache" s="MKK_MANAGEMENT_CACHE_RESET" status="0">
+                    <inputs>
+                        <p id="Page.tblCacheList" m="getName" n="CACHE_CLASS_NAME"/>
+                        <var id="CACHE_TYPE" n="CACHE_TYPE"/>
+                        <p id="Page.cmbHazelcastGroups" m="getSelectedText" n="GROUP_NAME"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+                <rC rule="isAuroraCache" s="MKK_MANAGEMENT_CACHE_RESET" status="0">
+                    <inputs>
+                        <p id="Page.tblCacheListAurora" m="getName" n="CACHE_CLASS_NAME"/>
+                        <var id="CACHE_TYPE" n="CACHE_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="setBatchResetVisibilityFalse" type="action">
+                <p id="Page.btnAllBatchReset" m="setVisible">false</p>
+                <p id="Page.btnCacheReset" m="setVisible">true</p>
+                <p id="Page.btnAllCacheReset" m="setVisible">true</p>
+                <p id="Page.tblCacheList" m="setVisible">true</p>
+                <p id="Page.tblCacheListAurora" m="setVisible">true</p>
+            </lC>
+            <lC ref="setBatchResetVisibilityTrue" type="action">
+                <p id="Page.btnAllBatchReset" m="setVisible">true</p>
+                <p id="Page.btnCacheReset" m="setVisible">false</p>
+                <p id="Page.btnAllCacheReset" m="setVisible">false</p>
+                <p id="Page.tblCacheList" m="setVisible">false</p>
+                <p id="Page.tblCacheListAurora" m="setVisible">false</p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.btnCacheReset" n="actionPerformed" type="event">
+                <ref>resetCache</ref>
+            </lC>
+            <lC id="Page.jcsPanel.mksCache" n="itemStateSelected" type="event">
+                <ref>loadCaches</ref>
+            </lC>
+            <lC id="Page.jcsPanel.auroraCache" n="itemStateSelected" type="event">
+                <ref>loadCaches</ref>
+            </lC>
+            <lC id="Page.btnAllCacheReset" n="actionPerformed" type="event">
+                <ref>resetAllCache</ref>
+            </lC>
+            <lC id="Page.btnAllBatchReset" n="actionPerformed" type="event">
+                <ref rule="QUARTZ_RESET_BATCH">BATCH_RESET</ref>
+            </lC>
+            <lC id="Page.jcsPanel.batchReset" n="itemStateSelected" type="event">
+                <ref>setBatchResetVisibilityTrue</ref>
+            </lC>
+            <lC id="Page.jcsPanel.batchReset" n="itemStateUnSelected" type="event">
+                <ref>setBatchResetVisibilityFalse</ref>
+            </lC>
+            <lC id="Page.rgnButton.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.btnInitHazelcast" n="actionPerformed" type="event">
+                <ref>initHazelcast</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="areYouSureMsg">T&#xfc;m&#xfc;n&#xfc; yenilemek istediğinizden emin misiniz?</var>
+        <var id="CACHE_TYPE"/>
+        <var id="VAR_MESSAGE"/>
+        <var id="VAR_TRUE">1</var>
+        <d id="Page.tblCacheList">
+            <d id="CACHE_TYPE">
+                <data n="MAP">MAP</data>
+                <data n="HAZELCAST">HAZELCAST</data>
+            </d>
+        </d>
+        <d id="Page.tblCacheList">
+            <d id="CACHE_LOAD_TYPE">
+                <data n="WHOLE">WHOLE</data>
+                <data n="PARTIAL">PARTIAL</data>
+            </d>
+        </d>
+        <d id="Page.tblCacheList">
+            <d id="CACHE_LOAD_TIME">
+                <data n="MKS_START_UP">MKS_START_UP</data>
+                <data n="ON_DEMAND">ON_DEMAND</data>
+            </d>
+        </d>
+        <d id="Page.tblCacheList">
+            <d id="CACHE_TIMEUNIT">
+                <data n="DAYS">DAYS</data>
+                <data n="HOURS">HOURS</data>
+                <data n="MINUTES">MINUTES</data>
+                <data n="SECONDS">SECONDS</data>
+                <data n="MILLISECONDS">MILLISECONDS</data>
+                <data n="MICROSECONDS">MICROSECONDS</data>
+                <data n="NANOSECONDS">NANOSECONDS</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <message id="areYouSure" messageType="WARNING" title="Uyarı" type="YES_NO">
+            <var id="areYouSureMsg"/>
+        </message>
+        <message id="INIT_HAZELCAST_MESSAGE" messageType="INFO" title="Uyarı" type="YES_NO">Ge&#xe7;ici olarak hazelcast cachelerine erişim kapanacak ve t&#xfc;m MKS cacheleri yenilecektir. Onaylıyor musunuz?</message>
+        <message id="QUARTZ_RESET_BATCH" messageType="WARNING" title="Quartz Reset Batch" type="YES_NO">T&#xfc;m &#xe7;alışan periyodik işlemler bitirilip kapatıldıktan sonra sistem yeniden y&#xfc;klenecektir. Ger&#xe7;ekten bu işlemi yapmak istiyor musunuz?</message>
+        <rule id="isAuroraCache" op="EQ" source="comp:Page.jcsPanel.auroraCache" sourceMethod="isSelected" target="const:true"/>
+        <rule id="isBatchReset" op="EQ" source="comp:Page.jcsPanel.batchReset" sourceMethod="isSelected" target="const:true"/>
+        <rule id="isMksCache" op="EQ" source="comp:Page.jcsPanel.mksCache" sourceMethod="isSelected" target="const:true"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

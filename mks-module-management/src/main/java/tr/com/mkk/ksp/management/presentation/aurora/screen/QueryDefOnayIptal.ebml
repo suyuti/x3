@@ -1,0 +1,448 @@
+<ebml language="tr" pid="QueryDefOnayIptal.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">SORGU TANIMLAMA ONAY / İPTAL</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDef">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,40,1000,610</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDef.lblSql">
+                        <style>
+                            <p name="bounds">110,410,105,25</p>
+                            <p name="text">SORGU İFADESİ</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.pnlDef.txtSqlQuery">
+                        <style>
+                            <p name="bounds">80,435,820,155</p>
+                            <p name="enabled">true</p>
+                            <p name="focusable">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDef.pnlListe">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">55,10,870,205</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDef.pnlListe.lblName">
+                            <style>
+                                <p name="bounds">54,90,115,25</p>
+                                <p name="text">SORGU ADI</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDef.pnlListe.txtName">
+                            <style>
+                                <p name="bounds">174,90,565,25</p>
+                                <p name="limit">100</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDef.pnlListe.ppRef">
+                            <style>
+                                <p name="bounds">174,55,125,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="letterCase">UpperCase</p>
+                                <p name="limit">15</p>
+                                <p name="minCharCount">0</p>
+                                <p name="popup">PP_QUERY_DEF</p>
+                                <p name="inputs">Page.pnlDef.pnlListe.ppRef~Page.pnlDef.pnlListe.ppRef.Page.txtSqlRef$Page.pnlDef.pnlListe.txtName~Page.pnlDef.pnlListe.ppRef.Page.txtSqlName$STATUS_GR~Page.pnlDef.pnlListe.ppRef.Page.txtOpStat1$STATUS_GN~Page.pnlDef.pnlListe.ppRef.Page.txtOpStat2$</p>
+                                <p name="outputs">Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.SQL_REF~Page.pnlDef.pnlListe.ppRef$Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.SQL_NAME~Page.pnlDef.pnlListe.txtName$Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.MSG_TYPE~Page.pnlDef.pnlListe.ppMsgType$Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.OID~Page.pnlDef.pnlListe.txtDefOid$Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.MSG_FUNCTION~MSG_FUNC$Page.pnlDef.pnlListe.ppRef.Page.DefaultTable.MSG_TYPE~MSG_TYPE$</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDef.pnlListe.lblRef">
+                            <style>
+                                <p name="bounds">54,55,115,25</p>
+                                <p name="text">SORGU REFERANSI</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDef.pnlListe.lblMsgType">
+                            <style>
+                                <p name="bounds">54,125,95,25</p>
+                                <p name="text">MESAJ TİPİ</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDef.pnlListe.lblMsgFunc">
+                            <style>
+                                <p name="bounds">54,160,125,25</p>
+                                <p name="text">MESAJ FONKSİYONU</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlDef.pnlListe.ppMsgFunc">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">174,160,565,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDef.pnlListe.ppMsgType">
+                            <style>
+                                <p name="bounds">174,125,125,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="minCharCount">0</p>
+                                <p name="popup">PP_MESSAGE_TYPE</p>
+                                <p name="inputs">Page.pnlDef.pnlListe.ppMsgType~Page.pnlDef.pnlListe.ppMsgType.Page.txtMesajTipi$</p>
+                                <p name="outputs">Page.pnlDef.pnlListe.ppMsgType.Page.DefaultTable.CODE~Page.pnlDef.pnlListe.ppMsgType$Page.pnlDef.pnlListe.ppMsgType.Page.DefaultTable.DESC~Page.pnlDef.pnlListe.txtMsgType$</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDef.pnlListe.txtMsgType">
+                            <style>
+                                <p name="bounds">309,125,430,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDef.pnlListe.txtDefOid">
+                            <style>
+                                <p name="bounds">306,14,110,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDef.pnlListe.pnlSel">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">253,10,365,35</p>
+                            </style>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlDef.pnlListe.pnlSel.rbOnay">
+                                <style>
+                                    <p name="background">224,224,224</p>
+                                    <p name="bounds">77,5,60,25</p>
+                                    <p name="focusable">true</p>
+                                    <p name="text">ONAY</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlDef.pnlListe.pnlSel.rbIptal">
+                                <style>
+                                    <p name="background">224,224,224</p>
+                                    <p name="bounds">232,5,70,25</p>
+                                    <p name="focusable">true</p>
+                                    <p name="text">İPTAL</p>
+                                </style>
+                            </bean>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlDef.pnlListe.btnListele">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">390,55,110,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">LİSTELE</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDef.pnlListe.ppRef2">
+                            <style>
+                                <p name="bounds">174,55,125,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="minCharCount">0</p>
+                                <p name="popup">PP_QUERY_DEF</p>
+                                <p name="visible">false</p>
+                                <p name="inputs">Page.pnlDef.pnlListe.ppRef2~Page.pnlDef.pnlListe.ppRef2.Page.txtSqlRef$Page.pnlDef.pnlListe.txtName~Page.pnlDef.pnlListe.ppRef2.Page.txtSqlName$STATUS_GR~Page.pnlDef.pnlListe.ppRef2.Page.txtOpStat1$STATUS_ON~Page.pnlDef.pnlListe.ppRef2.Page.txtOpStat2$STATUS_GN~Page.pnlDef.pnlListe.ppRef2.Page.txtOpStat3$Page.pnlDef.pnlListe.ppMsgType~Page.pnlDef.pnlListe.ppRef2.Page.ppMsgType$Page.pnlDef.pnlListe.ppMsgFunc~MSG_FUNCTION$</p>
+                                <p name="outputs">Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.SQL_NAME~Page.pnlDef.pnlListe.txtName$Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.MSG_TYPE~Page.pnlDef.pnlListe.ppMsgType$Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.MSG_FUNCTION~MSG_FUNC$Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.OID~Page.pnlDef.pnlListe.txtDefOid$Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.MSG_TYPE~MSG_TYPE$Page.pnlDef.pnlListe.ppRef2.Page.DefaultTable.SQL_REF~Page.pnlDef.pnlListe.ppRef2$</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlDef.tblData">
+                        <style>
+                            <p name="bounds">78,235,825,170</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">250</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OID" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECTION" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SQL_REF" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Sorgu Referansı" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SQL_NAME" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Sorgu Adı" type="TEXT_ADAPTER" visible="true" width="192">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OP_STAT" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Durum Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EXPECTED_RESULT" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Beklenen Sonu&#xe7;" type="TEXT_ADAPTER" visible="true" width="369">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SQL_QUERY" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="SQL" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GET_MSG_TYPE_RELATED_MSG_FUNCTIONS" type="action">
+                <rC s="MKK_MANAGEMENT_GET_MESSAGE_PURPOSES" status="0">
+                    <inputs>
+                        <p id="Page.pnlDef.pnlListe.ppMsgType" m="getText" n="MSG_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="getSelectedText" n="FUNC_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GET_QUERY_DEFINITION" type="action">
+                <ref rule="!IS_MSG_TYPE_EMPTY">GET_MSG_TYPE_RELATED_MSG_FUNCTIONS</ref>
+                <p id="Page.pnlDef.pnlListe.ppMsgType" m="executeQuery" rule="!IS_MSG_TYPE_EMPTY"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="setSelectedText" rule="!IS_MSG_TYPE_EMPTY">
+                    <var id="MSG_FUNC"/>
+                </p>
+            </lC>
+            <lC ref="IPTAL" type="action">
+                <var id="COLUMN_SUM">
+                    <comp id="Page.pnlDef.tblData" m="sumColumn">
+                        <value>SELECTION</value>
+                    </comp>
+                </var>
+                <ref rule="IS_COLUMN_SUM_0">SELECTION_MESSAGE</ref>
+                <var id="PURPOSE" rule="!IS_COLUMN_SUM_0">IPTAL</var>
+                <rC rule="!IS_COLUMN_SUM_0" s="MKK_MANAGEMENT_QUERY_DEF_ONAY_IPTAL_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlDef.tblData" m="getName" n="QD_LIST"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="!IS_COLUMN_SUM_0">LISTELE</ref>
+            </lC>
+            <lC ref="IPTAL_SELECTION_actionPerformed" type="action">
+                <p id="Page.pnlDef.pnlListe.pnlSel.rbOnay" m="setSelected" rule="IS_IPTAL_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.pnlSel.rbOnay" m="setSelected" rule="!IS_IPTAL_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled" rule="IS_IPTAL_SELECTED">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="IS_IPTAL_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled" rule="!IS_IPTAL_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="!IS_IPTAL_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setVisible" rule="IS_IPTAL_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setVisible" rule="!IS_IPTAL_SELECTED">true</p>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setVisible" rule="IS_IPTAL_SELECTED">true</p>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setVisible" rule="!IS_IPTAL_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtName" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="clear"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="cleanup"/>
+                <p id="Page.pnlDef.pnlListe.txtMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtDefOid" m="setText"/>
+                <p id="Page.pnlDef.tblData" m="cleanup"/>
+            </lC>
+            <lC ref="LISTELE" type="action">
+                <var id="PURPOSE" rule="IS_ONAY_SELECTED">ONAY</var>
+                <var id="PURPOSE" rule="IS_IPTAL_SELECTED">IPTAL</var>
+                <rC s="MKK_MANAGEMENT_GET_QUERY_DEF_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlDef.pnlListe.ppRef" m="getText" n="SQL_REF"/>
+                        <p id="Page.pnlDef.pnlListe.txtName" m="getText" n="SQL_NAME"/>
+                        <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="getSelectedText" n="SQL_MSG_FUNC"/>
+                        <p id="Page.pnlDef.pnlListe.ppMsgType" m="getText" n="SQL_MSG_TYPE"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDef.tblData" m="getName" n="QD_LIST"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlDef.tblData" m="setMinimumRowCount">
+                    <comp id="Page.pnlDef.tblData" m="getActualRowCount"/>
+                </p>
+            </lC>
+            <lC ref="ONAY_SELECTION_actionPerformed" type="action">
+                <p id="Page.pnlDef.pnlListe.pnlSel.rbIptal" m="setSelected" rule="IS_ONAY_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.pnlSel.rbIptal" m="setSelected" rule="!IS_ONAY_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled" rule="IS_ONAY_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="!IS_ONAY_SELECTED">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="IS_ONAY_SELECTED">false</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled" rule="!IS_ONAY_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setVisible" rule="IS_ONAY_SELECTED">true</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setVisible" rule="!IS_ONAY_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setVisible" rule="IS_ONAY_SELECTED">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setVisible" rule="!IS_ONAY_SELECTED">true</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtName" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="clear"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="cleanup"/>
+                <p id="Page.pnlDef.pnlListe.txtMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtDefOid" m="setText"/>
+                <p id="Page.pnlDef.tblData" m="cleanup"/>
+            </lC>
+            <lC ref="ONAYLA" type="action">
+                <var id="COLUMN_SUM">
+                    <comp id="Page.pnlDef.tblData" m="sumColumn">
+                        <value>SELECTION</value>
+                    </comp>
+                </var>
+                <ref rule="IS_COLUMN_SUM_0">SELECTION_MESSAGE</ref>
+                <var id="PURPOSE" rule="!IS_COLUMN_SUM_0">ONAY</var>
+                <rC rule="!IS_COLUMN_SUM_0" s="MKK_MANAGEMENT_QUERY_DEF_ONAY_IPTAL_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlDef.tblData" m="getName" n="QD_LIST"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="!IS_COLUMN_SUM_0">LISTELE</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnYazdir" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSorgula" m="setEnabled">false</p>
+                <p id="Page.pnlDef.pnlListe.pnlSel.rbOnay" m="setSelected">true</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setVisible">true</p>
+            </lC>
+            <lC ref="ROW_SELECTED" type="action">
+                <p id="Page.pnlDef.txtSqlQuery" m="setText">
+                    <comp id="Page.pnlDef.tblData" m="getValueAt">
+                        <comp id="Page.pnlDef.tblData" m="getSelectedRow"/>
+                        <value>SQL_QUERY</value>
+                    </comp>
+                </p>
+            </lC>
+            <lC ref="SELECTION_MESSAGE" rule="SELECTION_MESSAGE" type="action"/>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="clear"/>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setReadOnly">false</p>
+                <p id="Page.pnlDef.pnlListe.ppRef" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppRef2" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtName" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.txtMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgType" m="setText"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="clear"/>
+                <p id="Page.pnlDef.pnlListe.ppMsgFunc" m="cleanup"/>
+                <p id="Page.pnlDef.pnlListe" m="cleanup"/>
+                <p id="Page.pnlDef.tblData" m="cleanup"/>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.ppMsgType" n="actionPerformed" type="event">
+                <ref>GET_MSG_TYPE_RELATED_MSG_FUNCTIONS</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.ppRef" n="actionPerformed" type="event">
+                <ref>GET_QUERY_DEFINITION</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.pnlSel.rbOnay" n="actionPerformed" type="event">
+                <ref>ONAY_SELECTION_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.pnlSel.rbIptal" n="actionPerformed" type="event">
+                <ref>IPTAL_SELECTION_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.btnListele" n="actionPerformed" type="event">
+                <ref>LISTELE</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>ONAYLA</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>IPTAL</ref>
+            </lC>
+            <lC id="Page.pnlDef.tblData" n="rowSelected" type="event">
+                <ref>ROW_SELECTED</ref>
+            </lC>
+            <lC id="Page.pnlDef.pnlListe.ppRef2" n="actionPerformed" type="event">
+                <ref>GET_QUERY_DEFINITION</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="COLUMN_SUM"/>
+        <var id="MSG_FUNC"/>
+        <var id="PURPOSE"/>
+        <var id="QUERY_DEF_OID"/>
+        <var id="STATUS_GN">GN</var>
+        <var id="STATUS_GR">GR</var>
+        <var id="STATUS_ON">ON</var>
+        <var id="MSG_TYPE"/>
+    </data>
+    <ruleset>
+        <message id="QUERY_DEF_MESSAGE" messageType="INFO" title="" type="OK">G&#xfc;ncellenmek istenen sorgu tanımı referans numarası ile uyumsuzdur, l&#xfc;tfen g&#xfc;ncelleyiniz.</message>
+        <message id="SELECTION_MESSAGE" messageType="INFO" title="" type="OK">Kayıt se&#xe7;ilmiş olmalıdır.</message>
+        <rule id="IS_COLUMN_SUM_0" op="EQ" source="var:COLUMN_SUM" target="const:0"/>
+        <rule id="IS_IPTAL_SELECTED" op="EQ" source="comp:Page.pnlDef.pnlListe.pnlSel.rbIptal" sourceMethod="getSelectionValue" target="const:1"/>
+        <rule id="IS_ONAY_SELECTED" op="EQ" source="comp:Page.pnlDef.pnlListe.pnlSel.rbOnay" sourceMethod="getSelectionValue" target="const:1"/>
+        <rule id="IS_QUERY_DEF_EMPTY" op="EQ" source="var:QUERY_DEF_OID" target="const:"/>
+        <rule id="IS_QUERY_DEF_EQUAL" op="EQ" source="comp:Page.pnlDef.pnlListe.txtDefOid" sourceMethod="getText" target="var:QUERY_DEF_OID"/>
+        <rule id="IS_QUERY_DEF_OID_EMPTY" op="EQ" source="comp:Page.pnlDef.pnlListe.txtDefOid" sourceMethod="getText" target="const:"/>
+        <rule id="IS_MSG_TYPE_EMPTY" op="EQ" source="var:MSG_TYPE" target="const:"/>
+        <rule id="QUERY_DEF_CONTROL"> IS_QUERY_DEF_EQUAL AND ! ( IS_QUERY_DEF_EMPTY OR IS_QUERY_DEF_OID_EMPTY ) </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

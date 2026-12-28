@@ -1,0 +1,1042 @@
+<project name="mks-release" default="help" basedir="." xmlns:artifact="antlib:org.apache.maven.artifact.ant"  xmlns:flyway="antlib:org.flywaydb.ant">
+
+    <!-- Check whether pre-conditions are satisfied -->
+    <fail unless="env" message="'env' is missing. Please pass 'dev', 'alpha', 'beta', 'preprod', 'prod' etc. as env JVM parameter. (e.g. -Denv=dev)" />
+
+
+    <!-- Load third party Ant libraries (antcontrib, svnant, Ant Maven, ... -->    
+    <path id="classpath">
+        <fileset dir="${ant.home}/lib">
+            <include name="**/*.jar" />
+        </fileset>
+    </path>
+    
+    <!-- Load svnant tasks such as svn and svnSetting -->
+    <typedef resource="org/tigris/subversion/svnant/svnantlib.xml" classpath="classpath"  onerror="report"/>
+
+    <!-- Load antcontrib tasks such as trycatch -->
+    <taskdef resource="net/sf/antcontrib/antcontrib.properties" classpathref="classpath" onerror="report" />
+
+    <!--Load flyway tasks -->
+    <taskdef resource="org/flywaydb/ant/antlib.xml" uri="antlib:org.flywaydb.ant">
+      <classpath path="path/to/liquibase/libs" />
+    </taskdef>
+
+    <!-- Flyway: Veritabani guncellemesinde hangi surum ve oncesine ait klasorlerin kullanilacagi bilgisini icerir.   -->
+    <property file="properties/flyway.locations.properties" />
+
+    <!--Macro to load MANIFEST.MF entries of given EAR -->
+    <macrodef name="loadmf">
+        <attribute name="ear" />
+        <attribute name="prefix" default="" />
+        <sequential>
+            <loadproperties>
+                <!-- Load the manifest entries -->
+                <zipentry zipfile="@{ear}" name="META-INF/MANIFEST.MF" />
+                <!-- Add the prefix -->
+                <filterchain>
+                    <prefixlines prefix="@{prefix}" />
+                </filterchain>
+            </loadproperties>
+        </sequential>
+    </macrodef>
+
+   <!-- Macro to use git commands -->                     
+    <macrodef name = "git">
+        <attribute name = "command" />
+        <attribute name = "dir" default = "" />
+        <element name = "args" optional = "true" />
+        <sequential>
+            <echo message = "git @{command}" />
+            <exec executable = "git" dir = "@{dir}">
+                <arg value = "@{command}" />
+                <args/>
+            </exec>
+        </sequential>
+    </macrodef>
+    <!-- Generate build time stamp -->
+    <tstamp>
+        <format property="build.time" pattern="dd/MM/yyyy hh:mm aa" />
+    </tstamp>
+
+    <tstamp>
+        <format property="build.time.sortable" pattern="yyyyMMddHHmmss" />
+    </tstamp>
+
+    
+    <!-- Environment variables. Jenkins environment variables such as 
+         env.SVN_REVISION are passed via env property. -->
+    <property environment="env" />
+
+    <!-- -Denv=<environment>: dev, alpha, beta, preprod, prod, ... -->
+    <property file="properties/${env}.properties" />
+    
+    <exec executable="hostname" outputproperty="this.host"/>
+
+    <property name="src.dir" value="src" />
+    <property name="dest.dir" value="target/${env}" />
+    <property name="dist.dir" value="${dest.dir}/dist" />    
+    <property name="versions.dir" value="/mw/jenkins/httpd/versions" />
+    <condition property="conf.version" value="${env.SVN_REVISION}" else="customized-${build.time.sortable}" >
+      <isset property="env.SVN_REVISION"/>
+    </condition>
+   
+    <property name="db.scripts.dir.flyway" value="target/scriptsFlyway" />
+    <property name="db.scripts.gitUrl.flyway" value="https://git.mkk.com.tr/MKS/mks-db-migrations.git" />
+
+  <!-- Flyway: Properties dosyalarindaki veritabani konfigurasyon bilgilerinin flyway target'lari tarafindan kullanilabilmesi icin gerekli tanimlar  -->
+  <property name="flyway.url" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.URL}"/>
+  <property name="flyway.user" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.USR}"/>
+  <property name="flyway.password" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.PSW}"/>
+  <property name="flyway.driver" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.DRIVER}"/>
+  <property name="flyway.schemas" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.SCHEMA}"/>
+  <property name="flyway.table" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.TABLE}"/>
+  <property name="flyway.encoding" value="${TEMPLATE_COMMON_VAR.FLYWAY.DB.ENCODING}"/>
+	
+    <!-- =================================================================== 
+         JavaScript Utils                                                    
+       
+         Normally JavaScript is not necessary. But because we want to  
+         use only one configuration file([domain].properties) for  
+         configuration generation, deployment and some domain management
+         operations, we need to parse definitions in [domain].properties
+         file.                                           
+        =================================================================== -->
+    <target name="utils">
+
+      <script language="javascript"> <![CDATA[
+        
+         
+          function onlyUnique(_value, _index, _self) { 
+              return _self.indexOf(_value) === _index;
+          }
+
+          
+          function getValue (_property, _key) {
+
+              var property = project.getProperty(_property);
+              var keyValues = (property + "").split(";");          
+              
+              for (var i = 0; i < keyValues.length; i++) { 
+                  var keyValue = (keyValues[i] + "").split('|');
+                  var key = keyValue[0];
+                  var value = keyValue[1];
+
+                  if (key == _key) {
+                    return value; 
+                  }
+              }
+              
+              return "";
+          }
+
+          
+          function executeTargetOnNodesBase (_target, _nodes) {
+             
+             for (var i = 0; i < _nodes.length; i++) { 
+
+                  var callTask = project.createTask("antcall");                  
+                  callTask.setTarget(_target);
+                  
+                  var param = callTask.createParam();
+                  param.setName("node");
+                  param.setValue(_nodes[i]);
+          
+                  callTask.execute();
+              }          
+
+          }
+
+
+          function getDomains () {
+
+             var domains = [];
+             var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+             var domainNodeInstancesList = (property + "").split(";");
+      
+              for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                  var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                  domains.push(domainNodeInstances[0]);
+              }          
+
+              return domains.filter (onlyUnique);
+          }
+          
+          
+          function getNodes () {
+
+              var nodes = [];
+              var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+              var domainNodeInstancesList = (property + "").split(";");
+       
+               for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                   var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                   nodes.push(domainNodeInstances[1]);
+               }          
+    
+               return nodes.filter (onlyUnique);
+          }
+
+          
+          function getApacheNodes () {
+
+              var property = project.getProperty("TEMPLATE_COMMON_VAR.APACHE_NODES");
+              nodes = (property + "").split(",");
+    
+              return nodes.filter (onlyUnique);
+          }
+
+          
+          function createDomainConfigurations () {
+          
+              domains = getDomains ();
+              for (var i = 0; i < domains.length; i++) { 
+
+                  var callTask = project.createTask("antcall");                  
+                  callTask.setTarget("create-domain-conf");
+                  
+                  var param = callTask.createParam();
+                  param.setName("domain");
+                  param.setValue(domains[i]);
+
+                  param = callTask.createParam();
+                  param.setName("TEMPLATE_DOMAIN_VAR.DOMAIN");
+                  param.setValue(domains[i]);
+    
+                  param = callTask.createParam();
+                  param.setName("TEMPLATE_DOMAIN_VAR.ADMIN_URL");
+                  param.setValue(getValue("TEMPLATE_COMMON_VAR.ADMIN_URLS", domains[i]));
+    
+                  callTask.execute();
+              }
+
+          }
+          
+          function createNodeConfigurations () {
+          
+            executeTargetOnNodesBase ("create-node-conf", getNodes())    
+
+          }
+          
+
+          function createInstanceConfigurations () {
+
+              var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+              var domainNodeInstancesList = (property + "").split(";");
+          
+              for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                  var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                  var domain = domainNodeInstances[0];
+                  var node = domainNodeInstances[1];
+                  var instanceList = (domainNodeInstances[2] + "").split(",");
+                  for (var j = 0; j < instanceList.length; j++) {
+          
+                      instance = instanceList[j];
+                      if (instance != "admin") {
+                    
+                          var callTask = project.createTask("antcall");
+                          callTask.setTarget("create-instance-conf");
+    
+                          var param = callTask.createParam();
+                          param.setName("domain");
+                          param.setValue(domain);
+                
+                          param = callTask.createParam();
+                          param.setName("node");
+                          param.setValue(node);
+                
+                          param = callTask.createParam();
+                          param.setName("instance");
+                          param.setValue(instance);
+
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.DOMAIN");
+                          param.setValue(domain);
+
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.INSTANCE");
+                          param.setValue(instance);
+                          
+                          
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.LOG4J_ROOT_LOGGER");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.LOG4J_ROOT_LOGGERS", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.CONTROL_SERVICE_ACTIVATION_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.CONTROL_SERVICE_ACTIVATION_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_ADMIN");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_ADMINS", instance));
+              
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_ADMIN");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_ADMINS", instance));
+    
+                          callTask.execute();
+                      }
+                  }
+              }
+          }
+          
+          
+          function executeTargetOnNodes (_target) {
+             executeTargetOnNodesBase (_target, getNodes())
+          }
+
+          
+          function executeTargetOnApacheNodes (_target) {
+             executeTargetOnNodesBase (_target, getApacheNodes())
+          }
+          
+          
+          
+          var utilFunction = project.getProperty("util.function");
+          var utilFunctionParam1 = project.getProperty("util.function.param1");
+          var utilFunctionParam2 = project.getProperty("util.function.param2");
+          
+          //echo = project.createTask("echo");
+          //echo.setMessage("utilFunction: " + utilFunction + "\tutilFunctionParam1: " + utilFunctionParam1 + "\tutilFunctionParam2: " + utilFunctionParam2);
+          //echo.perform();
+          
+          var utilFuncResult;
+          if (utilFunctionParam1 == null) {
+             eval (utilFunction + "();");
+          } else if (utilFunctionParam2 == null) {
+             eval (utilFunction + "(\"" + utilFunctionParam1 + "\");");
+          } else {
+             eval (utilFunction + "(\"" + utilFunctionParam1 + "\", \"" + utilFunctionParam2 + "\");");
+          }
+
+      ]]> </script>
+
+    </target>
+
+
+
+
+    <!-- =================================================================== 
+         General Targets  
+         
+                                                           
+        =================================================================== -->
+    <target name="info">
+        <echo>===============================================</echo>
+        <echo>Host: ${this.host}</echo>
+        <echo>OS Name: ${os.name}</echo>
+        <echo>OS Architecture: ${os.arch}</echo>
+        <echo>OS Version: ${os.version}</echo>        
+        <echo>Ant Version: ${ant.version}</echo>
+        <echo>Java Version: ${ant.java.version}</echo>
+        <echo>Environment: ${env}</echo>
+        <echo>MKS version: ${MKS_VERSION}</echo>
+        <echo>MKS configuration version: ${conf.version}</echo>
+        <echo>Build Number: ${env.BUILD_NUMBER}</echo>
+        <echo>Build Time: ${build.time}</echo>
+        <echo>User Home: ${user.home}</echo>
+        <echo>===============================================</echo>
+    </target>
+
+    
+    <target name="help" depends="info">
+        <echo>This script is used to create configuration package for a </echo>
+        <echo>specific domain and manage the domain(start, stop, deploy, ...)</echo>
+        <echo></echo>
+        <echo></echo>
+        <echo>=============</echo>
+        <echo>Usage:</echo>
+        <echo>=============</echo>
+        <echo>[ANT_HOME]/bin/ant -file build.xml -Denv=&lt;environment&gt; -DMKS_VERSION=&lt;MKS version&gt; -Denv.SVN_REVISION=&lt;Revision of mks-release folder&gt; [release|release-with-dbupdate|release-conf|start|stop]</echo>
+        <echo></echo>
+        <echo>  env: dev, alpha, beta, preprod, prod, ...</echo>
+        <echo>  MKS_VERSION: 1.9.1-SNAPSHOT, 2.0-SNAPSHOT, ...</echo>
+        <echo>  env.SVN_REVISION: 65454, ... (Passed by Jenkins)</echo>
+        <echo></echo>
+        <echo></echo>
+        <echo>=============</echo>
+        <echo>Example:</echo>
+        <echo>=============</echo>
+        <echo>Run following command to package configuration files of DEV</echo>
+        <echo>environment, mark it as version 65454, retrieve 2.0-SNAPSHOT</echo>
+        <echo>version of MKS packages(mks.ear, mks-aurora.tar.gz)</echo>
+        <echo>from Artifactory and deploy all components to DEV environment.</echo>
+        <echo></echo>
+        <echo>[ANT_HOME]/bin/ant -file build.xml -Denv=dev -DMKS_VERSION=2.0-SNAPSHOT env.SVN_REVISION=65454 release</echo>
+        <echo></echo>
+        <echo>Run following command to package configuration files of DEV</echo>
+        <echo>environment, mark it as version 65454 and deploy it to ALPHA</echo>
+        <echo>environment.</echo>
+        <echo></echo>
+        <echo>[ANT_HOME]/bin/ant -file build.xml -Denv=alpha env.SVN_REVISION=65454 release-conf</echo>
+        <echo></echo>
+        <echo>Run following to stop PREPROD:</echo>
+        <echo></echo>
+        <echo>[ANT_HOME]/bin/ant -file build.xml -Denv=preprod stop</echo>
+        <echo></echo>
+        <echo>Run following to start PREPROD:</echo>
+        <echo></echo>
+        <echo>[ANT_HOME]/bin/ant -file build.xml -Denv=preprod start</echo>
+    </target>
+
+	<!-- This target sets BASEVERSION by cutting revision info. It deletes hyphen (".digits-r") and following from VERSION and adds ".x". 
+		e.g VERSION=2.42.2-r140888 BASEVERSION=2.42.x -->
+	<target name="get-base-version">
+	    <loadresource property="BASEVERSION">
+	        <propertyresource name="MKS_VERSION"/>
+	        <filterchain>
+	            <tokenfilter>
+	                <filetokenizer/>
+	            	<replaceregex pattern=".\d+-.*" replace=".x" />
+	            </tokenfilter>
+	        </filterchain>
+	    </loadresource> 
+	    <echo message="version=${MKS_VERSION}; base version=${BASEVERSION}"/>
+	</target>		
+
+    <target name="clean">
+        <delete dir="${dest.dir}" failonerror="false" />
+        <mkdir dir="${dest.dir}" />
+        <mkdir dir="${dist.dir}" />
+    </target>
+    
+
+    <target name="wait">
+        <waitfor maxwait="${seconds}" maxwaitunit="second">
+            <available file="errors.log" />
+        </waitfor>
+    </target>
+
+
+    <!-- scp'nin fileset'i icinde includes kullanilamadigi icin birden fazla
+         include kullanilmak zorunda kalindi. -->
+    <target name="execute-remote-copy">
+      <echo>from: [${this.host}]:${fromDir}</echo>
+      <echo>to: [${host}]:${toDir}</echo>
+      <echo>include1: ${include1}</echo>
+      <echo>include2: ${include2}</echo>
+      <echo>include3: ${include3}</echo>
+      <echo>exclude: ${exclude}</echo>
+      <scp todir="mw@${host}:${toDir}"
+          port="22"
+          keyfile="${user.home}/.ssh/id_rsa" 
+          passphrase="" 
+          verbose="false" 
+          failonerror="true" 
+          trust="true">
+        <fileset dir="${fromDir}">            
+          <include name="${include1}" />
+          <include name="${include2}" />
+          <include name="${include3}" />
+          <exclude name="${exclude}" />
+        </fileset>
+      </scp>
+    </target>
+
+    
+    <target name="execute-remote-command">
+      <echo>host: ${host}</echo>
+      <echo>command: ${command}</echo>
+      <sshexec host="${host}" 
+          port="22" 
+          username="mw" 
+          keyfile="${user.home}/.ssh/id_rsa" 
+          trust="true" 
+          failonerror="true"
+          outputproperty="execution-result"          
+          command="${command}" />
+      <condition property="execution-failed">
+        <contains string="${execution-result}" substring="ERROR:" />
+      </condition>
+      <fail if="execution-failed" message="${host} makinasinda ${command} komutu calistirilirken hata alindi." />
+    </target>
+
+
+
+
+    <!-- =================================================================== 
+         dbmaintain Operations  
+         
+         * SQL files to be executed in each build reside in 
+           ${db.scripts.svnUrl}/aa_preprocessing. Currently, always_run.sql is 
+           expected only.
+            
+         * SQL files belong to a specific MKS version reside in 
+           ${db.scripts.svnUrl}/mks_${MKS_VERSION}
+                                                           
+        =================================================================== -->
+    
+<!-- git checkout -->
+  <target name="checkout-sql-scripts-flyway">
+
+    <delete dir="${db.scripts.dir.flyway}" failonerror="false" />
+
+    <git command = "clone">
+        <args>
+            <arg value = "-v" />
+            <arg value = "${db.scripts.gitUrl.flyway}" />
+            <arg value = "${db.scripts.dir.flyway}" />
+        </args>
+    </git>
+  </target>
+
+  <target name="baseline-flyway">
+    <fail unless="baseline.version" message="'baseline.version' is missing. Please pass '2.0.22.0', '2.0.22.1', '2.0.23.0' etc. baseline.version as  JVM parameter. (e.g. -Dbaseline.version=2.0.23.0)" />
+    <flyway:baseline 
+    	baselineVersion="${baseline.version}"/>
+  </target>
+
+  <target name="migrate-flyway" depends="checkout-sql-scripts-flyway,get-base-version">
+    <propertycopy name="flyway.locations" from="${BASEVERSION}_locations" />
+    <flyway:migrate outOfOrder="true"/>
+  </target>
+
+  <target name="info-flyway" depends="checkout-sql-scripts-flyway,get-base-version">
+    <propertycopy name="flyway.locations" from="${BASEVERSION}_locations" />
+    <flyway:info/>
+  </target>
+
+  <target name="validate-flyway" depends="checkout-sql-scripts-flyway,get-base-version">
+    <propertycopy name="flyway.locations" from="${BASEVERSION}_locations" />
+    <flyway:validate/>
+  </target> 
+
+  <target name="repair-flyway" depends="checkout-sql-scripts-flyway,get-base-version">
+    <propertycopy name="flyway.locations" from="${BASEVERSION}_locations" />
+    <flyway:repair/>
+  </target>   
+
+
+    <!-- =================================================================== 
+         Deployment Operations  
+         
+                                                           
+        =================================================================== -->
+    <target name="get-artifacts-from-archiva">
+        <fail unless="MKS_VERSION" message="'MKS_VERSION' is missing. Please pass -DMKS_VERSION=.... to JVM." />
+
+        <mkdir dir="${dist.dir}" />
+
+        <property name="maven.repo.local" value="/mw/.m2/repository" />
+        <property name="remoteRepositories" 
+          value="snapshots::::http://repo.mkk.com.tr/artifactory/snapshots,releases::::http://repo.mkk.com.tr/artifactory/releases" />        
+
+        <artifact:mvn failonerror="true">
+            <arg value="org.apache.maven.plugins:maven-dependency-plugin:2.8:get" />
+            <arg value="-Dmaven.repo.local=${maven.repo.local}" />
+            <arg value="-Dtransitive=false" />
+            <arg value="-DgroupId=tr.com.mkk" />
+            <arg value="-DartifactId=mks-ear" />
+            <arg value="-Dversion=${MKS_VERSION}" />
+            <arg value="-Dpackaging=ear" />
+            <arg value="-DremoteRepositories==${remoteRepositories}" />
+            <arg value="-Ddest=${dist.dir}/mks.ear" />
+        </artifact:mvn>
+        <artifact:mvn failonerror="true">
+            <arg value="org.apache.maven.plugins:maven-dependency-plugin:2.8:get" />
+            <arg value="-Dmaven.repo.local=${maven.repo.local}" />
+            <arg value="-Dtransitive=false" />
+            <arg value="-DgroupId=tr.com.mkk.mks" />
+            <arg value="-DartifactId=mks-instance-conf" />
+            <arg value="-Dversion=${MKS_VERSION}" />
+            <arg value="-Dpackaging=jar" />
+            <arg value="-DremoteRepositories==${remoteRepositories}" />
+            <arg value="-Ddest=${dist.dir}/mks-conf.jar" />
+        </artifact:mvn>
+        <artifact:mvn failonerror="true">
+            <arg value="org.apache.maven.plugins:maven-dependency-plugin:2.8:get" />
+            <arg value="-Dmaven.repo.local=${maven.repo.local}" />
+            <arg value="-Dtransitive=false" />
+            <arg value="-DgroupId=tr.com.mkk.mks" />
+            <arg value="-DartifactId=mks-aurora-ebml-package" />
+            <arg value="-Dversion=${MKS_VERSION}" />
+            <arg value="-Dpackaging=tar.gz" />
+            <arg value="-DremoteRepositories==${remoteRepositories}" />
+            <arg value="-Ddest=${dist.dir}/mks-aurora.tar.gz" />
+        </artifact:mvn>
+    </target>  
+    
+
+    <!-- =================================================================== 
+         Configuration Generation                                                    
+
+
+        =================================================================== -->
+    <!-- Domain, node ve instance bazinda degisiklik gostermeyen konfigurasyon -->
+    <target name="create-environment-common-conf">
+
+        <!-- Copies non-template files -->
+        <copy toDir="${dest.dir}" overwrite="true">
+            <fileset dir="${src.dir}">
+                <exclude name="**/domain-specific/**" />
+                <exclude name="**/node-specific/**" />
+                <exclude name="**/instance-specific/**" />
+                <exclude name="**/*.template" />
+            </fileset>
+        </copy>
+
+        <!-- Generates actual files from templates -->
+        <copy toDir="${dest.dir}" overwrite="true">
+            
+            <fileset dir="${src.dir}">
+                <exclude name="**/domain-specific/**" />
+                <exclude name="**/node-specific/**" />
+                <exclude name="**/instance-specific/**" />
+                <include name="**/*.template" />
+            </fileset>
+            
+            <!-- Removes extension(.template) from file name -->
+            <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+            
+            <!-- Replaces tokens -->
+            <filterset>
+                <filtersfile file="properties/${env}.properties" />
+            </filterset>
+        </copy>
+        
+        <property name="wilyDeployPath" value="${dest.dir}/mw/mks/wily/core/config/hotdeploy" />
+        <!-- Remove all Wily configuration files but the file selected for the domain -->
+        <delete>
+            <fileset dir="${wilyDeployPath}">
+                <exclude name="${TEMPLATE_COMMON_VAR.WILY_PBD_FILE}" />
+            </fileset>
+        </delete>
+        <!-- Rename selected fileas mks.pbd -->
+        <move file="${wilyDeployPath}/${TEMPLATE_COMMON_VAR.WILY_PBD_FILE}" tofile="${wilyDeployPath}/mks.pbd"/>
+
+        <property name="wilyProfilePath" value="${dest.dir}/mw/mks/wily/core/config" />
+        <!-- Remove all Wily IntroscopeAgent.profile files but the file selected for the domain -->
+        <delete>
+            <fileset dir="${wilyProfilePath}">
+                <exclude name="${TEMPLATE_COMMON_VAR.WILY_PROFILE_FILE}" />
+            	 <!-- Below code line added not to delete pbd file which is in sub directory  -->
+               <exclude name="**/mks.pbd" />
+            </fileset>
+        </delete>
+        <!-- Rename selected fileas mks.pbd -->
+        <move file="${wilyProfilePath}/${TEMPLATE_COMMON_VAR.WILY_PROFILE_FILE}" tofile="${wilyProfilePath}/IntroscopeAgent.profile"/>
+    
+    </target>
+    
+
+    <target name="create-domain-conf">
+        
+        <!-- Generates actual files from templates -->
+        <copy toDir="${dest.dir}/mw/mks/domains/${TEMPLATE_DOMAIN_VAR.DOMAIN}" overwrite="true">
+
+            <fileset dir="${src.dir}/mw/mks/domains/domain-specific" />
+
+            <!-- Removes extension(.template) from file name -->
+            <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+
+            <!-- Replaces tokens -->
+            <filterset>
+                <filtersfile file="properties/${env}.properties" />
+                <filter token="TEMPLATE_DOMAIN_VAR.DOMAIN" value="${TEMPLATE_DOMAIN_VAR.DOMAIN}" />
+                <filter token="TEMPLATE_DOMAIN_VAR.ADMIN_URL" value="${TEMPLATE_DOMAIN_VAR.ADMIN_URL}" />
+            </filterset>
+            
+        </copy>
+
+      <!-- copy only .bindings which is related with selected ${env} -->
+    <copy toDir="${dest.dir}/mw/mks/conf" overwrite="true">
+
+         <fileset dir="${src.dir}/mw/mks/conf/domain-specific">
+            <include name="**/*.bindings.${env}" />
+         </fileset>             
+         <!-- Removes extension(.${env}) from file name -->
+         <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+    </copy>
+
+    </target>    
+ 
+    
+    <target name="create-instance-conf">
+
+    </target>    
+
+    
+    <target name="create-node-conf">
+
+    </target>    
+  
+    
+    <target name="generate-config">
+        
+        <mkdir dir="${dist.dir}" />
+        
+        <antcall target="create-environment-common-conf" />
+
+        <!-- ==================================================== -->
+        <!-- MKS Configuration                                    -->
+        <!-- ==================================================== -->
+        <!-- Domain configuration -->
+        <var name="util.function" value="createDomainConfigurations" />
+        <antcall target="utils" />
+        
+        <!-- Node configuration -->
+        <!--
+        <var name="util.function" value="createNodeConfigurations" />
+        <antcall target="utils" />
+        -->
+        
+        <!-- Instance configuration -->
+        <!--
+        <var name="util.function" value="createInstanceConfigurations" />
+        <antcall target="utils" />
+        -->
+
+        <!-- ==================================================== -->
+        <!-- Apache Configuration -->
+        <!-- ==================================================== -->
+        <var name="fromDirBase" value="${dest.dir}/etc/httpd/conf/extra" />
+        <if>
+            <equals arg1="${env}" arg2="prod"/>
+            <then>
+              <var name="fromDir" value="${fromDirBase}/prod" />
+            </then>
+            <else>
+              <var name="fromDir" value="${fromDirBase}/test" />
+            </else>
+        </if>
+        <copy toDir="${fromDirBase}" overwrite="true">
+            <fileset dir="${fromDir}">                                    
+                <include name="**/*.*" />
+            </fileset>
+        </copy>
+        <delete dir="${fromDirBase}/prod" />
+        <delete dir="${fromDirBase}/test" />
+        
+
+        <!-- ==================================================== -->
+        <!-- Packaging -->
+        <!-- ==================================================== -->
+        <property name="fileName" value="mks${env}-conf-${conf.version}" />
+        <tar destfile="${dest.dir}/${fileName}.tar" basedir="${dest.dir}" excludes="dist/**"/>
+        <gzip destfile="${dist.dir}/${fileName}.tar.gz" src="${dest.dir}/${fileName}.tar"/>
+        <delete file="${dest.dir}/${fileName}.tar" />
+
+    </target>
+
+
+    
+    
+    <!-- =================================================================== 
+         Deployment Management                                                    
+
+
+        =================================================================== -->
+
+    <target name="archive-artifacts-on-node">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${node}" />
+            <param name="command" value="/mw/mks/bin/mksmng.sh archive-deployment-artifacts ${node}" />
+        </antcall>
+    </target>
+    <target name="archive-artifacts-on-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="archive-artifacts-on-node" />
+        <antcall target="utils" />
+    </target>
+    <target name="archive-artifacts-on-apache-nodes">
+        <var name="util.function" value="executeTargetOnApacheNodes" />
+        <var name="util.function.param1" value="archive-artifacts-on-node" />
+        <antcall target="utils" />
+    </target>
+   
+
+    <target name="restore-last-successful-artifacts-on-node">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${node}" />
+            <param name="command" value="/mw/mks/bin/mksmng.sh restore-last-successful-deployment-artifacts ${node}" />
+        </antcall>
+    </target>
+    <target name="restore-last-successful-artifacts-on-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="restore-last-successful-artifacts-on-node" />
+        <antcall target="utils" />
+    </target>
+
+    
+    <target name="copy-artifacts-to-node">
+        <antcall target="execute-remote-copy">
+          <param name="fromDir" value="${dist.dir}" />
+          <param name="include1" value="${include1}" />
+          <param name="include2" value="${include2}" />
+          <param name="include3" value="" />
+          <param name="exclude" value="${exclude}" />
+          <param name="host" value="${node}" />
+          <param name="toDir" value="/mw/mks/deploy" />
+        </antcall>
+    </target>
+
+    
+    <target name="copy-conf-to-node">
+        <antcall target="copy-artifacts-to-node">
+          <param name="include1" value="mks${env}-conf-*" />
+          <param name="include2" value="mks-conf.jar" />
+          <param name="include3" value="" />
+          <param name="exclude" value="" />
+        </antcall>
+    </target>
+    <target name="copy-conf-to-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="copy-conf-to-node" />
+        <antcall target="utils" />
+    </target>
+    <target name="copy-conf-to-apache-nodes">
+        <var name="util.function" value="executeTargetOnApacheNodes" />
+        <var name="util.function.param1" value="copy-conf-to-node" />
+        <antcall target="utils" />
+    </target>
+
+      
+    <target name="copy-applications-to-node">
+        <antcall target="copy-artifacts-to-node">
+          <param name="include1" value="mks.ear" />
+          <param name="include2" value="mks-aurora.tar.gz" />
+          <param name="include3" value="" />
+          <param name="exclude" value="" />
+        </antcall>
+    </target>
+    <target name="copy-applications-to-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="copy-applications-to-node" />
+        <antcall target="utils" />
+    </target>
+    
+    
+    <target name="deploy-conf-on-apache-node">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${node}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh deploy-apache-node-conf ${node}" />
+        </antcall>
+    </target>
+    <target name="deploy-conf-on-apache-nodes">
+        <var name="util.function" value="executeTargetOnApacheNodes" />
+        <var name="util.function.param1" value="deploy-conf-on-apache-node" />
+        <antcall target="utils" />
+    </target>
+
+    
+    <target name="deploy-mng-artifacs-to-node">
+        <echo>dest.dir: ${dest.dir}</echo>
+        <echo>fromDir: ${fromDir}</echo>
+        <antcall target="execute-remote-copy">
+          <param name="fromDir" value="${dest.dir}" />
+          <param name="include1" value="**/mw/mks/bin/**" />
+          <param name="include2" value="**/mw/mks/conf/conf.sh" />
+          <param name="include3" value="" />
+          <param name="exclude" value="" />
+          <param name="host" value="${node}" />
+          <param name="toDir" value="/" />
+        </antcall>
+        <antcall target="execute-remote-command">
+            <param name="host" value="${node}" />
+            <param name="command" value="chmod 755 /mw/mks/bin/*.*;chmod 755 /mw/mks/conf/*.sh" />
+        </antcall>
+    </target>
+    <target name="deploy-mng-artifacts-to-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="deploy-mng-artifacs-to-node" />
+        <antcall target="utils" />
+    </target>
+    <target name="deploy-mng-artifacts-to-apache-nodes">
+        <var name="util.function" value="executeTargetOnApacheNodes" />
+        <var name="util.function.param1" value="deploy-mng-artifacs-to-node" />
+        <antcall target="utils" />
+    </target>
+    
+    
+
+    <!-- TODO
+    
+         deploy-node-components ile ile MKS ve AURORA konfigurasyonu, sertifikalar, wily konfigurasyonu vs.
+         deploy ediliyor. Bunun adi deploy-mks-conf olabilir. 
+         
+         Ayrica, Apache'lerde oldugu gibi, tum node'larin deployment'i build.xml uzerinden yapilabilir. 
+         
+         Bu durumda *.properties icindeki komutlardan deploy-node-components kismi kaldirilarak komut
+         sadelestirilebilir. O komutlarin sadece MKS deployment'i icin kullanildigi soylenebilir. 
+         
+         Ancak, bu durumda butunluk bozulur. konfigurasyon build.xml ile, uygulama script ile
+         deploy edilmemeli.
+         
+         build.xml'in gorevi, konfigurasyon ve uygulama bilesenlerini makinalara kopyalamak olmali. -->
+    <target name="deploy-conf-on-node">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${node}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh deploy-node-components ${node}" />
+        </antcall>
+    </target>
+    <target name="deploy-conf-on-nodes">
+        <var name="util.function" value="executeTargetOnNodes" />
+        <var name="util.function.param1" value="deploy-conf-on-node" />
+        <antcall target="utils" />
+    </target>
+    
+
+    <!-- conf.sh'taki CONF_MKS_COMMAND_DEPLOY komutu calistirilir. -->
+    <target name="deploy-mks">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh deploy-mks" />
+        </antcall>
+    </target>
+    
+    <!-- conf.sh'taki CONF_MKS_COMMAND_DEPLOY_HA komutu calistirilir. -->
+    <target name="deploy-ha-mks">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh deploy-ha-mks" />
+        </antcall>
+    </target>
+
+    
+    <!-- conf.sh'taki CONF_MKS_COMMAND_DEPLOY_CONF komutu calistirilir. -->
+    <target name="deploy-conf">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh deploy-conf" />
+        </antcall>
+    </target>
+    
+    
+    <target name="release" depends="info">
+        <antcall target="clean" />
+        <antcall target="get-artifacts-from-archiva" />
+        <antcall target="generate-config" />
+        <antcall target="deploy-mng-artifacts-to-nodes" />        
+        <antcall target="archive-artifacts-on-nodes" />
+        <antcall target="copy-conf-to-nodes" />
+        <antcall target="copy-applications-to-nodes" />
+        <antcall target="deploy-mks" />
+    </target>
+
+    <target name="release-last-successful-artifacts" depends="info">
+        <antcall target="clean" />
+        <antcall target="generate-config" />
+        <antcall target="deploy-mng-artifacts-to-nodes" />        
+        <antcall target="restore-last-successful-artifacts-on-nodes" />
+        <antcall target="deploy-mks" />
+    </target>
+
+    <target name="release-ha" depends="info">
+        <antcall target="clean" />
+        <antcall target="get-artifacts-from-archiva" />
+        <antcall target="generate-config" />
+        <antcall target="deploy-mng-artifacts-to-nodes" />        
+        <antcall target="archive-artifacts-on-nodes" />
+        <antcall target="copy-conf-to-nodes" />
+        <antcall target="copy-applications-to-nodes" />
+        <antcall target="deploy-ha-mks" />
+    </target>
+
+    <target name="release-ha-with-dbupdate" depends="info">
+        <antcall target="clean" />
+        <antcall target="get-artifacts-from-archiva" />
+        <antcall target="generate-config" />
+        <antcall target="deploy-mng-artifacts-to-nodes" />        
+        <antcall target="archive-artifacts-on-nodes" />
+        <antcall target="copy-conf-to-nodes" />
+        <antcall target="copy-applications-to-nodes" />
+        <antcall target="info-flyway" />
+        <antcall target="migrate-flyway" />
+        <antcall target="info-flyway" />
+        <antcall target="deploy-ha-mks" />
+    </target>
+    
+  <target name="release-with-dbupdate" depends="info">
+      <antcall target="clean" />
+      <antcall target="get-artifacts-from-archiva" />
+      <antcall target="generate-config" />
+      <antcall target="deploy-mng-artifacts-to-nodes" />
+      <antcall target="archive-artifacts-on-nodes" />
+      <antcall target="copy-conf-to-nodes" />
+      <antcall target="copy-applications-to-nodes" />
+      <antcall target="info-flyway" />
+      <antcall target="stop-mks" />
+      <antcall target="migrate-flyway" />
+      <antcall target="info-flyway" />
+      <antcall target="deploy-mks" />
+  </target>
+
+    <target name="release-conf" depends="info">
+        <antcall target="clean" />
+        <antcall target="generate-config" />
+        <antcall target="archive-artifacts-on-nodes" />
+        <antcall target="deploy-mng-artifacts-to-nodes" />
+        <antcall target="copy-conf-to-nodes" />
+        <antcall target="deploy-conf" />
+    </target>
+
+    
+    <target name="release-apache-conf" depends="info">
+        <antcall target="clean" />
+        <antcall target="generate-config" />
+        <antcall target="archive-artifacts-on-apache-nodes" />
+        <antcall target="deploy-mng-artifacts-to-apache-nodes" />
+        <antcall target="copy-conf-to-apache-nodes" />
+        <antcall target="deploy-conf-on-apache-nodes" />
+    </target>
+
+    
+    
+    <!-- =================================================================== 
+         Domain Management                                                    
+
+
+        =================================================================== -->
+
+    <target name="start-mks">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh start-mks" />
+        </antcall>
+    </target>
+
+    
+    <target name="stop-mks">
+        <antcall target="execute-remote-command">
+          <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh stop-mks" />
+        </antcall>
+    </target>
+
+    <target name="start-apache-servers">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh start-apache-servers" />
+        </antcall>
+    </target>
+    
+    <target name="stop-apache-servers">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh stop-apache-servers" />
+        </antcall>
+    </target>
+
+    <target name="restart-apache-servers">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh restart-apache-servers" />
+        </antcall>
+    </target>
+    
+    <target name="restart-apache-servers-ha">
+        <antcall target="execute-remote-command">
+            <param name="host" value="${TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE}" />
+          <param name="command" value="/mw/mks/bin/mksmng.sh restart-apache-servers-ha" />
+        </antcall>
+    </target>
+
+</project>

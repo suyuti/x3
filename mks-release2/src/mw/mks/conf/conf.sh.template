@@ -1,0 +1,320 @@
+# ------------------------------------------------------------------------------
+# Copyright (c) 2014 Merkezi Kayit Kurulusu A.S.
+# This software is the proprietary information of Merkezi Kayit Kurulusu A.S.
+# All Rights Reserved.
+# ------------------------------------------------------------------------------
+# $Revision: 61633 $
+# $Author: akumlali $
+# $Date: 2014-05-30 16:36:20 +0200 (Cum, 30 May 2014) $
+# ------------------------------------------------------------------------------
+# Domain'e ozel bilgiler iceren bu konfigurasyon dosyasi tum node'larda
+# bulunmaktadir.
+#
+# Sadece key=value seklindeki tanimlar bulunur. Kosullu ifade ya da 
+# fonksiyon icermez. Tum script'ler bunu kullanilir. wlsCommConf.sh 
+# icinde zaten cagrildigi icin wlsMngConf.sh icinde ayrica cagrilmaz.
+#
+# UYARI: Bu dosya deployment sirasinda ezileceginden, makina 
+#        uzerindeki dosyada manuel olarak yapilan islemler 
+#        kaybolacaktir.
+# ------------------------------------------------------------------------------
+
+
+
+# ##############################################################################
+#
+# Genel olarak tum kurulumlar icin ayni olan konfigurasyon
+#
+# ##############################################################################
+
+
+# ------------------------------------------------------------------------------
+# Tum domain'lerin admin sunucularinin adinin CONF_ADMIN_INSTANCE
+# tanimindaki gibi olmasi beklenir. Farkli domain'lerin farkli isimli
+# admin sunuculari olamaz.
+# ------------------------------------------------------------------------------
+CONF_ADMIN_INSTANCE="@TEMPLATE_COMMON_VAR.ADMIN_INSTANCE@"
+
+
+# ------------------------------------------------------------------------------
+# Kesinti yasanmadan yurutulen islemlerde (sonu HA ile biten komutlarla
+# yapilanlar) bir node kapanip acildiktan hemen sonra diger node
+# kapanirsa, yuk dengeleyici bu degisikligi algilayamayabilmektedir.
+# Node'un acildigini yuk dengeleyicisinin algilayabilecegi sure tespit
+# edilerek bu tanim guncellenmelidir. Degerler saniye cinsindendir.
+# ------------------------------------------------------------------------------
+CONF_SERIAL_OPERATIONS_WAIT_INTERVAL_SECONDS="5"
+
+
+# ------------------------------------------------------------------------------
+# Uygulama sunucusunun basarili bir sekilde acildiginin anlasilmasi 
+# icin kullanilan WebLogic mesaj kodu. Acilis loglarinda bu kod 
+# gozuktugunde uygulama sunucusunun basarili bir sekilde
+# acildigi anlasilir.
+# ------------------------------------------------------------------------------
+CONF_STARTUP_SUCCESS_MSG="BEA-000360"
+
+
+# ------------------------------------------------------------------------------
+# Uygulama sunucusunun acilisi sirasinda log dosyasinda gorulmesi
+# durumunda acilma isleminin iptal edilmesi gereken hata kod ve 
+# mesajlarinin yer aldigi dosya
+# ------------------------------------------------------------------------------
+CONF_STARTUP_FAILURE_MSG_FILE="${MKS_HOME}/conf/error_codes.txt"
+
+
+# ------------------------------------------------------------------------------
+# Uygulama sunucusunun acilmasi beklenen sure. Eger sunucu bu sure
+# zarfinda acilmadiysa islem iptal edilir.
+# ------------------------------------------------------------------------------
+
+CONF_STARTUP_TIMEOUT_SECONDS=420
+
+
+# ------------------------------------------------------------------------------
+# Uygulama sunucusunun kapanmasi beklenen sure. Eger sunucu bu sure
+# zarfinda kapanmadiysa islem iptal edilir.
+# ------------------------------------------------------------------------------
+CONF_SHUTDOWN_TIMEOUT_SECONDS=60
+
+
+# ------------------------------------------------------------------------------
+# Uygulama sunucusunun acilisi ve kapanisi sirasinda her kontrol
+# (iterasyon) sonrasinda beklenmesi gereken sure.
+# ------------------------------------------------------------------------------
+CONF_WAIT_INTERVAL_SECONDS=5
+
+
+
+# ##############################################################################
+#
+# Kurulumdan kuruluma degisiklik gosteren, ortama ozel konfigurasyon
+#
+# ##############################################################################
+
+
+# ------------------------------------------------------------------------------
+# WL domain'den farkli olup bir MKS domain'inde birden fazla WL domain'i
+# bulunabilir. Asagidaki parametre MKS tarafindan kullanilmakta olup,
+# uygulamanin calistigi WL domain'inin hangi MKS domain'ine ait 
+# oldugunun anlasilmasini saglamaktadir.
+#
+# Bu degerin ortama ait properties dosya ismi ile tutarli olmasi gerekmektedir.
+# ornegin yeni mkspreprod kurulumlari icin mkspreprod2.properties dosyasi olusturuldugu
+# durumda script'lerin bulundugu conf dosyasi mkspreprod2-conf-142956.tar.gz ismi ile olusmakta
+# CONF_MKS_DOMAIN degeri mkspreprod olarak verildiğinde dosya mkspreprod-conf-*.tar.gz ismiyle
+# aranmakta ve asagidaki hata alinmaktadir. Bu nedenle yeni kurulum icin bu parametre mkspreprod2
+# olarak ayarlanacaktir. Hsenturk 20200617
+#
+# [sshexec] ls: cannot access /mw/mks/deploy/mkspreprod-conf-*.tar.gz: No such file or directory
+# [sshexec] [:duzce1:deploy-node-components] Deploying node components ()...
+# [sshexec] tar (child): -C: Cannot open: No such file or directory
+# ------------------------------------------------------------------------------
+CONF_MKS_DOMAIN="@TEMPLATE_COMMON_VAR.MKS_DOMAIN@"
+
+
+# ------------------------------------------------------------------------------
+# Apache web sunucularinin kurulu oldugu node'lar, aralarina
+# virgul konarak yazilir.
+# ------------------------------------------------------------------------------
+CONF_APACHE_NODES="@TEMPLATE_COMMON_VAR.APACHE_NODES@"
+
+
+# ------------------------------------------------------------------------------
+# Instance'larin WebLogic Administration Console uzerinden ya da WebLogic 
+# Scripting Tool(WLST) ile uzaktan yonetilebilmesi icin kullanilir. 
+#
+# Ayrica, belirli instance'in calistigi makina cokerse instance'i diger bir 
+# makinada otomatik olarak acabilmeyi de saglar. Ancak bizim kurulumlarimizda 
+# boyle bir gereksinim bulunmuyor.
+#
+# PROD ve PREPROD disindaki ortamlarda Node Manager'a ihtiyac 
+# duyulmamaktadir.
+#
+# Ornek: 
+#
+# CONF_ENABLE_NODE_MANAGERS="false"
+#
+# ------------------------------------------------------------------------------
+CONF_ENABLE_NODE_MANAGERS="@TEMPLATE_COMMON_VAR.ENABLE_NODE_MANAGERS@"
+
+
+# ------------------------------------------------------------------------------
+# WebLogic domain'i, node(makina adi) ve instance'lari iceren tum MKSDOMAIN
+# mimarisini gosterir. 
+#
+# Ornek:
+# 
+# CONF_DOMAIN_NODE_INSTANCES=jmsdm|rize1|admin,jms1;\
+# jmsdm|rize2|jms2;\
+# senkdm|rize1|admin,senk1,rapor1;\
+# senkdm|rize2|senk2,rapor2;\
+# asenkdm|rize1|asenk3,asenk4;\
+# asenkdm|rize2|admin,asenk1,asenk2
+# ------------------------------------------------------------------------------
+CONF_DOMAIN_NODE_INSTANCES="@TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES@"
+
+
+# ------------------------------------------------------------------------------
+# ONEMLI: Bu tanimlar, birden fazla makinayi(node'u) kapsayan kurulumlar icin 
+#         anlamlidir.
+#
+# ONEMLI: admin sunucularinda sanal IP kullaniliyorsa, sunucular 
+#         acilmadan once sanal IP'ler manuel olarak devreye alinmalidir.
+#
+# admin sunucusunun bulundugu makina coktugunde sunucunun diger
+# makinalardan acilabilmesi isteniyorsa sanal IP (virtual IP/floating
+# IP) kullanilir ve makina coktugunde IP diger makinada devreye
+# alinip admin sunucusu o makina uzerinde acilir. 
+#
+# Fiziksel bir network kartina (ornegin eth0) birden sanal network karti,
+# dolayisiyla birden fazla sanal IP tanimlanabilir. Bu durumda sanal 
+# network kartlari eth0:0, eth0:1, ... seklinde isimlendirilir. Her 
+# sanal kart sadece bir sanal IP ile iliskilendirildigi icin, ayni 
+# makinada birden fazla WebLogic domain'inin admin sunucusu bulunacaksa, 
+# her biri icin ayri bir sanal network karti ve IP tanimlanmasi 
+# gereklidir.
+#
+# Bu tanimlarin girilmesi yeterli olmayip;
+#
+# - WebLogic Administration Console uzerinde
+#   - <virtualIp> icin makina(machine) olusturulur, admin sunucusu
+#     buna eklenir.
+#   - admin sunucusunun Listen Address alanina <virtualIp> girilir.
+#
+# - admin sunucusunun calismasi beklenen tum makinalarda;
+#   - hosts dosyasina hostname eklenmeli (Sanal IP yerine hostname 
+#     kullanilacaksa),
+#   - eth0 tanimi olup olmadigi kontrol edilmeli,
+#   - ifconfig ve arping komutlarina, bu script'i calistiran kullanici 
+#     icin sudo yetkisi tanimlanmali
+#   - Asagidaki komutlarin calistigindan ve IP'nin o makinaya 
+#     atanabildiginden emin olunmali:
+#   
+#     sudo ifconfig eth0:<virtualIntf> <virtualIp> netmask 255.255.255.0
+#     sudo arping -q -U -c 3 -I eth0 <virtualIp>
+# 
+# - admin sunucusunun klasoru ve domain konfigurasyon dosyasi diger
+#   makinalara da duzenli olarak kopyalanir.
+#
+# Sanal IP icin kullanilacak parametreler sunlardir:
+#
+# - CONF_ADMIN_VIRTUAL_NETWORK_INTERFACES: Domain bazinda eth0:x
+#
+#   Bir makinada birden fazla admin sunucusu bulunacaksa, hepsinin eth0:x 
+#   tanimi farkli olmalidir.
+#
+#   Ornek:
+#
+#   CONF_ADMIN_VIRTUAL_NETWORK_INTERFACES=jmsdm|eth0:0;\
+#   senkdm|eth0:1;\
+#   asenkdm|eth0:2
+#
+# - CONF_ADMIN_VIRTUAL_IPS: Sanal IP ya da hostname
+#
+#   Ornek:
+#
+#   CONF_ADMIN_VIRTUAL_IPS=jmsdm|mkspreprod-jmsdm-admin.mkk.com.tr;\
+#   senkdm|mkspreprod-senkdm-admin.mkk.com.tr;\
+#   asenkdm|mkspreprod-asenkdm-admin.mkk.com.tr
+#
+# Sanal IP'nin devreye alinmasi icin ilgili makina uzerinde
+#
+#   ./nodemng.sh bringup-virtualip <domain>
+#
+# script ve komutu calisitirilir. IP'nin devreden cikartilmasi icin ise
+# su script ve komut calistirilir:
+#
+#   ./nodemng.sh bringdown-virtualip <domain>
+#
+# ------------------------------------------------------------------------------
+CONF_ADMIN_VIRTUAL_NETWORK_INTERFACES="@TEMPLATE_COMMON_VAR.ADMIN_VIRTUAL_NETWORK_INTERFACES@"
+CONF_ADMIN_VIRTUAL_IPS="@TEMPLATE_COMMON_VAR.ADMIN_VIRTUAL_IPS@"
+
+
+# ------------------------------------------------------------------------------
+# Domain bazinda, admin sunucusu tarafindan sunulan yonetim URL'i. Domain'deki
+# diger sunucularin kapanip acilmasi sirasinda kullanilmaktadir.
+#
+# admin sunucusu icin sanal IP tanimlandiysa burada da o kullanilmalidir. 
+#
+# Ornek:
+#
+# CONF_ADMIN_URLS=jmsdm|t3s://mkspreprod-jmsdm-admin.mkk.com.tr:5003;\
+# senkdm|t3s://mkspreprod-senkdm-admin.mkk.com.tr:6003;\
+# asenkdm|t3s://mkspreprod-asenkdm-admin.mkk.com.tr:7003
+# ------------------------------------------------------------------------------
+CONF_ADMIN_URLS="@TEMPLATE_COMMON_VAR.ADMIN_URLS@"
+
+
+# ------------------------------------------------------------------------------
+# Is katmani sunucularinin hepsinde gecerli olacak bellek tanimlari
+#
+# Ornek:
+#
+# CONF_MANAGED_INSTANCES_MEM_ARGS=-Xms2048m -Xms2048m -XX:PermSize=256m -XX:MaxPermSize=256m
+# ------------------------------------------------------------------------------
+CONF_MANAGED_INSTANCES_MEM_ARGS="@TEMPLATE_COMMON_VAR.MANAGED_INSTANCES_MEM_ARGS@"
+
+# Which APM will be used
+CONF_MANAGED_INSTANCES_WHICH_APM="@TEMPLATE_COMMON_VAR.MANAGED_INSTANCES_WHICH_APM@"
+
+# ------------------------------------------------------------------------------
+# Deployment islemleri baslamadan once bu deploy master olarak kabul
+# edilen node'un /mw/mks/deploy klasorundeki dosyalar, diger node'lara 
+# kopyalanir.
+# ------------------------------------------------------------------------------
+CONF_DEPLOY_MASTER_NODE="@TEMPLATE_COMMON_VAR.DEPLOY_MASTER_NODE@"
+
+
+# ------------------------------------------------------------------------------
+# Birden fazla WL domain'i iceren MKS domain'ini yonetmek icin, WL 
+# domain'lerinin islevleri ve birbirlerine olan bagimliliklari dikkate alinarak 
+# birden fazla komut kullanilmasi gerekmekte olup, bunlar asagida yer 
+# almaktadir. Her komut ';' ile ayrilmis alt komutlara sahiptir. Alt komutlar 
+# '|' ile ayrilir ve aslinda script'lerdeki fonksiyonlarin cagrilmasini saglar.
+# ------------------------------------------------------------------------------
+CONF_MKS_COMMAND_START="@TEMPLATE_COMMON_VAR.MKS_COMMAND_START@"
+
+CONF_MKS_COMMAND_STOP="@TEMPLATE_COMMON_VAR.MKS_COMMAND_STOP@"
+
+CONF_MKS_COMMAND_RESTART="@TEMPLATE_COMMON_VAR.MKS_COMMAND_RESTART@"
+
+# Deployment isleminde tum WL domain'lerinin tum sunucularinin(admin dahil)
+# kapali olmasi beklenir. O nedenle once hepsi kapatilir. Zaten kapali olan
+# instance'lar icin herhangi bir islem yapilmaz.
+#
+# Birden fazla makina tarafindan paylasilan klasore(shared) ayni anda 
+# yazip silme islemi yapilmamasi icin "deploy-node-components" komutu 
+# seri olarak calistirilir.
+CONF_MKS_COMMAND_DEPLOY="@TEMPLATE_COMMON_VAR.MKS_COMMAND_DEPLOY@"
+
+# HA islemleri icin jmsdm kapaliysa once onun acilmasi gerektiginden 
+# komutlara eklenmistir.
+CONF_MKS_COMMAND_RESTART_HA="@TEMPLATE_COMMON_VAR.MKS_COMMAND_RESTART_HA@"
+
+CONF_MKS_COMMAND_DEPLOY_HA="@TEMPLATE_COMMON_VAR.MKS_COMMAND_DEPLOY_HA@"
+
+# Ortam ve node'a ozel konfigurasyon bilgilerini de iceren
+# mks-conf-<env>-<node>-<version>.tar.gz paketinin deploy edilmesini
+# saglar. 
+#
+# Paket icinde MKS konfigurasyonu, ozellestirilmis WebLogic script'leri, 
+# sertifikalar, Wily agent konfigurasyonu vb. bilesenleri bulunur. 
+#
+# Bu bilesenler AURORA konfigurasyonu gibi ortam ve node'a ozel 
+# olabildigi gibi, sertifikalar gibi genel de olabilir.
+#
+# Deployment sirasinda sunucularin kapali olmasi gerekli degildir. 
+# Ancak, MKS konfigurasyonu, sertifika degisikligi gibi guncellemelerin 
+# devreye girmesi icin ilgili sunucularin kapanip acilmasi gereklidir.
+CONF_MKS_COMMAND_DEPLOY_CONF="@TEMPLATE_COMMON_VAR.MKS_COMMAND_DEPLOY_CONF@"
+
+# Ortam ve node'a ozel Apache konfigurasyon bilgilerini iceren
+# apache-conf-<env>-<node>-<version>.tar.gz paketinin deploy edilmesini 
+# saglar. 
+#
+# Deployment sirasinda sunucularin kapali olmasi gerekli degildir. 
+# Ancak guncellemelerin devreye girmesi icin sunucularin kapanip acilmasi 
+# gereklidir.
+CONF_MKS_COMMAND_DEPLOY_APACHE_CONF="@TEMPLATE_COMMON_VAR.MKS_COMMAND_DEPLOY_APACHE_CONF@"

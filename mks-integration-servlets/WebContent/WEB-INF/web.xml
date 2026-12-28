@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+	version="3.1">
+
+	<display-name>MKK Integration Servlets Uygulamasi</display-name>
+
+	<servlet>
+		<servlet-name>IvrHandlerServlet</servlet-name>
+		<servlet-class>tr.com.mkk.ksp.ivr.servlet.IVRHandlerServlet</servlet-class>
+		<load-on-startup>70</load-on-startup>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>JsonHandlerServlet</servlet-name>
+		<servlet-class>tr.com.mkk.mks.external.client.servlet.JsonHandlerServlet</servlet-class>
+		<load-on-startup>71</load-on-startup>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>RestHandlerServlet</servlet-name>
+		<servlet-class>tr.com.mkk.mks.external.client.servlet.RestHandlerServlet</servlet-class>
+		<load-on-startup>72</load-on-startup>
+	</servlet>
+	
+	<servlet-mapping>
+		<servlet-name>JsonHandlerServlet</servlet-name>
+		<url-pattern>/JsonHandlerServlet</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>IvrHandlerServlet</servlet-name>
+		<url-pattern>/IvrHandlerServlet</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>RestHandlerServlet</servlet-name>
+		<url-pattern>/RestHandlerServlet</url-pattern>
+	</servlet-mapping>
+
+	<session-config>
+		<session-timeout>2</session-timeout>
+	</session-config>
+
+</web-app>

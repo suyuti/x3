@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/collateral/message/webservice/v0_001" xmlns="http://ksp.mkk.com.tr/collateral/message/webservice/v0_001" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="Collateral">
+		<xs:annotation>
+			<xs:documentation>Rehin teminat ile ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="GetPledgeeLienorInfo">
+								<xs:annotation>
+									<xs:documentation>Rehin teminat açık işlem sorgulaması için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Key">
+											<xs:annotation>
+												<xs:documentation>Sorgu Türü : Hesap no ile veya Sicil no ile  </xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:choice>
+													<xs:element name="ByAccountNo">
+														<xs:annotation>
+															<xs:documentation>Üye kodu ve hesap numarası ile sorgulama</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="MemberCode" type="cm:MemberCode"/>
+																<xs:element name="AccountNo" type="cm:AccountNumber"/>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+													<xs:element name="ByRegistryNo">
+														<xs:annotation>
+															<xs:documentation>Yatırımcının sicil numarası ile sorgulama</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+																	<xs:annotation>
+																		<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="TransactionType">
+											<xs:annotation>
+												<xs:documentation>İşlem Türü : 
+S : Rerhin verilen(Sent)
+R : Rehin Alınan (Received)</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:length value="1"/>
+													<xs:pattern value="[S|R]"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

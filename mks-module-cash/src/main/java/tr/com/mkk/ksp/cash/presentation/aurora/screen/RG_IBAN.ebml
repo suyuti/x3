@@ -1,0 +1,75 @@
+<ebml v="@VERSION@" pid="RG_IBAN.ebml" size="400x100" type="2" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,100</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtIBAN">
+                    <style>
+                        <p name="bounds">0,0,240,25</p>
+                        <p name="globalID">1</p>
+                        <p name="horizontalAlignment">2</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">26</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.StrUtil">
+                    <style>
+                        <p name="bounds">370,0,20,15</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.IS_VALID">
+                    <style>
+                        <p name="bounds">5,25,110,20</p>
+                        <p name="text">0</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="VALIDATE" rule="IS_TEXT_CHANGED">
+                <var rule="IS_26_CHAR" id="FIRST_TWO_LETTERS">
+                    <comp m="substring" id="Page.StrUtil">
+                        <comp m="getText" id="Page.txtIBAN"/>
+                        <value>0</value>
+                        <value>2</value>
+                    </comp>
+                </var>
+                <p m="setText" rule="!IS_TR_AND_26_CHAR" id="Page.IS_VALID">1</p>
+                <rC status="0" s="MKK_MBAU_IS_VALID_IBAN" rule="IS_TR_AND_26_CHAR">
+                    <inputs>
+                        <p m="getText" n="IBAN" id="Page.txtIBAN"/>
+                    </inputs>
+                    <outputs>
+                        <p m="getText" n="IS_VALID" id="Page.IS_VALID"/>
+                    </outputs>
+                </rC>
+                <var id="LAST_TEXT">
+                    <comp m="getText" id="Page.txtIBAN"/>
+                </var>
+                <p m="setBackground" rule="IS_VALID" id="Page.txtIBAN">255,255,255</p>
+                <p m="setBackground" rule="!IS_VALID" id="Page.txtIBAN">255,175,175</p>
+            </lC>
+            <lC type="event" n="focusLost" id="Page.txtIBAN">
+                <ref>VALIDATE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="FIRST_TWO_LETTERS"/>
+        <var id="IS_VALID_IBAN">0</var>
+        <var id="LAST_TEXT">:)</var>
+    </data>
+    <ruleset>
+        <rule sourceMethod="getTextLength" source="comp:Page.txtIBAN" target="const:26" op="EQ" id="IS_26_CHAR"/>
+        <rule sourceMethod="getText" source="comp:Page.txtIBAN" target="var:LAST_TEXT" op="NE" id="IS_TEXT_CHANGED"/>
+        <rule source="var:FIRST_TWO_LETTERS" target="const:TR" op="EQ" id="IS_TR"/>
+        <rule sourceMethod="getText" source="comp:Page.IS_VALID" target="const:1" op="EQ" id="IS_VALID"/>
+        <rule id="IS_TR_AND_26_CHAR"> IS_26_CHAR AND IS_TR </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

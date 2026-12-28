@@ -1,0 +1,107 @@
+<ebml language="tr" pid="TH114.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TH114 SİCİL BİRLEŞTİRME MEKTUP BASIMI EKRANI</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSorgu">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,15,1000,635</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblSiraNoBitis">
+                        <style>
+                            <p name="bounds">125,150,185,25</p>
+                            <p name="text">Sıra No Bitiş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlSorgu.btnYazdir">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">440,130,210,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">MEKTUP HAZIRLA</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblSiraNoBaslangic">
+                        <style>
+                            <p name="bounds">125,110,110,20</p>
+                            <p name="text">Sıra No Başlangı&#xe7;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.txtSiraNo1">
+                        <style>
+                            <p name="bounds">265,110,110,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.txtSiraNo2">
+                        <style>
+                            <p name="bounds">265,150,110,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="MEKTUP_HAZIRLA" type="action">
+                <rC s="ACCOUNT_PRINT_MERGE_REGISTRY" status="0">
+                    <inputs>
+                        <p id="Page.pnlSorgu.txtSiraNo1" m="getText" n="SIRA_NO_BASLANGIC"/>
+                        <p id="Page.pnlSorgu.txtSiraNo2" m="getText" n="SIRA_NO_BITIS"/>
+                    </inputs>
+                    <outputs>
+                        <var id="MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.rgnButtons" m="setEnableAll">false</p>
+                <p id="Page.rgnButtons.Page.btnGeri" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnTemizle" m="setEnabled">true</p>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+            <lC id="Page.pnlSorgu.btnYazdir" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="MESSAGE"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

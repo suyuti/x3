@@ -1,0 +1,108 @@
+<ebml v="@VERSION@" pid="PP_ISIN_BALANCE_DETAILS.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Kıymet Bakiye Detayı Sorgu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">272,150,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">50,110,293,340</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="SEC_CLASS_DESC" width="125" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Kıymet Sınıfı">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="BALANCE_DETAIL" width="125" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Bakiye">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">20,30,78,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.REGISTRY_NO">
+                    <style>
+                        <p name="bounds">20,90,250,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.HESAP_NO">
+                    <style>
+                        <p name="bounds">100,60,196,25</p>
+                        <p name="readOnly">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">152,150,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblHesapNo">
+                    <style>
+                        <p name="bounds">20,60,73,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hesap No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.CSD_ACC_ID_OID">
+                    <style>
+                        <p name="bounds">20,115,250,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.UYE">
+                    <style>
+                        <p name="bounds">100,30,116,25</p>
+                        <p name="readOnly">true</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnTemizle_actionPerformed">
+                <p m="clear" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="action" ref="Page_Load"/>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>Page.btnTemizle_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

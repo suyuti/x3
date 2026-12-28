@@ -1,0 +1,118 @@
+package tr.com.mkk.ksp.securities.orm;
+
+import java.io.Serializable;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.Where;
+
+@Entity
+@DynamicInsert
+@DynamicUpdate
+@Table(name = "EMTIA")
+@Where(clause = "RECORD_STATUS='A'")
+public class Emtia implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	@GeneratedValue(generator = "mks-generator")
+	@GenericGenerator(name = "mks-generator", strategy = "tr.com.mkk.dao.util.HibernateUUIDGenerator")
+	private String objid;
+
+	@Column(name = "EMTIA_CODE")
+	private String emtiaCode;
+
+	@Column(name = "EMTIA_DESC")
+	private String emtiaDesc;
+
+	@Column(name = "MSG_ID_OID")
+	private String msgIdOid;
+
+	@Column(name = "RECORD_STATUS")
+	private String recordStatus;
+
+	/** full constructor */
+	public Emtia(String emtiaCode, String emtiaDesc, String entryMsgIdOid, String recordStatus) {
+		this.emtiaCode = emtiaCode;
+		this.emtiaDesc = emtiaDesc;
+		this.msgIdOid = entryMsgIdOid;
+		this.recordStatus = recordStatus;
+	}
+
+	/** default constructor */
+	public Emtia() {
+	}
+
+	public String getObjid() {
+		return this.objid;
+	}
+
+	public void setObjid(String objid) {
+		this.objid = objid;
+	}
+
+	public String getEmtiaCode() {
+		return this.emtiaCode;
+	}
+
+	public void setEmtiaCode(String emtiaCode) {
+		this.emtiaCode = emtiaCode;
+	}
+
+	public String getEmtiaDesc() {
+		return this.emtiaDesc;
+	}
+
+	public void setEmtiaDesc(String emtiaDesc) {
+		this.emtiaDesc = emtiaDesc;
+	}
+
+	public String getMsgIdOid() {
+		return this.msgIdOid;
+	}
+
+	public void setMsgIdOid(String entryMsgIdOid) {
+		this.msgIdOid = entryMsgIdOid;
+	}
+
+	public String getRecordStatus() {
+		return this.recordStatus;
+	}
+
+	public void setRecordStatus(String recordStatus) {
+		this.recordStatus = recordStatus;
+	}
+
+	public String toString() {
+		return new ToStringBuilder(this)
+		        .append("objid", getObjid())
+		        .toString();
+	}
+
+	public boolean equals(Object other) {
+		if (!(other instanceof Emtia))
+			return false;
+		Emtia castOther = (Emtia) other;
+		return new EqualsBuilder()
+		        .append(this.getObjid(), castOther.getObjid())
+		        .isEquals();
+	}
+
+	public int hashCode() {
+		return new HashCodeBuilder()
+		        .append(getObjid())
+		        .toHashCode();
+	}
+
+}

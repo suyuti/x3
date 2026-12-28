@@ -1,0 +1,25 @@
+<weblogic-application xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                      xsi:schemaLocation="http://www.bea.com/ns/weblogic/weblogic-application
+   http://www.bea.com/ns/weblogic/weblogic-application/1.0/weblogic-application.xsd"
+                      xmlns="http://www.bea.com/ns/weblogic/weblogic-application">
+
+    <ejb>
+        <!--
+          MDB'lerin uygulama sunucusu acilmadan devreye girmesini onlemek icin
+          start-mdbs-with-application alani false yapilmalidir. Bu alanin
+          varsayilan degeri true'dur.
+         -->
+        <start-mdbs-with-application>false</start-mdbs-with-application>
+    </ejb>
+
+    <xml>
+        <parser-factory/>
+        
+    </xml>
+    <security>
+    </security>
+    <prefer-application-packages>
+        <package-name>org.xmlpull.*</package-name>
+        <package-name>org.bouncycastle.*</package-name>
+	</prefer-application-packages>
+</weblogic-application>

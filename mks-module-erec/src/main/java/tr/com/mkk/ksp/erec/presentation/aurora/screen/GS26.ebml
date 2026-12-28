@@ -1,0 +1,556 @@
+<ebml language="tr" pid="GS26.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">GS26 Asli Edim İhra&#xe7;&#xe7;ı Talep Onay/Red Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSorgu">
+                    <style>
+                        <p name="bounds">185,10,705,75</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblBlok">
+                        <style>
+                            <p name="bounds">340,10,50,20</p>
+                            <p name="text">BLOK</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.txtBlok">
+                        <style>
+                            <p name="bounds">400,10,100,20</p>
+                            <p name="limit">50</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblIsin">
+                        <style>
+                            <p name="bounds">10,35,50,20</p>
+                            <p name="text">ISIN</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblDaire">
+                        <style>
+                            <p name="bounds">340,35,50,20</p>
+                            <p name="text">DAİRE</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.txtDaire">
+                        <style>
+                            <p name="bounds">400,35,100,20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlSorgu.btnSorgula">
+                        <style>
+                            <p name="bounds">560,25,110,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">SORGULA</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblProject">
+                        <style>
+                            <p name="bounds">10,10,55,20</p>
+                            <p name="text">Proje</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlSorgu.popupProje">
+                        <style>
+                            <p name="autoExecute">true</p>
+                            <p name="bounds">85,10,215,20</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_GMS_PROJECTS</p>
+                            <p name="inputs">Page.pnlSorgu.popupProje~Page.pnlSorgu.popupProje.Page.txtProjeKodu$IHRACCI_ID~Page.pnlSorgu.popupProje.Page.ppIhracciUye$</p>
+                            <p name="outputs">Page.pnlSorgu.popupProje.Page.DefaultTable.PROJE_KODU~Page.pnlSorgu.popupProje$Page.pnlSorgu.popupProje.Page.DefaultTable.PROJE_ADI~PROJECT_NAME$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlSorgu.popupIsin">
+                        <style>
+                            <p name="autoExecute">true</p>
+                            <p name="bounds">85,35,215,20</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_GMS_ISIN</p>
+                            <p name="inputs">Page.pnlSorgu.popupIsin~Page.pnlSorgu.popupIsin.Page.txtIsinCode$Page.pnlSorgu.popupProje~Page.pnlSorgu.popupIsin.Page.lblProjectCode$PROJECT_NAME~Page.pnlSorgu.popupIsin.Page.txtProjeAdi$</p>
+                            <p name="outputs">Page.pnlSorgu.popupIsin.Page.DefaultTable.ISIN_KODU~Page.pnlSorgu.popupIsin$</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgProjectInfo">
+                    <style>
+                        <p name="bounds">10,90,880,160</p>
+                        <p name="closable">false</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_PROJECT_INFORMATION</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblAsliEdimTalepler">
+                    <style>
+                        <p name="bounds">10,255,880,225</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Talep Sırası" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="APPLICATION_DATE" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Başvuru Tarihi" type="TEXT_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="GMS Isin" type="TEXT_ADAPTER" visible="true" width="160">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="BLOCK" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Blok" type="TEXT_ADAPTER" visible="true" width="50">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="limit">50</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FLOOR" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Kat" type="TEXT_ADAPTER" visible="true" width="50">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="NO" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Daire" type="TEXT_ADAPTER" visible="true" width="50">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SERTIFICATE_COUNT" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Sertifika Adedi " type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MEMBER" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="&#xdc;ye" type="TEXT_ADAPTER" visible="true" width="70">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ACCOUNT_NUMBER" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Hesap No" type="TEXT_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="YK_APPLICATION_DATE" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Y.K. Başvuru Tarihi" type="TEXT_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FLAT_OBJID" importable="false" menuVisible="true" order="10" searchFilter="false" sortState="0" title="FLAT_OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OP_STAT" importable="false" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Durum" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OP_STAT_DESC" importable="false" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Col 12" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblTalepDetay">
+                    <style>
+                        <p name="bounds">20,525,845,85</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ACCOUNT_NO" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Hesap No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TITLE" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Yatırımcı Ad Soyad / &#xdc;nvan" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MERNIS" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="TCKN" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PHONE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Telefon" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MOBILE" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="GSM Telefon" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EMAIL" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="EPOSTA" type="TEXT_ADAPTER" visible="true" width="250">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDetay">
+                    <style>
+                        <p name="bounds">6,480,888,185</p>
+                        <p name="title">BAŞVURU/HESAP DETAYLARI</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenBlokTxt">
+                        <style>
+                            <p name="bounds">595,20,50,20</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenKat">
+                        <style>
+                            <p name="bounds">650,20,30,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Kat :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenKatTxt">
+                        <style>
+                            <p name="bounds">680,20,50,20</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenNo">
+                        <style>
+                            <p name="bounds">730,20,30,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">No :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenBlok">
+                        <style>
+                            <p name="bounds">515,20,80,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Se&#xe7;ilen Blok :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenNoTxt">
+                        <style>
+                            <p name="bounds">760,20,50,20</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenHesap">
+                        <style>
+                            <p name="bounds">225,20,100,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Se&#xe7;ilen Hesap :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblSecilenHesapTxt">
+                        <style>
+                            <p name="bounds">325,20,120,20</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDetay.lblDurum">
+                        <style>
+                            <p name="bounds">14,20,105,20</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlIslem">
+                    <style>
+                        <p name="bounds">10,5,170,80</p>
+                        <p name="title">İşlem Tipi</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIslem.rdoOnay">
+                        <style>
+                            <p name="bounds">10,20,150,20</p>
+                            <p name="focusable">true</p>
+                            <p name="selected">true</p>
+                            <p name="tabOrder">1</p>
+                            <p name="text">Kabul Bekleyenler</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIslem.rdoRed">
+                        <style>
+                            <p name="bounds">10,45,150,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Red Bekleyenler</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="APPROVE_PRIMARY_OBLIGATION" type="action">
+                <var id="REQUEST_OBJID">
+                    <table col="OBJID" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <var id="FLAT_OBJID">
+                    <table col="FLAT_OBJID" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <var id="OP_STAT">
+                    <table col="OP_STAT" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <rC s="MKK_GS26_APPROVE_ISSUER_ENTRY" status="1">
+                    <inputs>
+                        <var id="REQUEST_OBJID" n="OBJID"/>
+                        <var id="FLAT_OBJID" n="FLAT_OBJID"/>
+                        <var id="OP_STAT" n="OP_STAT"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ERROR" n="ERROR"/>
+                    </outputs>
+                </rC>
+                <ref rule="OPERATION_SUCCESS">SHOW_OPERATION_SUCCESS_MSG</ref>
+                <ref>GET_PRIMARY_OBLIGATION_LIST</ref>
+            </lC>
+            <lC ref="CHANGE_OPERATION_TYPE_APPROVE" type="action">
+                <p id="Page.pnlIslem.rdoRed" m="setSelected">false</p>
+                <p id="Page.pnlIslem.rdoOnay" m="setSelected">true</p>
+            </lC>
+            <lC ref="CHANGE_OPERATION_TYPE_REJECT" type="action">
+                <p id="Page.pnlIslem.rdoOnay" m="setSelected">false</p>
+                <p id="Page.pnlIslem.rdoRed" m="setSelected">true</p>
+            </lC>
+            <lC ref="GET_ACCOUNT_DETAILS" type="action">
+                <p id="Page.pnlDetay.lblSecilenBlokTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenKatTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenNoTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenHesapTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblDurum" m="setText"/>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.tblTalepDetay" m="cleanup"/>
+                <var id="ACCOUNT_NO">
+                    <table col="ACCOUNT_NUMBER" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <var id="MEMBER_ID">
+                    <table col="MEMBER" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <rC s="MKK_GS24_GET_ADDRESSES" status="0">
+                    <inputs>
+                        <var id="MEMBER_ID" n="MEMBER_ID"/>
+                        <var id="ACCOUNT_NO" n="ACCOUNT_NO"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblTalepDetay" m="getName" n="ADDRESSES"/>
+                        <var id="IS_ADDRESS_EMPTY" n="IS_ADDRESS_EMPTY"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlDetay.lblSecilenHesapTxt" m="setText">
+                    <table col="ACCOUNT_NUMBER" id="Page.tblAsliEdimTalepler"/>
+                </p>
+                <p id="Page.pnlDetay.lblSecilenBlokTxt" m="setText">
+                    <table col="BLOCK" id="Page.tblAsliEdimTalepler"/>
+                </p>
+                <p id="Page.pnlDetay.lblSecilenKatTxt" m="setText">
+                    <table col="FLOOR" id="Page.tblAsliEdimTalepler"/>
+                </p>
+                <p id="Page.pnlDetay.lblSecilenNoTxt" m="setText">
+                    <table col="NO" id="Page.tblAsliEdimTalepler"/>
+                </p>
+                <p id="Page.pnlDetay.lblDurum" m="setText">
+                    <table col="OP_STAT_DESC" id="Page.tblAsliEdimTalepler"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">true</p>
+                <ref rule="IS_ADRESS_EMPTY">SHOW_ADDRESS_EMPTY_MESSAGE</ref>
+            </lC>
+            <lC ref="GET_PRIMARY_OBLIGATION_LIST" type="action">
+                <rC s="MKK_GS26_GET_ISSUER_PRIMARY_OBL_ENTRIES" status="0">
+                    <inputs>
+                        <p id="Page.pnlSorgu.txtBlok" m="getText" n="BLOCK"/>
+                        <p id="Page.pnlSorgu.txtDaire" m="getText" n="NO"/>
+                        <p id="Page.pnlSorgu.popupIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlSorgu.popupProje" m="getText" n="PROJECT_NO"/>
+                        <p id="Page.pnlIslem.rdoOnay" m="getSelectionValue" n="APPROVAL"/>
+                        <p id="Page.pnlIslem.rdoRed" m="getSelectionValue" n="REJECTION"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblAsliEdimTalepler" m="getName" n="REQUEST"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgProjectInfo.Page.lblIsin" m="setText">
+                    <comp id="Page.pnlSorgu.popupIsin" m="getText"/>
+                </p>
+                <p id="Page.rgProjectInfo.Page.lblProjectNo" m="setText">
+                    <comp id="Page.pnlSorgu.popupProje" m="getText"/>
+                </p>
+                <ref>rgProjectInfo_LOAD_PROJECT_PROPERTIES</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setText">Onay</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setText">İptal</p>
+                <var id="IHRACCI_ID">
+                    <var id="$organization"/>
+                </var>
+            </lC>
+            <lC ref="REJECT_PRIMARY_OBLIGATION" type="action">
+                <var id="FLAT_OBJID">
+                    <table col="FLAT_OBJID" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <var id="REQUEST_OBJID">
+                    <table col="OBJID" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <var id="ERROR"/>
+                <var id="OP_STAT">
+                    <table col="OP_STAT" id="Page.tblAsliEdimTalepler"/>
+                </var>
+                <rC s="MKK_GS26_REJECT_ISSUER_ENTRY" status="1">
+                    <inputs>
+                        <var id="REQUEST_OBJID" n="OBJID"/>
+                        <var id="FLAT_OBJID" n="FLAT_OBJID"/>
+                        <var id="OP_STAT" n="OP_STAT"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ERROR" n="ERROR"/>
+                    </outputs>
+                </rC>
+                <ref rule="OPERATION_SUCCESS">SHOW_OPERATION_SUCCESS_MSG</ref>
+                <ref>GET_PRIMARY_OBLIGATION_LIST</ref>
+            </lC>
+            <lC ref="SHOW_ADDRESS_EMPTY_MESSAGE" rule="MESSAGE_ADDRESS_EMPTY" type="action"/>
+            <lC ref="SHOW_OPERATION_SUCCESS_MSG" rule="MESSAGE_OPERATION_SUCCESS" type="action"/>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <p id="Page.pnlDetay.lblSecilenBlokTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenKatTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenNoTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblSecilenHesapTxt" m="setText"/>
+                <p id="Page.pnlDetay.lblDurum" m="setText"/>
+                <p id="Page.pnlIslem.rdoOnay" m="setSelected">true</p>
+                <p id="Page.rgProjectInfo.Page" m="cleanup"/>
+            </lC>
+            <lC ref="SET_PROJECT_POPUP_PROPERTIES" type="action">
+                <ref>popupProje_Page.ppIhracci_Set_Ineditable</ref>
+            </lC>
+            <lC id="Page.pnlSorgu.btnSorgula" n="actionPerformed" type="event">
+                <ref rule="!PROJECT_CODE_EMPTY_RULE">GET_PRIMARY_OBLIGATION_LIST</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.tblAsliEdimTalepler" n="rowSelected" type="event">
+                <ref>GET_ACCOUNT_DETAILS</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref rule="!DETAIL_RECORD_SELECTED">APPROVE_PRIMARY_OBLIGATION</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref rule="!DETAIL_RECORD_SELECTED">REJECT_PRIMARY_OBLIGATION</ref>
+            </lC>
+            <lC id="Page.pnlIslem.rdoOnay" n="actionPerformed" type="event">
+                <ref>CHANGE_OPERATION_TYPE_APPROVE</ref>
+            </lC>
+            <lC id="Page.pnlIslem.rdoRed" n="actionPerformed" type="event">
+                <ref>CHANGE_OPERATION_TYPE_REJECT</ref>
+            </lC>
+            <lC id="Page.pnlSorgu.popupProje" n="onShowPopup" type="event">
+                <ref>SET_PROJECT_POPUP_PROPERTIES</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACCOUNT_NO"/>
+        <var id="BLOCK"/>
+        <var id="ERROR"/>
+        <var id="FLAT_OBJID"/>
+        <var id="FLOOR"/>
+        <var id="IHRACCI_ID"/>
+        <var id="IS_ADDRESS_EMPTY"/>
+        <var id="MEMBER_ID"/>
+        <var id="MESSAGE"/>
+        <var id="NO"/>
+        <var id="OP_STAT"/>
+        <var id="REQUEST_OBJID"/>
+        <var id="PROJECT_NAME"/>
+    </data>
+    <ruleset>
+        <message id="MESSAGE_ADDRESS_EMPTY" messageType="INFO" title="" type="OK">Hesaba ait yatırımcının/yatırımcılardan en az birinin iletişim bilgileri yoktur.</message>
+        <message id="MESSAGE_OPERATION_SUCCESS" messageType="INFO" title="" type="OK">İşleminiz Tamamlanmıştır.</message>
+        <message id="MESSAGE_PROJECT_CODE" messageType="INFO" title="" type="OK">Proje bilgisini giriniz!</message>
+        <rule id="DETAIL_RECORD_SELECTED" op="ISEMPTY" source="comp:Page.tblTalepDetay.ACCOUNT_NO"/>
+        <rule id="IS_ADRESS_EMPTY" op="EQ" source="var:IS_ADDRESS_EMPTY" target="const:1"/>
+        <rule id="OPERATION_SUCCESS" op="EQ" source="var:ERROR" target="const:N"/>
+        <rule id="OPERATION_TYPE_APPROVAL_SELECTED" op="EQ" source="comp:Page.pnlIslem.rdoOnay" sourceMethod="isSelected" target="const:true"/>
+        <rule id="OPERATION_TYPE_REJECT_SELECTED" op="EQ" source="comp:Page.pnlIslem.rdoRed" sourceMethod="isSelected" target="const:true"/>
+        <rule id="PROJECT_CODE_IS_EMPTY" op="ISEMPTY" source="comp:Page.pnlSorgu.popupProje" sourceMethod="getText"/>
+        <rule id="RECORD_SELECTED" op="ISEMPTY" source="comp:Page.tblAsliEdimTalepler.OBJID"/>
+        <rule id="PROJECT_CODE_EMPTY_RULE"> PROJECT_CODE_IS_EMPTY AND MESSAGE_PROJECT_CODE </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

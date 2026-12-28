@@ -1,0 +1,185 @@
+<ebml language="tr" pid="RG_ELUS_CANCEL_FORM2.ebml" size="405x215" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">1</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">405,215</p>
+                    <p name="popup">true</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Elus Onay Formu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.tpDef">
+                    <style>
+                        <p name="background">255,255,153</p>
+                        <p name="bounds">45,68,305,30</p>
+                        <p name="content">Plain</p>
+                        <p name="contentType">text/plain</p>
+                        <p name="editable">true</p>
+                        <p name="enabled">false</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="limit">-1</p>
+                        <p name="mustEnter">false</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">İşlem Detay Formunu Kaydetmek istiyor musunuz?</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtOid">
+                    <style>
+                        <p name="autoSkip">false</p>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">185,30,110,20</p>
+                        <p name="contentType">Plain</p>
+                        <p name="editable">true</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="horizontalAlignment">10</p>
+                        <p name="limit">-1</p>
+                        <p name="minCharCount">0</p>
+                        <p name="mustEnter">false</p>
+                        <p name="mustFill">false</p>
+                        <p name="readOnly">false</p>
+                        <p name="tabOrder">0</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                        <p name="zeroPad">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSFilePicker" id="Page.JCSFilePicker08534">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="binary">true</p>
+                        <p name="bounds">25,120,230,25</p>
+                        <p name="createFolders">false</p>
+                        <p name="dialogType">0</p>
+                        <p name="fileSelectionMode">0</p>
+                        <p name="fileSizeLimit">0</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="initialDirectory">C:\</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="saveOverride">false</p>
+                        <p name="selected">C:\form.pdf</p>
+                        <p name="visible">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.fileContent">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">127,26,200,30</p>
+                        <p name="content">Plain</p>
+                        <p name="contentType">text/plain</p>
+                        <p name="editable">false</p>
+                        <p name="enabled">true</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="limit">-1</p>
+                        <p name="mustEnter">false</p>
+                        <p name="tabOrder">0</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.JCSStringUtility10126">
+                    <style>
+                        <p name="bounds">29,119,50,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.JCSButton0257">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">295,115,50,40</p>
+                        <p name="enabled">true</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="horizontalAlignment">0</p>
+                        <p name="icon">core/Save.gif</p>
+                        <p name="tabOrder">0</p>
+                        <p name="visible">true</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="FILE_SELECTED" type="action">
+                <p id="Page.JCSFilePicker08534" m="setSelected">
+                    <comp id="Page.JCSStringUtility10126" m="concat">
+                        <comp id="Page.JCSFilePicker08534" m="getSelected"/>
+                        <value>.pdf</value>
+                    </comp>
+                </p>
+            </lC>
+            <lC ref="MESSAGE" rule="SUCCESS" type="action"/>
+            <lC ref="Page_pageLoad" type="action">
+                <var id="VAR_REP_NAME"/>
+                <rC s="MKK_GET_ELUS_FORM" status="0">
+                    <inputs>
+                        <p id="Page.txtOid" m="getText" n="OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.fileContent" m="getText" n="CONTENT"/>
+                        <var id="FILE_NAME" n="FILE_NAME"/>
+                    </outputs>
+                </rC>
+                <ref>TIP1_SELECTED</ref>
+            </lC>
+            <lC ref="SAVE_actionPerformed" type="action">
+                <ref rule="IS_DOWNLOAD_OK">TIP1_SELECTED</ref>
+                <p id="Page.JCSFilePicker08534" m="save" rule="IS_DOWNLOAD_OK"/>
+                <ref rule="IS_DOWNLOAD_OK">MESSAGE</ref>
+            </lC>
+            <lC ref="TIP1_SELECTED" type="action">
+                <p id="Page.JCSFilePicker08534" m="setBinary">true</p>
+                <p id="Page.JCSFilePicker08534" m="setContent">
+                    <comp id="Page.fileContent" m="getText"/>
+                </p>
+                <p id="Page.JCSFilePicker08534" m="addFilter">
+                    <value>pdf</value>
+                    <value>PDF Dosyası</value>
+                </p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.JCSButton0257" n="actionPerformed" type="event">
+                <ref>SAVE_actionPerformed</ref>
+            </lC>
+            <lC id="Page.JCSFilePicker08534" n="fileSelected" type="event">
+                <ref>FILE_SELECTED</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="EXT"/>
+        <var id="FILE_NAME"/>
+        <var id="OID"/>
+        <var id="VAR_REP_NAME"/>
+    </data>
+    <ruleset>
+        <message id="SUCCESS" messageType="INFO" title="FORM" type="OK">Form kaydedildi.</message>
+        <rule id="IS_DOWNLOAD_OK" op="NE" source="comp:Page.fileContent" sourceMethod="getText" target="const:"/>
+    </ruleset>
+    <methodset>
+        <function id="PARAMS">
+            <fp name="OID">
+                <comp id="Page.txtOid" m="getText"/>
+            </fp>
+            <fp name="FROM_SCREEN">
+                <value>1</value>
+            </fp>
+        </function>
+    </methodset>
+    <fork/>
+    <script/>
+</ebml>

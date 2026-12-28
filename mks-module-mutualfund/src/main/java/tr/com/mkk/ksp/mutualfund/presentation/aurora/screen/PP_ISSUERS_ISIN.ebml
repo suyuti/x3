@@ -1,0 +1,127 @@
+<ebml v="@VERSION@" pid="PP_ISSUERS_ISIN.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">ISIN Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">275,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,140,391,341</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="ISIN" width="130" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN_DESC" width="207" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN_ACIKLAMA">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.temizleButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Temizle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.hdnMbrCode">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">140,30,118,28</p>
+                        <p name="editable">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSLabel45854">
+                    <style>
+                        <p name="bounds">10,30,120,30</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSLabel24779">
+                    <style>
+                        <p name="bounds">10,70,100,20</p>
+                        <p name="text">Kıymet Durumu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.cmbKıymetDurumu">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">140,65,115,25</p>
+                        <p name="focusable">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtKiymetDurumu">
+                    <style>
+                        <p name="bounds">270,60,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Kıymet_actionPerformed">
+                <p m="setText" id="Page.txtKiymetDurumu">
+                    <comp m="getSelectedText" id="Page.cmbKıymetDurumu"/>
+                </p>
+            </lC>
+            <lC type="action" ref="Page_pageLoad">
+                <p m="setSelectedIndex" id="Page.cmbKıymetDurumu">0</p>
+                <p m="setText" rule="!MKK_KULLANICISI_MI" id="Page.hdnMbrCode">
+                    <var id="$organization"/>
+                </p>
+            </lC>
+            <lC type="action" ref="temizle">
+                <p m="setSelectedIndex" id="Page.cmbKıymetDurumu">-1</p>
+                <ref>Page_pageLoad</ref>
+                <p m="setText" rule="MKK_KULLANICISI_MI" id="Page.hdnMbrCode"/>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.temizleButton">
+                <ref>temizle</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.cmbKıymetDurumu">
+                <ref>Kıymet_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <d id="Page.cmbKıymetDurumu">
+            <data n="Y">Aktif</data>
+            <data n="N">Pasif</data>
+        </d>
+    </data>
+    <ruleset>
+        <rule source="var:$organization" target="const:MKK" op="EQ" id="MKK_KULLANICISI_MI"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

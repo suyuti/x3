@@ -1,0 +1,373 @@
+<ebml language="tr" pid="TM18.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM18 ISIN-ENDEKS TANIMLAMA</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlEndeks">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,40,1000,606</p>
+                        <p name="title"> Endeks Tanımlama </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.lblAltSktKodu">
+                        <style>
+                            <p name="bounds">25,80,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">MIC Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.lblAltSktKoduAcklm">
+                        <style>
+                            <p name="bounds">25,150,185,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">MIC Kodu A&#xe7;ıklama</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlEndeks.txtMicDesc">
+                        <style>
+                            <p name="bounds">25,175,291,25</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">50</p>
+                            <p name="mustEnter">true</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlEndeks.hbMic">
+                        <style>
+                            <p name="bounds">25,105,235,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">4</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_MIC</p>
+                            <p name="inputs">Page.pnlEndeks.hbMic~Page.pnlEndeks.hbMic.Page.MIC_KODU$</p>
+                            <p name="outputs">Page.pnlEndeks.hbMic.Page.DefaultTable.MIC_KODU~Page.pnlEndeks.hbMic$Page.pnlEndeks.hbMic.Page.DefaultTable.MIC_ADI~Page.pnlEndeks.txtMicDesc$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlEndeks.tblIsinEndeks">
+                        <style>
+                            <p name="bounds">385,295,470,185</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="extendable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">500</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SEC" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="SEC" type="CHECKBOX_ADAPTER" visible="true" width="35">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENDEKS_CODE" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ENDEKS KODU" type="TEXT_ADAPTER" visible="true" width="115">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="letterCase">UpperCase</p>
+                                            <p name="readOnly">true</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENDEKS_DESC" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="A&#xc7;IKLAMA" type="TEXT_ADAPTER" visible="true" width="273">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="letterCase">UpperCase</p>
+                                            <p name="readOnly">true</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IMKB_DATE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="IMKB Tarihi" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlEndeks.tblEndeks">
+                        <style>
+                            <p name="bounds">385,70,470,185</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="extendable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">500</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SEC" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="SEC" type="CHECKBOX_ADAPTER" visible="true" width="35">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENDEKS_CODE" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ENDEKS KODU" type="TEXT_ADAPTER" visible="true" width="115">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="letterCase">UpperCase</p>
+                                            <p name="readOnly">true</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENDEKS_DESC" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="A&#xc7;IKLAMA" type="TEXT_ADAPTER" visible="true" width="273">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="letterCase">UpperCase</p>
+                                            <p name="readOnly">true</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.lblIsin">
+                        <style>
+                            <p name="bounds">20,330,165,30</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlEndeks.hbIsin">
+                        <style>
+                            <p name="bounds">20,365,240,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="editable">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">12</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_ISIN</p>
+                            <p name="inputs">Page.pnlEndeks.hbIsin~Page.pnlEndeks.hbIsin.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlEndeks.hbIsin.Page.DefaultTable.ISIN_KODU~Page.pnlEndeks.hbIsin$Page.pnlEndeks.hbIsin.Page.DefaultTable.ISIN_ADI~Page.pnlEndeks.txtIsinDesc$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.lblIsinDesc">
+                        <style>
+                            <p name="bounds">25,425,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN a&#xe7;ıklama</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlEndeks.txtIsinDesc">
+                        <style>
+                            <p name="bounds">20,455,255,25</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.JCSLabel18905">
+                        <style>
+                            <p name="bounds">385,270,230,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN ENDEKS TABLOSU</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.JCSLabel4664">
+                        <style>
+                            <p name="bounds">385,40,190,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ENDEKSLER TABLOSU</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlEndeks.btEndeksler">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">30,230,115,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">ENDEKS</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.pnlEndeks.dtIMKB">
+                        <style>
+                            <p name="bounds">105,30,110,25</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlEndeks.lblIMKBDate">
+                        <style>
+                            <p name="bounds">25,30,70,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">IMKB Tarihi</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="DELETE" type="action">
+                <var id="PURPOSE">D</var>
+                <rC s="MKK_TM18AU_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlEndeks.hbMic" m="getText" n="MIC"/>
+                        <p id="Page.pnlEndeks.hbIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlEndeks.tblIsinEndeks" m="getName" n="PARAMETRELER1"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="EKLE" type="action">
+                <ref>SAVE</ref>
+                <ref>MIC_CHANGE</ref>
+                <ref>ISIN_CHANGE</ref>
+            </lC>
+            <lC ref="ENDEKS" type="action">
+                <page newFrame="0" popup="0">
+                    <value>SSCommon.ebml</value>
+                </page>
+            </lC>
+            <lC ref="ISIN_CHANGE" type="action">
+                <rC s="MKK_TM18AU_LIST_ISIN_ENDEKS_FOR_TABLE" status="0">
+                    <inputs>
+                        <p id="Page.pnlEndeks.hbMic" m="getText" n="MIC"/>
+                        <p id="Page.pnlEndeks.hbIsin" m="getText" n="ISIN"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlEndeks.tblIsinEndeks" m="getName" n="PARAMETRELER"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="MIC_CHANGE" type="action">
+                <rC s="MKK_SS_LIST_MIC_ENDEKS_FOR_TABLE" status="0">
+                    <inputs>
+                        <p id="Page.pnlEndeks.hbMic" m="getText" n="MIC"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlEndeks.tblEndeks" m="getName" n="PARAMETRELER"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page.rgButtons.Page.btnGuncelle_actionPerformed" type="action">
+                <ref>UPDATE</ref>
+                <ref>MIC_CHANGE</ref>
+                <ref>ISIN_CHANGE</ref>
+            </lC>
+            <lC ref="Page.rgButtons.Page.btnSil_actionPerformed" type="action">
+                <ref>DELETE</ref>
+                <ref>MIC_CHANGE</ref>
+                <ref>ISIN_CHANGE</ref>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.pnlEndeks.hbMic" m="setText">XIST</p>
+                <p id="Page.pnlEndeks.hbMic" m="executeQuery"/>
+                <ref>MIC_CHANGE</ref>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.pnlEndeks.hbIsin" m="setText">
+                    <var id="ISIN"/>
+                </p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.pnlEndeks.dtIMKB" m="setText">
+                    <var id="$today"/>
+                </p>
+            </lC>
+            <lC ref="SAVE" type="action">
+                <var id="PURPOSE">S</var>
+                <rC s="MKK_TM18AU_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlEndeks.hbMic" m="getText" n="MIC"/>
+                        <p id="Page.pnlEndeks.hbIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlEndeks.tblEndeks" m="getName" n="PARAMETRELER"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                        <p id="Page.pnlEndeks.dtIMKB" m="getText" n="IMKB_DATE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC ref="UPDATE" type="action">
+                <var id="PURPOSE">U</var>
+                <rC s="MKK_TM18AU_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlEndeks.hbMic" m="getText" n="MIC"/>
+                        <p id="Page.pnlEndeks.hbIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlEndeks.tblIsinEndeks" m="getName" n="PARAMETRELER"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>EKLE</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>Page.rgButtons.Page.btnGuncelle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>Page.rgButtons.Page.btnSil_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlEndeks.hbMic" n="actionPerformed" type="event">
+                <ref>MIC_CHANGE</ref>
+            </lC>
+            <lC id="Page.pnlEndeks.hbIsin" n="actionPerformed" type="event">
+                <ref>ISIN_CHANGE</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.pnlEndeks.btEndeksler" n="actionPerformed" type="event">
+                <ref>ENDEKS</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACTION"/>
+        <var id="VAR"/>
+        <var id="ROW"/>
+        <var id="PURPOSE"/>
+        <var id="MIC"/>
+        <var id="ISIN"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

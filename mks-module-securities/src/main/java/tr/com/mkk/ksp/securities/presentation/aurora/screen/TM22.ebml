@@ -1,0 +1,606 @@
+<ebml language="tr" pid="TM22.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM22 K&#xfc;p&#xfc;r Onay / İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlKupurEntry">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">0,0,1000,719</p>
+                        <p name="title">K&#xfc;p&#xfc;r Giriş Onaylama / İptal</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lblISIN">
+                        <style>
+                            <p name="bounds">30,40,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN : </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lblAddDef">
+                        <style>
+                            <p name="bounds">30,100,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Ek Tanım :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKupurEntry.btnListele">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">630,125,111,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Listele</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlKupurEntry.PP_EK_TANIM_SORGU">
+                        <style>
+                            <p name="bounds">30,125,145,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">9</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_EK_TANIM_SORGULA</p>
+                            <p name="inputs">Page.pnlKupurEntry.PP_EK_TANIM_SORGU~Page.pnlKupurEntry.PP_EK_TANIM_SORGU.Page.txtektanimkodu$</p>
+                            <p name="outputs">Page.pnlKupurEntry.PP_EK_TANIM_SORGU.Page.DefaultTable.EK_TANIM_KODU~Page.pnlKupurEntry.PP_EK_TANIM_SORGU$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlKupurEntry.rgnButton">
+                        <style>
+                            <p name="bounds">0,675,1000,40</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="regionName">RG_MKK_BUTTONSET</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlKupurEntry.tblSonuc">
+                        <style>
+                            <p name="bounds">5,187,980,370</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="extendable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">20</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="SEC" type="CHECKBOX_ADAPTER" visible="true" width="50">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="90">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EKTANIM" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Ek Tanımı" type="TEXT_ADAPTER" visible="true" width="64">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TERTIBI" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Tertibi" type="CURRENCY_ADAPTER" visible="true" width="45">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TERTIPGRUBU" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Tertip Grubu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NAMAHAMILINE" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Nama/Hamiline" type="COMBO_ADAPTER" visible="true" width="102">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_NAMA_HAMILINE</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KUPUR" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="K&#xfc;p&#xfc;r" type="TEXT_ADAPTER" visible="true" width="46">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="text">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ILKSERINO" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Başlangı&#xe7; Seri No" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SONSERINO" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Bitiş Seri No" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADET" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Adet" type="TEXT_ADAPTER" visible="true" width="43">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="text">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CURR_CODE" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="D&#xf6;viz Kodu" type="COMBO_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_PARA_BIRIMI</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TEMETTUKUPONNO" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Temett&#xfc; Kupon No" type="TEXT_ADAPTER" visible="true" width="109">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="RUCHANKUPONNO" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="R&#xfc;&#xe7;han Kupon No" type="TEXT_ADAPTER" visible="true" width="127">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IPTALDURUMU" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="İptal Durumu" type="COMBO_ADAPTER" visible="true" width="107">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_TM16_IPTALDURUMU</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IMHADURUMU" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="İmha Durumu" type="COMBO_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_TM16_IMHADURUMU</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SPKKAYITDURUMU" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="SPK Kayıt Drumu" type="COMBO_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_TM16_SPKKAYITDRM</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KAYDILESMEDURUMU" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Kaydileşme Durumu" type="COMBO_ADAPTER" visible="true" width="119">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_TM16_KAYDILESMEDURUM</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_DURUMU" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="Kıymet Durumu" type="COMBO_ADAPTER" visible="true" width="99">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_OPPOSE</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NOMINAL" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="Nominal" type="CURRENCY_ADAPTER" visible="true" width="85">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">20,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="STATUS_CODE" importable="true" menuVisible="true" order="19" searchFilter="false" sortState="0" title="Status Code" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="REF_NO" importable="true" menuVisible="true" order="20" searchFilter="false" sortState="0" title="Referans Numarası" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="text">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlKupurEntry.txtRefNo">
+                        <style>
+                            <p name="bounds">367,130,110,20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lblRefNo">
+                        <style>
+                            <p name="bounds">237,130,130,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Referans Numarası:</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlKupurEntry.txttertip">
+                        <style>
+                            <p name="bounds">367,55,110,20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lbltertip">
+                        <style>
+                            <p name="bounds">237,55,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Tertip</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lbltertipGrubu">
+                        <style>
+                            <p name="bounds">237,90,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Tertip Grubu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlKupurEntry.txttertipGrubu">
+                        <style>
+                            <p name="bounds">367,90,110,20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlKupurEntry.txtIsin">
+                        <style>
+                            <p name="bounds">31,65,145,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">12</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_ISIN</p>
+                            <p name="inputs">Page.pnlKupurEntry.txtIsin~Page.pnlKupurEntry.txtIsin.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlKupurEntry.txtIsin.Page.DefaultTable.ISIN_KODU~Page.pnlKupurEntry.txtIsin$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lblNominalToplam">
+                        <style>
+                            <p name="bounds">767,570,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Nominal Toplam:</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlKupurEntry.txtNominalToplam">
+                        <style>
+                            <p name="bounds">872,570,110,20</p>
+                            <p name="buttonVisible">false</p>
+                            <p name="decimalSeparator">.</p>
+                            <p name="pattern">20,3</p>
+                            <p name="text">0.000</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKupurEntry.btnFirstPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">668,607,50,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&lt;&lt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKupurEntry.btnPrevPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">723,607,44,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text"> &lt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlKupurEntry.txtPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">773,607,40,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="editable">false</p>
+                            <p name="focusable">false</p>
+                            <p name="horizontalAlignment">4</p>
+                            <p name="text">1</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlKupurEntry.lblOf">
+                        <style>
+                            <p name="bounds">813,607,21,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">  / </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlKupurEntry.txtAll">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">833,607,40,25</p>
+                            <p name="editable">false</p>
+                            <p name="focusable">false</p>
+                            <p name="text">1</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKupurEntry.btnNextPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">878,607,51,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text"> &gt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKupurEntry.btnLastPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">933,607,50,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&gt;&gt;</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="FIRST_PAGE" type="action">
+                <var id="OP_TYPE">FIRST</var>
+                <ref>getDenominationEntries</ref>
+            </lC>
+            <lC ref="getDenominationEntries" type="action">
+                <ref rule="IS_ISIN_OR_REF_NO_EMPTY">ISIN_OR_REF_NO_BOS_HATA_MESAJI_VER</ref>
+                <rC rule="!IS_ISIN_OR_REF_NO_EMPTY" s="MKK_TM22_SORGULA" status="0">
+                    <inputs>
+                        <p id="Page.pnlKupurEntry.PP_EK_TANIM_SORGU" m="getText" n="EKTANIMKODU"/>
+                        <p id="Page.pnlKupurEntry.txtIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlKupurEntry.txttertip" m="getText" n="TERTIBI"/>
+                        <p id="Page.pnlKupurEntry.txttertipGrubu" m="getText" n="TERTIPGRUBU"/>
+                        <p id="Page.pnlKupurEntry.txtRefNo" m="getText" n="REF_NO"/>
+                        <var id="OP_TYPE" n="OP_TYPE"/>
+                        <p id="Page.pnlKupurEntry.txtPage" m="getText" n="PAGE_NUMBER"/>
+                        <p id="Page.pnlKupurEntry.txtAll" m="getText" n="PAGE_COUNT"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlKupurEntry.tblSonuc" m="getName" n="TBLSONUC"/>
+                        <p id="Page.pnlKupurEntry.txtNominalToplam" m="getText" n="NOMINAL_TOPLAM"/>
+                        <p id="Page.pnlKupurEntry.txtAll" m="getText" n="PAGE_COUNT"/>
+                        <p id="Page.pnlKupurEntry.txtPage" m="getText" n="PAGE_NUMBER"/>
+                    </outputs>
+                </rC>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC ref="ISIN_OR_REF_NO_BOS_HATA_MESAJI_VER" rule="ISIN_OR_REF_NO_BOS_HATA_MESAJI" type="action"/>
+            <lC ref="LAST_PAGE" type="action">
+                <var id="OP_TYPE">LAST</var>
+                <ref>getDenominationEntries</ref>
+            </lC>
+            <lC ref="NEXT_PAGE" type="action">
+                <var id="OP_TYPE">NEXT</var>
+                <ref>getDenominationEntries</ref>
+            </lC>
+            <lC ref="Page.pnlKupurEntry.btnListele_actionPerformed" type="action">
+                <ref>getDenominationEntries</ref>
+            </lC>
+            <lC ref="Page.pnlKupurEntry.chkSelectAll_itemStateSelected" type="action">
+                <ref>selectAll</ref>
+            </lC>
+            <lC ref="Page.pnlKupurEntry.chkSelectAll_itemStateUnSelected" type="action">
+                <ref>unSelectAll</ref>
+            </lC>
+            <lC ref="Page.pnlKupurEntry.rgnButton.Page.btnIptal_actionPerformed" type="action">
+                <var id="OP_TYPE">IPTAL</var>
+                <var id="VAL_BUTTON">IPTAL</var>
+                <rC s="MKK_APPROVE_CANCEL_KUPUR" status="0">
+                    <inputs>
+                        <p id="Page.pnlKupurEntry.tblSonuc" m="getName" n="TABLE"/>
+                        <var id="VAL_BUTTON" n="VAL_BUTTON"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ERROR_CODE" n="ERROR_CODE"/>
+                    </outputs>
+                </rC>
+                <ref rule="IS_SUCCESS">getDenominationEntries</ref>
+                <p id="Page.pnlKupurEntry.txtNominalToplam" m="setText"/>
+                <ref>Page.pnlKupurEntry.btnListele_actionPerformed</ref>
+            </lC>
+            <lC ref="Page.pnlKupurEntry.rgnButton.Page.btnOnay_actionPerformed" type="action">
+                <var id="OP_TYPE">ONAY</var>
+                <var id="VAL_BUTTON">ONAY</var>
+                <rC s="MKK_APPROVE_CANCEL_KUPUR" status="0">
+                    <inputs>
+                        <p id="Page.pnlKupurEntry.tblSonuc" m="getName" n="TABLE"/>
+                        <var id="VAL_BUTTON" n="VAL_BUTTON"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ERROR_CODE" n="ERROR_CODE"/>
+                    </outputs>
+                </rC>
+                <ref rule="IS_SUCCESS">getDenominationEntries</ref>
+                <p id="Page.pnlKupurEntry.txtNominalToplam" m="setText"/>
+                <ref>Page.pnlKupurEntry.btnListele_actionPerformed</ref>
+            </lC>
+            <lC ref="PAGE_CONTROL" type="action">
+                <p id="Page.pnlKupurEntry.btnPrevPage" m="setEnabled" rule="IS_FIRST_PAGE">false</p>
+                <p id="Page.pnlKupurEntry.btnPrevPage" m="setEnabled" rule="!IS_FIRST_PAGE">true</p>
+                <p id="Page.pnlKupurEntry.btnFirstPage" m="setEnabled" rule="IS_FIRST_PAGE">false</p>
+                <p id="Page.pnlKupurEntry.btnFirstPage" m="setEnabled" rule="!IS_FIRST_PAGE">true</p>
+                <p id="Page.pnlKupurEntry.btnNextPage" m="setEnabled" rule="IS_LAST_PAGE">false</p>
+                <p id="Page.pnlKupurEntry.btnNextPage" m="setEnabled" rule="!IS_LAST_PAGE">true</p>
+                <p id="Page.pnlKupurEntry.btnLastPage" m="setEnabled" rule="IS_LAST_PAGE">false</p>
+                <p id="Page.pnlKupurEntry.btnLastPage" m="setEnabled" rule="!IS_LAST_PAGE">true</p>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <var id="OP_TYPE">FIRST</var>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnSorgula" m="setEnabled">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnOnay" m="setVisible">true</p>
+                <var id="MEMID">
+                    <var id="$organization"/>
+                </var>
+                <var id="USER_CODE">
+                    <var id="$username"/>
+                </var>
+                <var id="MBR_ID">
+                    <var id="$organization"/>
+                </var>
+                <ref>privilege</ref>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnOnay" m="setEnabled" rule="!ENOUGH_PRIVILEGE_0">false</p>
+                <p id="Page.pnlKupurEntry.rgnButton.Page.btnIptal" m="setEnabled" rule="!ENOUGH_PRIVILEGE_1">false</p>
+                <p id="Page.pnlKupurEntry.btnListele" m="setEnabled" rule="!ENOUGH_PRIVILEGE">false</p>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC ref="PREV_PAGE" type="action">
+                <var id="OP_TYPE">PREV</var>
+                <ref>getDenominationEntries</ref>
+            </lC>
+            <lC ref="privilege" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="USER_CODE" n="USER_CODE"/>
+                        <var id="MBR_ID" n="MBR_ID"/>
+                        <var id="MSG_FNC" n="MSG_TYPE_0"/>
+                        <var id="PURPOSE_0" n="PURPOSE_0"/>
+                        <var id="MSG_FNC" n="MSG_TYPE_1"/>
+                        <var id="PURPOSE_1" n="PURPOSE_1"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HAS_PRIVILEGE_0" n="HAS_PRIVILAGE_0"/>
+                        <var id="HAS_PRIVILEGE_1" n="HAS_PRIVILAGE_1"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="selectAll" type="action"/>
+            <lC ref="temizler" type="action">
+                <p id="Page" m="cleanup"/>
+                <p id="Page.pnlKupurEntry.txtPage" m="setText">1</p>
+                <p id="Page.pnlKupurEntry.txtAll" m="setText">1</p>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC ref="unSelectAll" type="action"/>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.btnListele" n="actionPerformed" type="event">
+                <ref>FIRST_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.rgnButton.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>Page.pnlKupurEntry.rgnButton.Page.btnOnay_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.rgnButton.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>Page.pnlKupurEntry.rgnButton.Page.btnIptal_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.rgnButton.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>temizler</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.btnFirstPage" n="actionPerformed" type="event">
+                <ref>FIRST_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.btnPrevPage" n="actionPerformed" type="event">
+                <ref>PREV_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.btnNextPage" n="actionPerformed" type="event">
+                <ref>NEXT_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlKupurEntry.btnLastPage" n="actionPerformed" type="event">
+                <ref>LAST_PAGE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ERROR_CODE"/>
+        <var id="HAS_PRIVILEGE_0"/>
+        <var id="HAS_PRIVILEGE_1"/>
+        <var id="MBR_ID"/>
+        <var id="MEMID"/>
+        <var id="MSG_FNC">TM</var>
+        <var id="PURPOSE_0">MENKUL_KIYMET_KUPUR_ONAY_IPTAL</var>
+        <var id="PURPOSE_1">MENKUL_KIYMET_KUPUR_ONAY_IPTAL</var>
+        <var id="USER_CODE"/>
+        <var id="USERID"/>
+        <var id="VAL_BUTTON"/>
+        <var id="OP_TYPE"/>
+    </data>
+    <ruleset>
+        <message id="ISIN_OR_REF_NO_BOS_HATA_MESAJI" messageType="ERROR" title="" type="OK">Isin kodu veya Referans Numarası boş olamaz.</message>
+        <rule id="ENOUGH_PRIVILEGE_0" op="EQ" source="var:HAS_PRIVILEGE_0" target="const:1"/>
+        <rule id="ENOUGH_PRIVILEGE_1" op="EQ" source="var:HAS_PRIVILEGE_1" target="const:1"/>
+        <rule id="IS_ISIN_EMPTY" op="EQ" source="comp:Page.pnlKupurEntry.txtIsin" sourceMethod="getText" target="const:"/>
+        <rule id="IS_ORG_MKK" op="EQ" source="var:MEMID" target="const:MKK"/>
+        <rule id="IS_REF_NO_EMPTY" op="EQ" source="comp:Page.pnlKupurEntry.txtRefNo" sourceMethod="getText" target="const:"/>
+        <rule id="IS_SUCCESS" op="EQ" source="var:ERROR_CODE" target="const:0000"/>
+        <rule id="IS_FIRST_PAGE" op="EQ" source="comp:Page.pnlKupurEntry.txtPage" sourceMethod="getText" target="const:1"/>
+        <rule id="IS_LAST_PAGE" op="EQ" source="comp:Page.pnlKupurEntry.txtAll" sourceMethod="getText" target="comp:Page.pnlKupurEntry.txtPage" targetMethod="getText"/>
+        <rule id="ENOUGH_PRIVILEGE"> ( ENOUGH_PRIVILEGE_0 OR ENOUGH_PRIVILEGE_1 ) </rule>
+        <rule id="IS_ISIN_OR_REF_NO_EMPTY"> IS_ISIN_EMPTY AND IS_REF_NO_EMPTY </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

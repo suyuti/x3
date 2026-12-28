@@ -1,0 +1,124 @@
+<ebml v="@VERSION@" pid="PP_FOLDER_UNSOLICITED.ebml" size="450x550" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">450,550</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">35,36,65,25</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUye">
+                    <style>
+                        <p name="bounds">150,36,135,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="readOnly">true</p>
+                        <p name="inputs"/>
+                        <p name="outputs"/>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblDizin">
+                    <style>
+                        <p name="bounds">35,81,84,25</p>
+                        <p name="text">Dizin Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtDizin">
+                    <style>
+                        <p name="bounds">150,81,135,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">175,141,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">Temizle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">300,141,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">5,201,434,307</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="tabOrder">0</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="OID" width="15" editable="true" menuVisible="true" visible="false" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OID">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DIZIN" width="75" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Dizin Id">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DIZIN_ADI" width="154" editable="true" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Dizin Adı">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="MBR_ID" width="75" editable="true" menuVisible="true" visible="true" order="3" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;ye Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="USER" width="86" editable="true" menuVisible="true" visible="true" order="4" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Kullanici">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="MBR_TYPE_CODE" width="75" editable="true" menuVisible="true" visible="false" order="5" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;ye Tipi Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="MBR_TYPE_DESC" width="75" editable="true" menuVisible="true" visible="false" order="6" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;ye Tipi A&#xe7;ıklaması">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Temizle">
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.txtDizin"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>Temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

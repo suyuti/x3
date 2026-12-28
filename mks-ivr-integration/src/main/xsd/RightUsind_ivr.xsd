@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/rightusing/message/webservice/v0_001" xmlns="http://ksp.mkk.com.tr/rightusing/message/webservice/v0_001" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="RightUsing">
+		<xs:annotation>
+			<xs:documentation>Hak kullanımıyla ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="GetRightUsingInfo">
+								<xs:annotation>
+									<xs:documentation>Hak kullanımıyla ilgili tüm bilgileri(genel, pay alma, temettü, vb.) almak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

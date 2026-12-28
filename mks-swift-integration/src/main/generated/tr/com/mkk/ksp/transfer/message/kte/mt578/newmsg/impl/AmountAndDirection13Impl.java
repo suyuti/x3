@@ -1,0 +1,170 @@
+/*
+ * XML Type:  AmountAndDirection13
+ * Namespace: http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG
+ * Java type: tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.AmountAndDirection13
+ *
+ * Automatically generated - do not modify.
+ */
+package tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.impl;
+/**
+ * An XML AmountAndDirection13(@http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG).
+ *
+ * This is a complex type.
+ */
+public class AmountAndDirection13Impl extends org.apache.xmlbeans.impl.values.XmlComplexContentImpl implements tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.AmountAndDirection13
+{
+    private static final long serialVersionUID = 1L;
+    
+    public AmountAndDirection13Impl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType);
+    }
+    
+    private static final javax.xml.namespace.QName AMT$0 = 
+        new javax.xml.namespace.QName("http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG", "Amt");
+    private static final javax.xml.namespace.QName CDTDBTIND$2 = 
+        new javax.xml.namespace.QName("http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG", "CdtDbtInd");
+    
+    
+    /**
+     * Gets the "Amt" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount getAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount)get_store().find_element_user(AMT$0, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target;
+        }
+    }
+    
+    /**
+     * Sets the "Amt" element
+     */
+    public void setAmt(tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount amt)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount)get_store().find_element_user(AMT$0, 0);
+            if (target == null)
+            {
+                target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount)get_store().add_element_user(AMT$0);
+            }
+            target.set(amt);
+        }
+    }
+    
+    /**
+     * Appends and returns a new empty "Amt" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount addNewAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINActiveOrHistoricCurrencyAndAmount)get_store().add_element_user(AMT$0);
+            return target;
+        }
+    }
+    
+    /**
+     * Gets the "CdtDbtInd" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode.Enum getCdtDbtInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(CDTDBTIND$2, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode.Enum)target.getEnumValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "CdtDbtInd" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode xgetCdtDbtInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode)get_store().find_element_user(CDTDBTIND$2, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "CdtDbtInd" element
+     */
+    public boolean isSetCdtDbtInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(CDTDBTIND$2) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "CdtDbtInd" element
+     */
+    public void setCdtDbtInd(tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode.Enum cdtDbtInd)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(CDTDBTIND$2, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(CDTDBTIND$2);
+            }
+            target.setEnumValue(cdtDbtInd);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "CdtDbtInd" element
+     */
+    public void xsetCdtDbtInd(tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode cdtDbtInd)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode)get_store().find_element_user(CDTDBTIND$2, 0);
+            if (target == null)
+            {
+                target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.CreditDebitCode)get_store().add_element_user(CDTDBTIND$2);
+            }
+            target.set(cdtDbtInd);
+        }
+    }
+    
+    /**
+     * Unsets the "CdtDbtInd" element
+     */
+    public void unsetCdtDbtInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(CDTDBTIND$2, 0);
+        }
+    }
+}

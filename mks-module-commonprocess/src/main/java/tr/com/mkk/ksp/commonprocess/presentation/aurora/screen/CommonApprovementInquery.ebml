@@ -1,0 +1,447 @@
+<ebml language="tr" pid="CommonApprovementInquery.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Ortak Onay Sorgulama Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.buttons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.panelResult">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,165,1000,1000</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.panelResult.tblInqueryResults">
+                        <style>
+                            <p name="bounds">10,45,975,420</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">20</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="HISTORY" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Tarih&#xe7;e" type="BUTTON_ADAPTER" visible="true" width="50">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/ComponentGroup.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="LOG" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Değişim" type="BUTTON_ADAPTER" visible="true" width="55">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/Domains.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DATA" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Veri" type="BUTTON_ADAPTER" visible="true" width="50">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/Member.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RECEIVED_DATE" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Tarih" type="DATETIME_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PROCESS_DESC" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="S&#xfc;re&#xe7; T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="150">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="STATE_DESCRIPTION" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Adım" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MBR_ID" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="USER_CODE" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Kullanıcı Kodu" type="TEXT_ADAPTER" visible="true" width="90">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MESSAGE_ID" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Mesaj No" type="TEXT_ADAPTER" visible="true" width="90">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">4</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ORDER_NO" importable="false" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Sıra No" type="TEXT_ADAPTER" visible="true" width="60">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">4</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="STATUS" importable="false" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Durum" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IS_ERROR_OCCURED" importable="false" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Hata Oluştu" type="CHECKBOX_ADAPTER" visible="true" width="60">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IS_UPDATED" importable="false" menuVisible="true" order="13" searchFilter="false" sortState="0" title="G&#xfc;ncellendi" type="CHECKBOX_ADAPTER" visible="true" width="95">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.entryFilterPanel">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,5,1000,150</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblMessageID">
+                        <style>
+                            <p name="bounds">76,15,60,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj ID</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblSenderReference">
+                        <style>
+                            <p name="bounds">76,48,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Referans No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.entryFilterPanel.txtMessageID">
+                        <style>
+                            <p name="bounds">161,15,150,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.entryFilterPanel.txtSenderReference">
+                        <style>
+                            <p name="bounds">161,48,150,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblStartDate">
+                        <style>
+                            <p name="bounds">340,15,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Tarihi Aralığı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.entryFilterPanel.dtStartDate">
+                        <style>
+                            <p name="bounds">425,15,90,25</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.entryFilterPanel.dtEndDate">
+                        <style>
+                            <p name="bounds">525,15,90,25</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblSeperator">
+                        <style>
+                            <p name="bounds">518,15,15,25</p>
+                            <p name="font">Dialog,18,0,0,0</p>
+                            <p name="text">-</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblSource">
+                        <style>
+                            <p name="bounds">76,81,50,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Kaynak</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.entryFilterPanel.cmbSource">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">161,81,150,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_CP_REQUEST_TYPES</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblProcessDef">
+                        <style>
+                            <p name="bounds">341,48,95,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">S&#xfc;re&#xe7; T&#xfc;r&#xfc;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.entryFilterPanel.cmbProcessDef">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">425,48,190,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_CP_REQUEST_TYPES</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.entryFilterPanel.btnSorgula">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">515,115,100,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Sorgula</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.entryFilterPanel.tblParameters">
+                        <style>
+                            <p name="bounds">630,15,290,125</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PARAMETER_KEY" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Parametre" type="TEXT_ADAPTER" visible="true" width="125">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PARAMETER_VALUE" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Değer" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblMember">
+                        <style>
+                            <p name="bounds">341,81,70,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&#xdc;ye</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.entryFilterPanel.ppMemberCode">
+                        <style>
+                            <p name="bounds">425,81,190,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_MEMBER_SELECT</p>
+                            <p name="inputs">Page.entryFilterPanel.ppMemberCode~Page.entryFilterPanel.ppMemberCode.Page.txtuyekod$</p>
+                            <p name="outputs">Page.entryFilterPanel.ppMemberCode.Page.DefaultTable.UYEKODU~Page.entryFilterPanel.ppMemberCode$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.entryFilterPanel.lblTextSearch">
+                        <style>
+                            <p name="bounds">76,115,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Değer Arama</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.entryFilterPanel.txtTextSearch">
+                        <style>
+                            <p name="bounds">161,115,150,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="clearPage" type="action">
+                <p id="Page.panelResult.tblInqueryResults" m="cleanup"/>
+                <p id="Page.entryFilterPanel" m="cleanup"/>
+                <ref>page_Load</ref>
+            </lC>
+            <lC ref="getProcessParameters" type="action">
+                <rC s="MKK_COMMON_APPROVEMENT_GET_PROCESS_PARAMETERS" status="0">
+                    <inputs>
+                        <p id="Page.entryFilterPanel.cmbProcessDef" m="getSelectedText" n="PROCESS_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.entryFilterPanel.tblParameters" m="getName" n="PROCESS_PARAMETERS"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="openEntryContentDataPage" type="action">
+                <page newFrame="1" popup="0" title="S&#xfc;re&#xe7; Parametre Listesi">
+                    <value>CommonApprovementInquery_Parameters.ebml</value>
+                    <p name="ENTRY_OID">
+                        <table col="OBJID" id="Page.panelResult.tblInqueryResults"/>
+                    </p>
+                </page>
+            </lC>
+            <lC ref="openEntryHistoryPage" type="action">
+                <page newFrame="1" popup="0" title="Tarih&#xe7;e">
+                    <value>CommonApprovementInquery_History.ebml</value>
+                    <p name="ENTRY_OID">
+                        <table col="OBJID" id="Page.panelResult.tblInqueryResults"/>
+                    </p>
+                </page>
+            </lC>
+            <lC ref="openEntryLogPage" type="action">
+                <page newFrame="1" popup="0" title="Veri Değişimi">
+                    <value>CommonApprovementInquery_Log.ebml</value>
+                    <p name="ENTRY_OID">
+                        <table col="OBJID" id="Page.panelResult.tblInqueryResults"/>
+                    </p>
+                </page>
+            </lC>
+            <lC ref="page_Load" type="action">
+                <rC s="MKK_COMMON_APPROVEMENT_GET_PROCESS_DEFINITION_COMBO_DATA" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.entryFilterPanel.cmbProcessDef" m="getSelectedText" n="PROCESS_DEFS"/>
+                    </outputs>
+                </rC>
+                <rC s="MKK_COMMON_GET_DYNAMIC_PAGE_COMPONENTS" status="0">
+                    <inputs>
+                        <var id="PAGE_CONFIG_OID" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <rC s="MKK_COMMON_GET_TODAY" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.entryFilterPanel.dtStartDate" m="getText" n="TODAY"/>
+                        <p id="Page.entryFilterPanel.dtEndDate" m="getText" n="TODAY"/>
+                    </outputs>
+                </rC>
+                <ref>prepareButtons</ref>
+                <ref>searchProcessEntries</ref>
+            </lC>
+            <lC ref="prepareButtons" type="action">
+                <p id="Page.buttons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.buttons.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.buttons.Page.btnOnay" m="setVisible">false</p>
+                <p id="Page.buttons.Page.btnRed" m="setVisible">false</p>
+                <p id="Page.buttons.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.buttons.Page.btnIptal" m="setVisible">false</p>
+            </lC>
+            <lC ref="searchProcessEntries" type="action">
+                <rC s="MKK_COMMON_APPROVEMENT_SEARCH_PROCESS_ENTRIES" status="0">
+                    <inputs>
+                        <p id="Page.entryFilterPanel.cmbProcessDef" m="getSelectedText" n="PROCESS_DEF_OID"/>
+                        <p id="Page.entryFilterPanel.ppMemberCode" m="getText" n="MBR_ID"/>
+                        <p id="Page.entryFilterPanel.txtMessageID" m="getText" n="MESSAGE_ID"/>
+                        <p id="Page.entryFilterPanel.txtSenderReference" m="getText" n="SENDER_REFERENCE"/>
+                        <p id="Page.entryFilterPanel.dtStartDate" m="getText" n="START_DATE"/>
+                        <p id="Page.entryFilterPanel.dtEndDate" m="getText" n="END_DATE"/>
+                        <p id="Page.entryFilterPanel.cmbSource" m="getSelectedText" n="REQUEST_TYPE"/>
+                        <p id="Page.entryFilterPanel.tblParameters" m="getName" n="PARAMETER_LIST"/>
+                        <p id="Page.entryFilterPanel.txtTextSearch" m="getText" n="TEXT_SEARCH"/>
+                        <p id="Page.entryFilterPanel.cmbProcessDef" m="getSelectedText" n="PROCESS_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.panelResult.tblInqueryResults" m="getName" n="INQUERY_TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>page_Load</ref>
+            </lC>
+            <lC id="Page.buttons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clearPage</ref>
+            </lC>
+            <lC id="Page.entryFilterPanel.btnSorgula" n="actionPerformed" type="event">
+                <ref>searchProcessEntries</ref>
+            </lC>
+            <lC id="Page.entryFilterPanel.cmbProcessDef" n="itemStateChanged" type="event">
+                <ref>getProcessParameters</ref>
+            </lC>
+            <lC id="Page.panelResult.tblInqueryResults.DATA" n="actionPerformed" type="event">
+                <ref>openEntryContentDataPage</ref>
+            </lC>
+            <lC id="Page.panelResult.tblInqueryResults.HISTORY" n="actionPerformed" type="event">
+                <ref>openEntryHistoryPage</ref>
+            </lC>
+            <lC id="Page.panelResult.tblInqueryResults.LOG" n="actionPerformed" type="event">
+                <ref>openEntryLogPage</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="END_DATE">20160628</var>
+        <var id="MBR_ID"/>
+        <var id="NOTE">Onayladim !</var>
+        <var id="OP_TYPE"/>
+        <var id="PAGE_CONFIG_OID">ALT_SEKTOR_ONAY</var>
+        <var id="PAGE_TITLE"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="REQUEST_TYPE"/>
+        <var id="START_DATE">20160620</var>
+        <var id="STEP_DEF_OID"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

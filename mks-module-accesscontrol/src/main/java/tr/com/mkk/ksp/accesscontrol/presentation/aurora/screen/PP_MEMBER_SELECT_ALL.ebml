@@ -1,0 +1,139 @@
+<ebml language="tr" pid="PP_MEMBER_SELECT_ALL.ebml" size="400x500" techVersion="3.0.0" type="1" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">&#xdc;ye Se&#xe7;me Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,130,391,356</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="UYEKODU" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="153">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="UYEADI" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="&#xdc;ye Adı" type="TEXT_ADAPTER" visible="true" width="194">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblislem">
+                    <style>
+                        <p name="bounds">10,30,76,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblmesajtip">
+                    <style>
+                        <p name="bounds">230,50,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">mesajtip</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtuyekod">
+                    <style>
+                        <p name="bounds">90,30,130,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbluyename">
+                    <style>
+                        <p name="bounds">10,60,71,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtuyename">
+                    <style>
+                        <p name="bounds">90,60,130,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblusercode">
+                    <style>
+                        <p name="bounds">220,30,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblSelectionType">
+                    <style>
+                        <p name="bounds">30,100,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page.btnclean_actionPerformed" type="action">
+                <p id="Page.txtuyekod" m="setText"/>
+                <p id="Page.txtuyename" m="setText"/>
+                <p id="Page.DefaultTable" m="cleanup"/>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.lblusercode" m="setText">
+                    <var id="$username"/>
+                </p>
+            </lC>
+            <lC id="Page.btnclean" n="actionPerformed" type="event">
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

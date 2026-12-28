@@ -1,0 +1,101 @@
+<ebml v="@VERSION@" pid="PP_LANGUAGES.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Dil Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">275,95,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,135,391,326</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="LANGUAGE_CODE" width="81" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Dil Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="LANGUAGE_DESC" width="254" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Dil Tanımı">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="OBJID" width="103" editable="false" menuVisible="true" visible="false" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OBJID">
+                                    <style>
+                                        <p name="bounds">0,0,50,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblLanguageCode">
+                    <style>
+                        <p name="bounds">10,30,99,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dil Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblLanguageDesc">
+                    <style>
+                        <p name="bounds">10,60,104,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dil Tanımı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtLanguageDesc">
+                    <style>
+                        <p name="bounds">115,60,255,25</p>
+                        <p name="limit">100</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,95,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtLanguageCode">
+                    <style>
+                        <p name="bounds">115,30,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">6</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="TEMIZLE">
+                <p m="setText" id="Page.txtLanguageDesc"/>
+                <p m="setText" id="Page.txtLanguageCode"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnclean">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

@@ -1,0 +1,108 @@
+<ebml v="@VERSION@" pid="PP_MIC_ENDEKS.ebml" size="410x520" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">410,520</p>
+                    <p name="title">Mic Endeks Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">3,155,387,335</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="MIC_KODU" width="92" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="MIC Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ENDEKS_KODU" width="117" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Endeks Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ENDEKS_ACIKLAMA" width="131" editable="true" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Endeks A&#xe7;ıklama">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMicKodu">
+                    <style>
+                        <p name="bounds">20,25,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">MIC Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEndeksKodu">
+                    <style>
+                        <p name="bounds">20,55,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Endeks Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEndeksAd">
+                    <style>
+                        <p name="bounds">20,80,115,30</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Endeks A&#xe7;ıklama</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtEndeksKod">
+                    <style>
+                        <p name="bounds">135,55,120,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtEndeksAd">
+                    <style>
+                        <p name="bounds">135,85,120,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="bounds">135,120,120,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="bounds">275,120,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtMicKodu">
+                    <style>
+                        <p name="bounds">135,20,120,25</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="TEMIZLE">
+                <p m="setText" id="Page.txtEndeksKod"/>
+                <p m="setText" id="Page.txtEndeksAd"/>
+                <p m="cleanup" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

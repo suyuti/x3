@@ -1,0 +1,597 @@
+<ebml language="tr" pid="HK24_2.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Bedelli Kullanım Onay/İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlListelemeKriterleri">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,10,1000,156</p>
+                        <p name="title">Listeleme Kriterleri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlListelemeKriterleri.lblIsin">
+                        <style>
+                            <p name="bounds">140,65,164,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Bedelli Hak Kul. R&#xfc;&#xe7;han ISIN</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlListelemeKriterleri.lblAddDef">
+                        <style>
+                            <p name="bounds">140,90,148,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Bedelli Hak Kul. Ek Tanım</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlListelemeKriterleri.txtIsin">
+                        <style>
+                            <p name="bounds">305,65,130,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_ISIN_MIC</p>
+                            <p name="inputs">Page.pnlListelemeKriterleri.txtIsin~Page.pnlListelemeKriterleri.txtIsin.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlListelemeKriterleri.txtIsin.Page.DefaultTable.ISIN_KODU~Page.pnlListelemeKriterleri.txtIsin$Page.pnlListelemeKriterleri.txtIsin.Page.DefaultTable.ISIN_ADI~Page.pnlListelemeKriterleri.txtIsinTitle$Page.pnlListelemeKriterleri.txtIsin.Page.DefaultTable.MIC_KODU~Page.pnlListelemeKriterleri.txtMic$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlListelemeKriterleri.txtAddDef">
+                        <style>
+                            <p name="bounds">305,90,130,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_EK_TANIM_SORGULA</p>
+                            <p name="inputs">Page.pnlListelemeKriterleri.txtAddDef~Page.pnlListelemeKriterleri.txtAddDef.Page.txtektanimkodu$</p>
+                            <p name="outputs">Page.pnlListelemeKriterleri.txtAddDef.Page.DefaultTable.EK_TANIM_KODU~Page.pnlListelemeKriterleri.txtAddDef$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlListelemeKriterleri.txtMic">
+                        <style>
+                            <p name="bounds">440,65,111,25</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlListelemeKriterleri.txtIsinTitle">
+                        <style>
+                            <p name="bounds">555,65,309,25</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlListelemeKriterleri.btnList">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">440,115,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Listele</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlListelemeKriterleri.lblOpStat">
+                        <style>
+                            <p name="bounds">140,115,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Durum Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlListelemeKriterleri.cmbDurumKodu">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">305,115,130,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlListelemeKriterleri.lblMbrId">
+                        <style>
+                            <p name="bounds">140,15,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Aracı Kurum Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlListelemeKriterleri.txtAkMbrId">
+                        <style>
+                            <p name="bounds">305,15,130,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYELER</p>
+                            <p name="inputs">Page.pnlListelemeKriterleri.txtAkMbrId~Page.pnlListelemeKriterleri.txtAkMbrId.Page.txtMemberId$</p>
+                            <p name="outputs">Page.pnlListelemeKriterleri.txtAkMbrId.Page.DefaultTable.MEMBER_ID~Page.pnlListelemeKriterleri.txtAkMbrId$Page.pnlListelemeKriterleri.txtAkMbrId.Page.DefaultTable.MEMBER_TITLE~Page.pnlListelemeKriterleri.txtAkMbrTitle$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlListelemeKriterleri.txtAkMbrTitle">
+                        <style>
+                            <p name="bounds">440,15,219,25</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlListelemeKriterleri.lblAccNo">
+                        <style>
+                            <p name="bounds">140,40,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hesap No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlListelemeKriterleri.ppAccNo1">
+                        <style>
+                            <p name="bounds">305,40,130,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYE_HESAP_NEW</p>
+                            <p name="inputs">Page.pnlListelemeKriterleri.ppAccNo1~Page.pnlListelemeKriterleri.ppAccNo1.Page.HESAP_NO$Page.pnlListelemeKriterleri.txtAkMbrId~Page.pnlListelemeKriterleri.ppAccNo1.Page.UYE_KODU$</p>
+                            <p name="outputs">Page.pnlListelemeKriterleri.ppAccNo1.Page.DefaultTable.ACC_NO~Page.pnlListelemeKriterleri.ppAccNo1$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlListelemeKriterleri.ppAccNo2">
+                        <style>
+                            <p name="bounds">440,40,130,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYE_HESAP_NEW</p>
+                            <p name="inputs">Page.pnlListelemeKriterleri.txtAkMbrId~Page.pnlListelemeKriterleri.ppAccNo2.Page.UYE_KODU$Page.pnlListelemeKriterleri.ppAccNo2~Page.pnlListelemeKriterleri.ppAccNo2.Page.HESAP_NO$</p>
+                            <p name="outputs">Page.pnlListelemeKriterleri.ppAccNo2.Page.DefaultTable.ACC_NO~Page.pnlListelemeKriterleri.ppAccNo2$</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlList">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,165,1000,494</p>
+                        <p name="title">Bedelli Karşılıklarını Yatıran Yatırımcılar</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlList.tblList">
+                        <style>
+                            <p name="bounds">10,21,980,430</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">250</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IS_SELECTED" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="22">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="REF_NO" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Ref No" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIC" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="MIC" type="TEXT_ADAPTER" visible="true" width="88">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADD_DEF" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="91">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BEDELLI_RATIO" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Bedelli Oranı" type="CURRENCY_ADAPTER" visible="true" width="97">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="pattern">18,6</p>
+                                            <p name="text">0.000000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BEDELLI_LUD" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Bedelli SKT" type="DATE_ADAPTER" visible="true" width="89">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KULLANIM_BEDELI" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Kullanım Bedeli" type="CURRENCY_ADAPTER" visible="true" width="108">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="pattern">26,2</p>
+                                            <p name="text">0.00</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MBR_ID" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACC_NO" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Yat. Hesap No" type="TEXT_ADAPTER" visible="true" width="96">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_ACC_ID" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Yat. Alt Hesap" type="TEXT_ADAPTER" visible="true" width="96">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BALANCE" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kullanılan Bakiye" type="CURRENCY_ADAPTER" visible="true" width="117">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="pattern">26,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="VERILEN_KIYMET_ADEDI" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Verilen Kıymet Adedi" type="CURRENCY_ADAPTER" visible="true" width="139">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="pattern">26,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CASH_AMOUNT" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Kullanılan Nakit Tutarı" type="CURRENCY_ADAPTER" visible="true" width="96">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="pattern">28,2</p>
+                                            <p name="text">0.00</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EXP" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OPSTAT" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RU_INFO_OID" importable="false" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Col 16" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlList.btnPrevPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">723,457,50,25</p>
+                            <p name="enabled">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&lt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlList.txtPage">
+                        <style>
+                            <p name="background">204,204,204</p>
+                            <p name="bounds">783,457,40,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="editable">false</p>
+                            <p name="horizontalAlignment">4</p>
+                            <p name="text">1</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlList.txtAll">
+                        <style>
+                            <p name="background">204,204,204</p>
+                            <p name="bounds">833,457,40,25</p>
+                            <p name="editable">false</p>
+                            <p name="text">1</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlList.lblOf">
+                        <style>
+                            <p name="bounds">823,457,14,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">  / </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlList.btnFirstPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">663,457,50,25</p>
+                            <p name="enabled">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&lt;&lt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlList.btnNextPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">883,457,50,25</p>
+                            <p name="enabled">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&gt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlList.btnLastPage">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">943,457,50,25</p>
+                            <p name="enabled">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&gt;&gt;</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.bsetMKKButtonSet">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ACCNO1_FOCUS_LOST" type="action">
+                <p id="Page.pnlListelemeKriterleri.ppAccNo2" m="setText">
+                    <comp id="Page.pnlListelemeKriterleri.ppAccNo1" m="getText"/>
+                </p>
+            </lC>
+            <lC ref="APPROVE" type="action">
+                <var id="PROCESS_TYPE">1</var>
+                <var id="OP_TYPE">APPROVE</var>
+                <rC s="MKK_HK24_RU_APPROVE_OR_CANCEL" status="0">
+                    <inputs>
+                        <p id="Page.pnlList.tblList" m="getName" n="TABLE"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="BTN_GUNCELLE_CLICKED" type="action">
+                <page newFrame="0" popup="0" runPageLoad="LIST">
+                    <value>HK24_1.ebml</value>
+                    <p name="REF_NO">
+                        <table col="REF_NO" id="Page.pnlList.tblList"/>
+                    </p>
+                </page>
+            </lC>
+            <lC ref="CANCEL" type="action">
+                <var id="PROCESS_TYPE">2</var>
+                <var id="OP_TYPE">CANCEL</var>
+                <rC s="MKK_HK24_RU_APPROVE_OR_CANCEL" status="0">
+                    <inputs>
+                        <p id="Page.pnlList.tblList" m="getName" n="TABLE"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="FIRST_PAGE" type="action">
+                <var id="OP_TYPE">FIRST</var>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="LAST_PAGE" type="action">
+                <var id="OP_TYPE">LAST</var>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="LIST" type="action">
+                <rC s="MKK_HK24_LIST_RU" status="0">
+                    <inputs>
+                        <p id="Page.pnlListelemeKriterleri.txtIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlListelemeKriterleri.txtAddDef" m="getText" n="ADD_DEF_CODE"/>
+                        <p id="Page.pnlListelemeKriterleri.txtMic" m="getText" n="MIC"/>
+                        <p id="Page.pnlListelemeKriterleri.cmbDurumKodu" m="getSelectedText" n="OP_STAT"/>
+                        <p id="Page.pnlListelemeKriterleri.txtAkMbrId" m="getText" n="AK_MBR_ID"/>
+                        <p id="Page.pnlListelemeKriterleri.ppAccNo1" m="getText" n="ACC_NO1"/>
+                        <p id="Page.pnlListelemeKriterleri.ppAccNo2" m="getText" n="ACC_NO2"/>
+                        <p id="Page.pnlList.txtPage" m="getText" n="PAGE_NUMBER"/>
+                        <var id="OP_TYPE" n="OP_TYPE"/>
+                        <p id="Page.pnlList.txtAll" m="getText" n="PAGE_COUNT"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlList.tblList" m="getName" n="TABLE"/>
+                        <p id="Page.pnlList.txtPage" m="getText" n="PAGE_NUMBER"/>
+                        <p id="Page.pnlList.txtAll" m="getText" n="PAGE_COUNT"/>
+                    </outputs>
+                </rC>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC ref="NEXT_PAGE" type="action">
+                <var id="OP_TYPE">NEXT</var>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="PAGE_CONTROL" type="action">
+                <p id="Page.pnlList.btnPrevPage" m="setEnabled" rule="IS_FIRST_PAGE">false</p>
+                <p id="Page.pnlList.btnPrevPage" m="setEnabled" rule="!IS_FIRST_PAGE">true</p>
+                <p id="Page.pnlList.btnFirstPage" m="setEnabled" rule="IS_FIRST_PAGE">false</p>
+                <p id="Page.pnlList.btnFirstPage" m="setEnabled" rule="!IS_FIRST_PAGE">true</p>
+                <p id="Page.pnlList.btnNextPage" m="setEnabled" rule="IS_LAST_PAGE">false</p>
+                <p id="Page.pnlList.btnNextPage" m="setEnabled" rule="!IS_LAST_PAGE">true</p>
+                <p id="Page.pnlList.btnLastPage" m="setEnabled" rule="IS_LAST_PAGE">false</p>
+                <p id="Page.pnlList.btnLastPage" m="setEnabled" rule="!IS_LAST_PAGE">true</p>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.pnlListelemeKriterleri.txtAkMbrId" m="setText" rule="!MKK_USER_LOGGED_ON">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.bsetMKKButtonSet.Page.btnSil" m="setEnabled">false</p>
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_1"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_2"/>
+                        <var id="HK24_UPDATE" n="PURPOSE_0"/>
+                        <var id="HK24_APPROVE" n="PURPOSE_1"/>
+                        <var id="HK24_CANCEL" n="PURPOSE_2"/>
+                    </inputs>
+                    <outputs>
+                        <var id="PRIVILAGE_TO_UPDATE" n="HAS_PRIVILAGE_0"/>
+                        <var id="PRIVILAGE_TO_APPROVE" n="HAS_PRIVILAGE_1"/>
+                        <var id="PRIVILAGE_TO_CANCEL" n="HAS_PRIVILAGE_2"/>
+                    </outputs>
+                </rC>
+                <p id="Page.bsetMKKButtonSet.Page.btnGuncelle" m="setEnabled" rule="!HAS_PRIVILAGE_TO_UPDATE">false</p>
+                <p id="Page.bsetMKKButtonSet.Page.btnEkle" m="setEnabled" rule="!HAS_PRIVILAGE_TO_APPROVE">false</p>
+                <p id="Page.bsetMKKButtonSet.Page.btnIptal" m="setEnabled" rule="!HAS_PRIVILAGE_TO_CANCEL">false</p>
+                <p id="Page.pnlListelemeKriterleri.txtAkMbrId" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.pnlListelemeKriterleri.txtAkMbrId" m="setReadOnly">true</p>
+                <p id="Page.pnlListelemeKriterleri.cmbDurumKodu" m="setSelectedIndex">1</p>
+                <p id="Page.bsetMKKButtonSet.Page.btnGuncelle" m="setEnabled">false</p>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC ref="PREV_PAGE" type="action">
+                <var id="OP_TYPE">PREV</var>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="tablo" type="action"/>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>PAGE_CONTROL</ref>
+            </lC>
+            <lC id="Page.pnlListelemeKriterleri.btnList" n="actionPerformed" type="event">
+                <ref>FIRST_PAGE</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.bsetMKKButtonSet.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>BTN_GUNCELLE_CLICKED</ref>
+            </lC>
+            <lC id="Page.bsetMKKButtonSet.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>APPROVE</ref>
+            </lC>
+            <lC id="Page.bsetMKKButtonSet.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>CANCEL</ref>
+            </lC>
+            <lC id="Page.bsetMKKButtonSet.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.pnlListelemeKriterleri.ppAccNo1" n="focusLost" type="event">
+                <ref>ACCNO1_FOCUS_LOST</ref>
+            </lC>
+            <lC id="Page.pnlList.btnNextPage" n="actionPerformed" type="event">
+                <ref>NEXT_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlList.btnPrevPage" n="actionPerformed" type="event">
+                <ref>PREV_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlList.btnFirstPage" n="actionPerformed" type="event">
+                <ref>FIRST_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlList.btnLastPage" n="actionPerformed" type="event">
+                <ref>LAST_PAGE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="HK24_APPROVE">APPROVE_ALLOTMENT_RESPONSE</var>
+        <var id="HK24_CANCEL">CANCEL_ALLOTMENT_RESPONSE</var>
+        <var id="HK24_UPDATE">UPDATE_ALLOTMENT_RESPONSE</var>
+        <var id="MSG_TYPE">HK</var>
+        <var id="PRIVILAGE_TO_APPROVE"/>
+        <var id="PRIVILAGE_TO_CANCEL"/>
+        <var id="PRIVILAGE_TO_UPDATE"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="OP_TYPE"/>
+        <d id="Page.pnlListelemeKriterleri.cmbDurumKodu">
+            <data n="ALL">HEPSI</data>
+            <data n="GR">GR</data>
+            <data n="ON">ON</data>
+            <data n="IP">IP</data>
+            <data n="HT">HT</data>
+            <data n="KO">KO</data>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="HAS_PRIVILAGE_TO_APPROVE" op="EQ" source="var:PRIVILAGE_TO_APPROVE" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_CANCEL" op="EQ" source="var:PRIVILAGE_TO_CANCEL" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_UPDATE" op="EQ" source="var:PRIVILAGE_TO_UPDATE" target="const:1"/>
+        <rule id="IS_FIRST_PAGE" op="EQ" source="comp:Page.pnlList.txtPage" sourceMethod="getText" target="const:1"/>
+        <rule id="IS_LAST_PAGE" op="EQ" source="comp:Page.pnlList.txtPage" sourceMethod="getText" target="comp:Page.pnlList.txtAll" targetMethod="getText"/>
+        <rule id="MKK_USER_LOGGED_ON" op="EQ" source="var:$organization" target="const:MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

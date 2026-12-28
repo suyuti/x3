@@ -1,0 +1,369 @@
+<ebml language="tr" pid="HA40CONFIRM.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">HA40 Yurtdışı İhra&#xe7; Bilgi Onay / İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGiris">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,10,1000,656</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGiris.lblUye">
+                        <style>
+                            <p name="bounds">25,30,100,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&#xdc;ye Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlGiris.hbUyeKodu">
+                        <style>
+                            <p name="bounds">100,30,150,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">8</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_IHRACCI_UYE_SORGU</p>
+                            <p name="inputs">Page.pnlGiris.hbUyeKodu~Page.pnlGiris.hbUyeKodu.Page.txtihracciuyeadi$</p>
+                            <p name="outputs">Page.pnlGiris.hbUyeKodu.Page.DefaultTable.UYEKODU~Page.pnlGiris.hbUyeKodu$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGiris.lblISIN">
+                        <style>
+                            <p name="bounds">595,30,100,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlGiris.hbIsın">
+                        <style>
+                            <p name="bounds">635,30,150,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">16</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_HA10_ISIN_MIC</p>
+                            <p name="inputs">Page.pnlGiris.hbIsın~Page.pnlGiris.hbIsın.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlGiris.hbIsın.Page.DefaultTable.ISIN_KODU~Page.pnlGiris.hbIsın$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGiris.btSorgula">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">670,70,112,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">SORGULA</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlGiris.promoTable">
+                        <style>
+                            <p name="bounds">15,112,970,520</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="Check" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISSUE_LIMIT_NO" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Limit No" type="TEXT_ADAPTER" visible="true" width="130">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISSUE_AMOUNT" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Kullanılacak Miktar" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISSUE_DATE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="İhra&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OP_TYPE" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="İşlem Tipi" type="COMBO_ADAPTER" visible="true" width="98">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="98">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OP_DATE" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="İşlem Tarihi" type="DATE_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CURR_DATE" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Kur Tarihi" type="DATE_ADAPTER" visible="true" width="98">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="REDEMPTION_DATE" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Kısmi İtfa Tarihi" type="DATE_ADAPTER" visible="true" width="80">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REFERENCE" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Referans" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="NOMINAL" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Nominal" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_NOMINAL" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kısmi İtfa Nominali" type="TEXT_ADAPTER" visible="true" width="110">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGiris.lblPromoTable">
+                        <style>
+                            <p name="bounds">20,85,165,25</p>
+                            <p name="text">İhra&#xe7; Talepleri Listesi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGiris.cbIslemTipi">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">369,30,150,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGiris.lblIslemTipi">
+                        <style>
+                            <p name="bounds">295,30,100,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">İşlem Tipi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGiris.JCSPanel12398">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">10,10,980,635</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GirisPage_pageLoad" type="action">
+                <var id="TAB">GR</var>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setText">Onay</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setText">İptal</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setVisible">false</p>
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_1"/>
+                        <var id="PURPOSE_CANCEL_NEW_PROMO_REQUEST" n="PURPOSE_0"/>
+                        <var id="PURPOSE_CANCEL_DELETE_PROMO_REQUEST" n="PURPOSE_1"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_2"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_3"/>
+                        <var id="PURPOSE_CONFIRM_NEW_PROMO_REQUEST" n="PURPOSE_2"/>
+                        <var id="PURPOSE_CONFIRM_DELETE_PROMO_REQUEST" n="PURPOSE_3"/>
+                    </inputs>
+                    <outputs>
+                        <var id="PRIVILAGE_CANCEL_NEW_PROMO_REQUEST" n="HAS_PRIVILAGE_0"/>
+                        <var id="PRIVILAGE_CANCEL_DELETE_PROMO_REQUEST" n="HAS_PRIVILAGE_1"/>
+                        <var id="PRIVILAGE_CONFIRM_NEW_PROMO_REQUEST" n="HAS_PRIVILAGE_2"/>
+                        <var id="PRIVILAGE_CONFIRM_DELETE_PROMO_REQUEST" n="HAS_PRIVILAGE_3"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlGiris.hbUyeKodu" m="setReadOnly">false</p>
+                <p id="Page.pnlGiris.hbUyeKodu" m="setText" rule="!IS_MKK">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.pnlGiris.hbUyeKodu" m="setReadOnly" rule="!IS_MKK">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.pnlGiris.cbIslemTipi" m="setSelectedText">A</p>
+                <ref>SORGULA_action</ref>
+            </lC>
+            <lC ref="GirisTab_SELECTED" type="action">
+                <var id="TAB">GR</var>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled" rule="!IS_PRIVILAGE_CONFIRM_NEW_PROMO_REQUEST">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled" rule="!IS_PRIVILAGE_CANCEL_NEW_PROMO_REQUEST">false</p>
+            </lC>
+            <lC ref="PROCESS_CANCEL" type="action">
+                <ref>PROMO_CANCEL_NEW_action</ref>
+            </lC>
+            <lC ref="PROCESS_CONFIRM" type="action">
+                <ref>PROMO_CONFIRM_NEW_action</ref>
+            </lC>
+            <lC ref="PROMO_CANCEL_NEW_action" type="action">
+                <var id="PROCESS">CANCEL_NEW</var>
+                <rC s="MKK_HA42AU_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS" n="PROCESS"/>
+                        <p id="Page.pnlGiris.promoTable" m="getName" n="LIST"/>
+                        <p id="Page.pnlGiris.hbUyeKodu" m="getText" n="UYE_KODU"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>SORGULA_action</ref>
+            </lC>
+            <lC ref="PROMO_CONFIRM_NEW_action" type="action">
+                <var id="PROCESS">CONFIRM_NEW</var>
+                <rC s="MKK_HA42AU_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS" n="PROCESS"/>
+                        <p id="Page.pnlGiris.promoTable" m="getName" n="LIST"/>
+                        <p id="Page.pnlGiris.hbUyeKodu" m="getText" n="UYE_KODU"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>SORGULA_action</ref>
+            </lC>
+            <lC ref="SORGULA_action" type="action">
+                <var id="REQUEST_TYPE">N</var>
+                <var id="OP_STAT">GR</var>
+                <rC s="MKK_GET_HA42AU_REQUEST_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlGiris.hbUyeKodu" m="getText" n="MBR_ID"/>
+                        <p id="Page.pnlGiris.hbIsın" m="getText" n="ISIN"/>
+                        <p id="Page.pnlGiris.cbIslemTipi" m="getSelectedText" n="OP_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGiris.promoTable" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Tab_Control" type="action">
+                <ref>GirisTab_SELECTED</ref>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>GirisPage_pageLoad</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>GirisPage_pageLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>PROCESS_CONFIRM</ref>
+            </lC>
+            <lC id="Page.pnlGiris.btSorgula" n="actionPerformed" type="event">
+                <ref>SORGULA_action</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>PROCESS_CANCEL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ALAN_UYE"/>
+        <var id="HALKA_ARZ_TIPI"/>
+        <var id="MSG_TYPE">HA</var>
+        <var id="OP_STAT"/>
+        <var id="PRIVILAGE_CANCEL_DELETE_PROMO_REQUEST">CANCEL_DELETE_PROMO_REQUEST</var>
+        <var id="PRIVILAGE_CANCEL_NEW_PROMO_REQUEST">CANCEL_NEW_PROMO_REQUEST</var>
+        <var id="PRIVILAGE_CONFIRM_DELETE_PROMO_REQUEST">CONFIRM_DELETE_PROMO_REQUEST</var>
+        <var id="PRIVILAGE_CONFIRM_NEW_PROMO_REQUEST">CONFIRM_NEW_PROMO_REQUEST</var>
+        <var id="PROCESS"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="PURPOSE_CANCEL_DELETE_PROMO_REQUEST">CANCEL_DELETE_PROMO_REQUEST</var>
+        <var id="PURPOSE_CANCEL_NEW_PROMO_REQUEST">CANCEL_NEW_PROMO_REQUEST</var>
+        <var id="PURPOSE_CONFIRM_DELETE_PROMO_REQUEST">CONFIRM_DELETE_PROMO_REQUEST</var>
+        <var id="PURPOSE_CONFIRM_NEW_PROMO_REQUEST">CONFIRM_NEW_PROMO_REQUEST</var>
+        <var id="REQUEST_TYPE"/>
+        <var id="TAB"/>
+        <var id="UYE_SINIFI"/>
+        <var id="VAR_ACC_CLASS"/>
+        <var id="VAR_JOINT_ACC"/>
+        <d id="Page.pnlGiris.promoTable">
+            <d id="OP_TYPE">
+                <data n="A">İhra&#xe7;</data>
+                <data n="I">Azaltım</data>
+                <data n="K">Kısmı İtfa</data>
+            </d>
+        </d>
+        <d id="Page.pnlGiris.cbIslemTipi">
+            <data n="A">İhra&#xe7;</data>
+            <data n="K">Kısmi İtfa</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="islemTamam" messageType="INFO" title="İşleminiz Başarıyla Tamamlandı" type="OK">İşleminiz Başarıyla Tamamlandı</message>
+        <rule id="IS_JOINT_ACC" op="EQ" source="var:VAR_JOINT_ACC" target="const:J"/>
+        <rule id="IS_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+        <rule id="IS_PRIVILAGE_CANCEL_DELETE_PROMO_REQUEST" op="EQ" source="var:PRIVILAGE_CANCEL_DELETE_PROMO_REQUEST" target="const:1"/>
+        <rule id="IS_PRIVILAGE_CANCEL_NEW_PROMO_REQUEST" op="EQ" source="var:PRIVILAGE_CANCEL_NEW_PROMO_REQUEST" target="const:1"/>
+        <rule id="IS_PRIVILAGE_CONFIRM_DELETE_PROMO_REQUEST" op="EQ" source="var:PRIVILAGE_CONFIRM_DELETE_PROMO_REQUEST" target="const:1"/>
+        <rule id="IS_PRIVILAGE_CONFIRM_NEW_PROMO_REQUEST" op="EQ" source="var:PRIVILAGE_CONFIRM_NEW_PROMO_REQUEST" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

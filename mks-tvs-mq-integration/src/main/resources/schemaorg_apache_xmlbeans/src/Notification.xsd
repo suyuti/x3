@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/notification/message/BS/v0_005" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/notification/message/BS/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons.xsd"/>
+	<xs:element name="NotificationDefaultMessage">
+		<xs:annotation>
+			<xs:documentation>BİLDİRİM SİSTEMİ BİLGİLERİ</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RootMsg" type="cm:AbstractMessageType"/>
+				<xs:element name="ConfirmationBody" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Teyit mesaji Listesi</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ConfirmationDetails" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Teyit Mesajı</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MKKSenderReference" type="cm:AbstractReferenceType">
+											<xs:annotation>
+												<xs:documentation>Referans Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ErrorCode" type="cm:ErrorCode">
+											<xs:annotation>
+												<xs:documentation>Hata Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="NotificationDefaultBody" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>FUNCTION : GİRİŞ --> </xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="UserCode" type="xs:string">
+								<xs:annotation>
+									<xs:documentation>Kullanıcı Kodu</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="MbrCode" type="cm:MemberCode"/>
+							<xs:element name="SenderReference" type="cm:AbstractReferenceType" minOccurs="0"/>
+							<xs:element name="MessageType" type="cm:MessageTypeCode" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Mesaj Tipi</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="MessageFunction" type="cm:MessagePurposeCode" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Mesaj Function</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="NotifReferenceNumber" type="cm:MessageReference" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bildirim Referans Numarası</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="NotifStatus" type="cm:NotifStatusType">
+								<xs:annotation>
+									<xs:documentation>S = Send ( Gönderildi)
+U = UnSend (Gönderilmedi)</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="StartDate" type="cm:DateType" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Başlangıç Tarihi</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="StartTime" type="cm:DateTimeType" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Başlangıç Saati</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="EndDate" type="cm:DateType" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Bitiş Tarihi</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="EndTime" type="cm:DateTimeType" minOccurs="0">
+								<xs:annotation>
+									<xs:documentation>Biriş Saati</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="MemberTestMessage" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Kontrol Mesajı</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Message" type="xs:string">
+								<xs:annotation>
+									<xs:documentation>Mesaj</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

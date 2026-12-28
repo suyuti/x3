@@ -1,0 +1,128 @@
+<ebml language="tr" pid="MKK_MENU.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">MKS-Merkezi Kaydi Sistem</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgMessage">
+                    <style>
+                        <p name="bounds">15,30,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_RIGHT_USING_MESSAGE</p>
+                        <p name="title">Hak Kullanım S&#xfc;resi Uyarı Mesajı</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEnvDesc">
+                    <style>
+                        <p name="bounds">60,630,910,35</p>
+                        <p name="font">Dialog,16,0,0,0</p>
+                        <p name="foreground">192,192,192</p>
+                        <p name="horizontalAlignment">4</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.JCSStringUtility29932">
+                    <style>
+                        <p name="bounds">15,35,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.textWarning">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">58,487,915,130</p>
+                        <p name="editable">false</p>
+                        <p name="enabled">true</p>
+                        <p name="focusable">false</p>
+                        <p name="font">Dialog,18,0,0,0</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblTextWarningTitle">
+                    <style>
+                        <p name="bounds">65,425,95,35</p>
+                        <p name="font">Dialog,24,1,0,0</p>
+                        <p name="foreground">153,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblImage">
+                    <style>
+                        <p name="bounds">0,-5,1024,735</p>
+                        <p name="font">Dialog,14,1,0,0</p>
+                        <p name="icon">mks_logo_20.gif</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="CLOSE_POPUP" type="action">
+                <p id="Page.rgMessage" m="closePopup"/>
+            </lC>
+            <lC ref="GET_MENU_PAGE_INFO" type="action">
+                <rC s="MKK_SESSION_MENU_PAGE" status="0">
+                    <inputs/>
+                    <outputs>
+                        <var id="MKK_MENU_WARNING_TEXT" n="MKK_MENU_WARNING_TEXT"/>
+                        <var id="MKK_MENU_WARNING_TITLE" n="MKK_MENU_WARNING_TITLE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.lblTextWarningTitle" m="setText">
+                    <var id="MKK_MENU_WARNING_TITLE"/>
+                </p>
+                <p id="Page.textWarning" m="setText">
+                    <var id="MKK_MENU_WARNING_TEXT"/>
+                </p>
+            </lC>
+            <lC ref="GET_RIGHT_USING_MESSAGE" type="action">
+                <rC s="MKK_HK_GET_ENDING_RIGHT_USING" status="0">
+                    <inputs>
+                        <var id="$organization" n="MEMBER_ID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgMessage.Page.tblRightUsing" m="getName" n="RU_INFOS"/>
+                        <var id="MESSAGE" n="UYARI_VAR"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.lblEnvDesc" m="setText" rule="!ORTAM_TEST_MESAJ_GOSTERME">
+                    <var id="$environmentDesc"/>
+                </p>
+                <ref>GET_RIGHT_USING_MESSAGE</ref>
+                <ref>GET_MENU_PAGE_INFO</ref>
+                <p id="Page.rgMessage" m="showPopup" rule="!NO_MESSAGE"/>
+                <p id="Page.textWarning" m="setText">
+                    <var id="MKK_MENU_WARNING_TEXT"/>
+                </p>
+                <p id="Page.lblTextWarningTitle" m="setText">
+                    <var id="MKK_MENU_WARNING_TITLE"/>
+                </p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.rgMessage.Page.btnClose" n="actionPerformed" type="event">
+                <ref>CLOSE_POPUP</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="AUTH_PAGE_LIST"/>
+        <var id="MESSAGE"/>
+        <var id="MKK_MENU_WARNING_TEXT"/>
+        <var id="MKK_MENU_WARNING_TITLE"/>
+    </data>
+    <ruleset>
+        <rule id="NO_MESSAGE" op="EQ" source="var:MESSAGE" target="const:0"/>
+        <rule id="ORTAM_TEST_MESAJ_GOSTERME" op="ISEMPTY" source="var:$environmentDesc"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,615 @@
+<ebml language="tr" pid="DB18.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">DB18 Giden Depo Devir Giriş</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblDepoDevir">
+                    <style>
+                        <p name="bounds">5,186,1000,485</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="font">SansSerif,11,0,0,0</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="minimumRowCount">100</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIC" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="MIC" type="TEXT_ADAPTER" visible="true" width="87">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">4</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="95">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="contentType">AlphaNumeric</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">12</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADD_DEF_CODE" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">9</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BALANCE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Bakiye" type="CURRENCY_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AMOUNT" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Miktar" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PURCHASING_DATE" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Alış Tarihi" type="DATE_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="INVESTOR_NAME" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Adı Soyadı" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">39</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PURCHASING_COST" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Alış Bedeli" type="CURRENCY_ADAPTER" visible="true" width="127">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="pattern">17,2</p>
+                                        <p name="text">0.00</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RECEIVER_INVESTOR_ACCOUNT_NO" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Alıcı Hesap No" type="TEXT_ADAPTER" visible="true" width="142">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="contentType">AlphaNumeric</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">26</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DESCRIPTION" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="letterCase">UpperCase</p>
+                                        <p name="limit">100</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDepoDevir">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,10,1000,170</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblUyeKodu">
+                        <style>
+                            <p name="bounds">5,10,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&#xdc;ye Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblSubeKodu">
+                        <style>
+                            <p name="bounds">5,45,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Şube Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblGonderenHesapNo">
+                        <style>
+                            <p name="bounds">5,80,165,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xf6;nderen Hesap No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblGonderenAltHesapNo">
+                        <style>
+                            <p name="bounds">5,115,140,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xf6;n. Alt Hesap No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblAlanBankaKod">
+                        <style>
+                            <p name="bounds">275,10,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alan Banka Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblAlanSubeKodu">
+                        <style>
+                            <p name="bounds">275,45,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alan Şube Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.lblGirisYapilacakDepoKodu">
+                        <style>
+                            <p name="bounds">275,80,165,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Giriş Yapılacak Depo Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlDepoDevir.btnPortfoyAktar">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">285,115,140,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,10,1,0,0</p>
+                            <p name="text">PORTF&#xd6;Y&#xdc; AKTAR</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlDepoDevir.btnPortfoyAc">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">440,115,125,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,10,1,0,0</p>
+                            <p name="text">PORTF&#xd6;Y&#xdc; A&#xc7;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.ppUyeKodu">
+                        <style>
+                            <p name="bounds">140,10,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">8</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYELER</p>
+                            <p name="inputs">Page.pnlDepoDevir.ppUyeKodu~Page.pnlDepoDevir.ppUyeKodu.Page.txtMemberId$</p>
+                            <p name="outputs">Page.pnlDepoDevir.ppUyeKodu.Page.DefaultTable.MEMBER_ID~Page.pnlDepoDevir.ppUyeKodu$Page.pnlDepoDevir.ppUyeKodu.Page.DefaultTable.BANK_BRANCH_CODE~Page.pnlDepoDevir.ppSubeKodu$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.ppSubeKodu">
+                        <style>
+                            <p name="bounds">140,45,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">5</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_BRANCH_CODE</p>
+                            <p name="inputs">Page.pnlDepoDevir.ppSubeKodu~Page.pnlDepoDevir.ppSubeKodu.Page.BRANCH_CODE$</p>
+                            <p name="outputs">Page.pnlDepoDevir.ppSubeKodu.Page.DefaultTable.BRANCH_CODE~Page.pnlDepoDevir.ppSubeKodu$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.ppGonderenHesap">
+                        <style>
+                            <p name="bounds">140,80,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">15</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_TransferYatirimciHesapNo</p>
+                            <p name="inputs">Page.pnlDepoDevir.ppUyeKodu~Page.pnlDepoDevir.ppGonderenHesap.Page.MEMBER$Page.pnlDepoDevir.ppGonderenHesap~Page.pnlDepoDevir.ppGonderenHesap.Page.HESAP_NO$</p>
+                            <p name="outputs">Page.pnlDepoDevir.ppGonderenHesap.Page.DefaultTable.HESAP_NO~Page.pnlDepoDevir.ppGonderenHesap$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.ppAlanBanka">
+                        <style>
+                            <p name="bounds">440,10,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="limit">4</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_EFT_CODE</p>
+                            <p name="inputs">Page.pnlDepoDevir.ppAlanBanka~Page.pnlDepoDevir.ppAlanBanka.Page.EFT_KODU$</p>
+                            <p name="outputs">Page.pnlDepoDevir.ppAlanBanka.Page.DefaultTable.BANK_CODE~Page.pnlDepoDevir.ppAlanBanka$Page.pnlDepoDevir.ppAlanBanka.Page.DefaultTable.BANK_NAME~Page.pnlDepoDevir.txtAlanBankaAciklama$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.ppAlanSube">
+                        <style>
+                            <p name="bounds">440,45,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="limit">5</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_BRANCH_CODE</p>
+                            <p name="inputs">Page.pnlDepoDevir.ppAlanSube~Page.pnlDepoDevir.ppAlanSube.Page.BRANCH_CODE$Page.pnlDepoDevir.ppAlanBanka~Page.pnlDepoDevir.ppAlanSube.Page.PP_EFT_CODE$</p>
+                            <p name="outputs">Page.pnlDepoDevir.ppAlanSube.Page.DefaultTable.BRANCH_CODE~Page.pnlDepoDevir.ppAlanSube$Page.pnlDepoDevir.ppAlanSube.Page.DefaultTable.BRANCH_NAME~Page.pnlDepoDevir.txtAlanSubeAciklama$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDepoDevir.txtDepoKodu">
+                        <style>
+                            <p name="bounds">440,45,125,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="limit">3</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlDepoDevir.cmbGonAltHesap">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">140,115,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_KT_RCV_SUB_ACC_AUTH</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="showText">true</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDepoDevir.txtSubeKodu">
+                        <style>
+                            <p name="bounds">645,90,110,20</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlDepoDevir.rgPortfoy">
+                        <style>
+                            <p name="bounds">170,239,790,615</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_DIBS_PORTFOY</p>
+                            <p name="title"> Yatırımcı Bakiye</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDepoDevir.txtAlanBankaAciklama">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">578,10,285,25</p>
+                            <p name="editable">false</p>
+                            <p name="focusable">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDepoDevir.txtAlanSubeAciklama">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">578,45,285,25</p>
+                            <p name="editable">false</p>
+                            <p name="focusable">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlDepoDevir.pnlDuzeltme">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">578,75,285,90</p>
+                            <p name="title">D&#xfc;zeltme Bilgileri</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.pnlDuzeltme.lblDuzeltmeMesajNo">
+                            <style>
+                                <p name="bounds">7,20,110,20</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">D&#xfc;zeltme Mesaj No</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo">
+                            <style>
+                                <p name="bounds">145,20,125,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="contentType">Numeric</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="minCharCount">0</p>
+                                <p name="popup">PP_DB18_MESAJ_SORGULA</p>
+                                <p name="inputs">Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo~Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo.Page.txtmesajkodu$Page.pnlDepoDevir.ppUyeKodu~Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo.Page.lbluyekod$</p>
+                                <p name="outputs">Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo.Page.DefaultTable.MESSAGE_ID~Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo$Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo.Page.DefaultTable.MSG_SEQ_NO~Page.pnlDepoDevir.pnlDuzeltme.txtDuzeltmeSiraNo$Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo.Page.DefaultTable.OBJID~DEPO_DEVIR_OBJID$</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlDepoDevir.pnlDuzeltme.lblDuzeltmeSiraNo">
+                            <style>
+                                <p name="bounds">7,54,110,20</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">D&#xfc;zeltme Sıra No</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlDepoDevir.pnlDuzeltme.txtDuzeltmeSiraNo">
+                            <style>
+                                <p name="bounds">145,54,125,25</p>
+                                <p name="contentType">Numeric</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlDepoDevir.JCSComboBox59263">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">440,80,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ALAN_BANKA_TVS" type="action">
+                <p id="Page.pnlDepoDevir.txtDepoKodu" m="setText"/>
+                <rC s="DIBS_DB18_GET_DEPOT_CODES" status="0">
+                    <inputs>
+                        <p id="Page.pnlDepoDevir.ppAlanBanka" m="getText" n="BANKA_KODU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDepoDevir.JCSComboBox59263" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="DEPO_DEVIR_KAYIT_BUL" rule="!MESAJ_NO_BOSMU" type="action">
+                <rC s="DIBS_DB18_GET_DEPOT_CODES" status="0">
+                    <inputs>
+                        <p id="Page.pnlDepoDevir.ppAlanBanka" m="getText" n="BANKA_KODU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDepoDevir.JCSComboBox59263" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+                <rC s="DIBS_DB_DB18_GET_DEPO_DEVIR" status="0">
+                    <inputs>
+                        <var id="DEPO_DEVIR_OBJID" n="OBJID"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HESAPTA_BAKIYE_VAR" n="BAKIYE_VAR"/>
+                        <p id="Page.tblDepoDevir" m="getName" n="TABLE"/>
+                        <p id="Page.pnlDepoDevir.txtDepoKodu" m="getText" n="DEPO_KODU"/>
+                        <p id="Page.pnlDepoDevir.ppAlanBanka" m="getText" n="ALAN_BANKA_KODU"/>
+                        <p id="Page.pnlDepoDevir.ppAlanSube" m="getText" n="ALAN_SUBE_KODU"/>
+                        <p id="Page.pnlDepoDevir.ppGonderenHesap" m="getText" n="ACC"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlDepoDevir.ppAlanBanka" m="executeQuery"/>
+                <p id="Page.pnlDepoDevir.JCSComboBox59263" m="setSelectedText">
+                    <comp id="Page.pnlDepoDevir.txtDepoKodu" m="getText"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">true</p>
+            </lC>
+            <lC ref="DUZELT" rule="!DUZELTME_ALANLAR_DOLU_MU" type="action">
+                <rC s="DIBS_DB_DB18_NEW_TRANS_OUTGOING" status="0">
+                    <inputs>
+                        <p id="Page.tblDepoDevir" m="getName" n="INVESTOR_ACC_TABLE"/>
+                        <p id="Page.pnlDepoDevir.ppUyeKodu" m="getText" n="SENDER_MEMBER_ID"/>
+                        <p id="Page.pnlDepoDevir.ppGonderenHesap" m="getText" n="SENDER_ACCOUNT_NO"/>
+                        <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="getSelectedText" n="SENDER_SUB_ACCOUNT_NO"/>
+                        <p id="Page.pnlDepoDevir.ppAlanBanka" m="getText" n="RECEIVER_BANK_CODE"/>
+                        <p id="Page.pnlDepoDevir.ppAlanSube" m="getText" n="RECEIVER_BRANCH_CODE"/>
+                        <p id="Page.pnlDepoDevir.JCSComboBox59263" m="getSelectedText" n="ENTRY_DEPO_CODE"/>
+                        <p id="Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo" m="getText" n="DUZELTME_MESAJ_ID"/>
+                        <p id="Page.pnlDepoDevir.pnlDuzeltme.txtDuzeltmeSiraNo" m="getText" n="DUZELTME_SIRA_NO"/>
+                        <p id="Page.pnlDepoDevir.ppSubeKodu" m="getText" n="SENDER_BRANCH_CODE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HATA_VARMI" n="ERROR"/>
+                        <var id="MESSAGE_ID" n="MESSAGE_ID"/>
+                    </outputs>
+                </rC>
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC ref="EKLE" rule="!ZORUNLU_ALANLAR_DOLU_MU" type="action">
+                <rC s="DIBS_DB_DB18_NEW_TRANS_OUTGOING" status="0">
+                    <inputs>
+                        <p id="Page.tblDepoDevir" m="getName" n="INVESTOR_ACC_TABLE"/>
+                        <p id="Page.pnlDepoDevir.ppUyeKodu" m="getText" n="SENDER_MEMBER_ID"/>
+                        <p id="Page.pnlDepoDevir.ppGonderenHesap" m="getText" n="SENDER_ACCOUNT_NO"/>
+                        <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="getSelectedText" n="SENDER_SUB_ACCOUNT_NO"/>
+                        <p id="Page.pnlDepoDevir.ppAlanBanka" m="getText" n="RECEIVER_BANK_CODE"/>
+                        <p id="Page.pnlDepoDevir.ppAlanSube" m="getText" n="RECEIVER_BRANCH_CODE"/>
+                        <p id="Page.pnlDepoDevir.JCSComboBox59263" m="getSelectedText" n="ENTRY_DEPO_CODE"/>
+                        <p id="Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo" m="getText" n="DUZELTME_MESAJ_ID"/>
+                        <p id="Page.pnlDepoDevir.pnlDuzeltme.txtDuzeltmeSiraNo" m="getText" n="DUZELTME_SIRA_NO"/>
+                        <p id="Page.pnlDepoDevir.ppSubeKodu" m="getText" n="SENDER_BRANCH_CODE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HATA_VARMI" n="ERROR"/>
+                        <var id="MESSAGE_ID" n="MESSAGE_ID"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GERI" type="action">
+                <page newFrame="0" popup="0">
+                    <value>MENU.ebml</value>
+                </page>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setText">D&#xfc;zelt</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.pnlDepoDevir.ppUyeKodu" m="setText" rule="!BAGLANAN_UYE_MKK_MI">
+                    <var id="$organization"/>
+                </p>
+                <rC rule="!BAGLANAN_UYE_MKK_MI" s="DIBS_DB_DB18_GET_BRANCH_CODE" status="0">
+                    <inputs>
+                        <var id="$organization" n="MBR_ID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDepoDevir.ppSubeKodu" m="getText" n="BRANCH_CODE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="setSelectedText">SERB</p>
+                <p id="Page.pnlDepoDevir.ppGonderenHesap" m="setText">DBDEPO</p>
+                <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="setReadOnly">true</p>
+                <p id="Page.pnlDepoDevir.ppGonderenHesap" m="setReadOnly">false</p>
+                <p id="Page.pnlDepoDevir.ppUyeKodu" m="setReadOnly">
+                    <rule id="!BAGLANAN_UYE_MKK_MI"/>
+                </p>
+                <p id="Page.pnlDepoDevir.ppSubeKodu" m="setReadOnly">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.pnlDepoDevir.txtDepoKodu" m="setText" rule="ALAN_BANKA_TVS_MI">007</p>
+            </lC>
+            <lC ref="PORTFOY_AC" type="action">
+                <p id="Page.tblDepoDevir" m="cleanup"/>
+                <rC s="DIBS_DB_DB18_GET_UYEHESAPLARI" status="0">
+                    <inputs>
+                        <p id="Page.pnlDepoDevir.ppGonderenHesap" m="getText" n="HESAP_NO"/>
+                        <p id="Page.pnlDepoDevir.ppUyeKodu" m="getText" n="MEMBER_CODE"/>
+                        <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="getSelectedText" n="ALT_HESAP_NO"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug" m="getName" n="TABLE"/>
+                        <var id="HESAPTA_BAKIYE_VAR" n="BAKIYE_VAR"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlDepoDevir.rgPortfoy" m="showPopup"/>
+            </lC>
+            <lC ref="PORTFOY_AKTAR" type="action">
+                <p id="Page.tblDepoDevir" m="cleanup"/>
+                <rC s="DIBS_DB_DB18_GET_UYEHESAPLARI" status="0">
+                    <inputs>
+                        <p id="Page.pnlDepoDevir.ppGonderenHesap" m="getText" n="HESAP_NO"/>
+                        <p id="Page.pnlDepoDevir.ppUyeKodu" m="getText" n="MEMBER_CODE"/>
+                        <p id="Page.pnlDepoDevir.cmbGonAltHesap" m="getSelectedText" n="ALT_HESAP_NO"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblDepoDevir" m="getName" n="TABLE"/>
+                        <var id="HESAPTA_BAKIYE_VAR" n="BAKIYE_VAR"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="PORTFOY_POPUP_KAPAT" type="action">
+                <p id="Page.pnlDepoDevir.rgPortfoy" m="closePopup"/>
+            </lC>
+            <lC ref="PORTFOY_SEC" type="action">
+                <var id="SATIR_KONTROL">
+                    <comp id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug" m="getValueAt">
+                        <comp id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug" m="getSelectedRow"/>
+                        <value>ISIN</value>
+                    </comp>
+                </var>
+                <p id="Page.tblDepoDevir" m="addRow" rule="!HESAP_SATIRI_BOS_MU">
+                    <array>
+                        <table col="MIC" id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug"/>
+                        <table col="ISIN" id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug"/>
+                        <table col="EK_TANIM" id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug"/>
+                        <table col="BAKIYE" id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug"/>
+                        <value>0</value>
+                    </array>
+                </p>
+                <p id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug" m="deleteRow" rule="!HESAP_SATIRI_BOS_MU"/>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGeri" n="actionPerformed" type="event">
+                <ref>GERI</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.btnPortfoyAktar" n="actionPerformed" type="event">
+                <ref>PORTFOY_AKTAR</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>EKLE</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.btnPortfoyAc" n="actionPerformed" type="event">
+                <ref>PORTFOY_AC</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.rgPortfoy.Page.tblkug" n="mouseDoubleClicked" type="event">
+                <ref>PORTFOY_SEC</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.rgPortfoy.Page.rgPortfoyKapat" n="actionPerformed" type="event">
+                <ref>PORTFOY_POPUP_KAPAT</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>DUZELT</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo" n="actionPerformed" type="event">
+                <ref>DEPO_DEVIR_KAYIT_BUL</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.pnlDepoDevir.ppAlanBanka" n="actionPerformed" type="event">
+                <ref>ALAN_BANKA_TVS</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="DEPO_DEVIR_OBJID"/>
+        <var id="HATA_VARMI"/>
+        <var id="HESAPTA_BAKIYE_VAR"/>
+        <var id="MESSAGE_ID"/>
+        <var id="MKK_BANK_CODE">0806</var>
+        <var id="MKK_UYE_KODU">MKK</var>
+        <var id="SATIR_KONTROL"/>
+        <var id="TVS_BANKA_KODU">0132</var>
+    </data>
+    <ruleset>
+        <message id="DUZELTME_MESAJ" messageType="ERROR" title="" type="OK">D&#xfc;zeltme Mesaj No ve Sıra Numarası dolu olmalıdır.</message>
+        <message id="MESSAGE" messageType="ERROR" title="" type="OK">Zorunlu alanların dolu olması gerekmektedir.</message>
+        <rule id="ALAN_BANKA_KODU_BOS_MU" op="EQ" source="comp:Page.pnlDepoDevir.ppAlanBanka" sourceMethod="getText" target="const:"/>
+        <rule id="ALAN_BANKA_KODU_TVS" op="EQ" source="comp:Page.pnlDepoDevir.ppAlanBanka" sourceMethod="getText" target="const:0132"/>
+        <rule id="ALAN_BANKA_TVS_MI" op="EQ" source="comp:Page.pnlDepoDevir.ppAlanBanka" sourceMethod="getText" target="var:TVS_BANKA_KODU"/>
+        <rule id="ALAN_SUBE_KODU_BOS_MU" op="EQ" source="comp:Page.pnlDepoDevir.ppAlanSube" sourceMethod="getText" target="const:"/>
+        <rule id="BAGLANAN_UYE_MKK_MI" op="EQ" source="var:$organization" target="var:MKK_UYE_KODU"/>
+        <rule id="GIRIS_YAPILACAK_DEPO_BOS_MU" op="EQ" source="comp:Page.pnlDepoDevir.JCSComboBox59263" sourceMethod="getSelectedText" target="const:"/>
+        <rule id="GONDEREN_HESAP_BOS_MU" op="EQ" source="comp:Page.pnlDepoDevir.ppGonderenHesap" sourceMethod="getText" target="const:"/>
+        <rule id="HESAP_SATIRI_BOS_MU" op="EQ" source="var:SATIR_KONTROL" target="const:"/>
+        <rule id="MESAJ_NO_BOSMU" op="EQ" source="comp:Page.pnlDepoDevir.pnlDuzeltme.ppMesajNo" sourceMethod="getText" target="const:"/>
+        <rule id="SIRA_NO_BOS_MU" op="EQ" source="comp:Page.pnlDepoDevir.pnlDuzeltme.txtDuzeltmeSiraNo" sourceMethod="getText" target="const:"/>
+        <rule id="DUZELTME_ALANLAR_DOLU_MU"> ( MESAJ_NO_BOSMU AND SIRA_NO_BOS_MU ) AND DUZELTME_MESAJ </rule>
+        <rule id="ZORUNLU_ALANLAR_DOLU_MU"> ( ALAN_BANKA_KODU_BOS_MU OR ALAN_SUBE_KODU_BOS_MU OR GIRIS_YAPILACAK_DEPO_BOS_MU OR GONDEREN_HESAP_BOS_MU ) AND MESSAGE </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

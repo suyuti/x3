@@ -1,0 +1,42 @@
+<ebml language="tr" pid="RECENT.ebml" size="800x620" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">800,620</p>
+                    <p name="resizeable">false</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.JCSRegionRecentMessages">
+                    <style>
+                        <p name="bounds">293,289,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="pageLoadOnce">true</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_RECENT_MESSAGES</p>
+                        <p name="title">Ger&#xe7;ekleşen son işlemler</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="CLOSE_RECENT_MESSAGES" type="action">
+                <p id="Page.JCSRegionRecentMessages" m="closePopup"/>
+            </lC>
+            <lC ref="RECENT_MSG" type="action">
+                <p id="Page.JCSRegionRecentMessages" m="showPopup"/>
+            </lC>
+            <lC id="Page.JCSRegionRecentMessages.Page.btnClose" n="actionPerformed" type="event">
+                <ref>CLOSE_RECENT_MESSAGES</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,572 @@
+<ebml language="tr" pid="ReportLogQuery.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">1</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="popup">false</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Zip ve Ekran Raporları Kontrol Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlFilter">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="borderVisible">true</p>
+                        <p name="bounds">5,13,1000,120</p>
+                        <p name="font">Dialog,12,1,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="iconStyle">1</p>
+                        <p name="tabOrder">0</p>
+                        <p name="visible">true</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlFilter.lblDateTime">
+                        <style>
+                            <p name="bounds">65,27,130,25</p>
+                            <p name="enabled">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="text">Tarih ve Saat Aralığı</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlFilter.lblReportType">
+                        <style>
+                            <p name="bounds">65,67,100,25</p>
+                            <p name="enabled">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="text">Rapor T&#xfc;r&#xfc;</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlFilter.lblReportName">
+                        <style>
+                            <p name="bounds">563,27,100,25</p>
+                            <p name="enabled">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="text">Rapor Adı</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlFilter.lblReportStatus">
+                        <style>
+                            <p name="bounds">563,67,100,25</p>
+                            <p name="enabled">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="text">Rapor Durumu</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="Page.pnlFilter.dtEndTime">
+                        <style>
+                            <p name="autoSkip">false</p>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">335,27,110,25</p>
+                            <p name="comment">Bitiş Zamanı boş ge&#xe7;ilemez</p>
+                            <p name="editable">true</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="mustEnter">true</p>
+                            <p name="readOnly">false</p>
+                            <p name="tabOrder">0</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="Page.pnlFilter.dtStartTime">
+                        <style>
+                            <p name="autoSkip">false</p>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">210,27,110,25</p>
+                            <p name="comment">Başlangı&#xe7; Zamanı boş ge&#xe7;ilemez</p>
+                            <p name="editable">true</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">10</p>
+                            <p name="mustEnter">true</p>
+                            <p name="readOnly">false</p>
+                            <p name="tabOrder">0</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlFilter.cmbReportName">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">675,27,250,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="enabled">true</p>
+                            <p name="filtered">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="limit">-1</p>
+                            <p name="mustEnter">false</p>
+                            <p name="readOnly">false</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="selectOnly">true</p>
+                            <p name="showText">false</p>
+                            <p name="sorted">true</p>
+                            <p name="tabOrder">0</p>
+                            <p name="useCommonSeparator">false</p>
+                            <p name="valueUpper">false</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlFilter.lblTire">
+                        <style>
+                            <p name="bounds">320,27,15,25</p>
+                            <p name="enabled">true</p>
+                            <p name="font">Dialog,24,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="horizontalAlignment">0</p>
+                            <p name="text">-</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlFilter.cmbReportState">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">675,67,250,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="enabled">true</p>
+                            <p name="filtered">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="limit">-1</p>
+                            <p name="mustEnter">false</p>
+                            <p name="readOnly">false</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="selectOnly">true</p>
+                            <p name="showText">false</p>
+                            <p name="sorted">false</p>
+                            <p name="tabOrder">0</p>
+                            <p name="useCommonSeparator">false</p>
+                            <p name="valueUpper">false</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlFilter.cmbReportType">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">210,67,235,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="enabled">true</p>
+                            <p name="filtered">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="limit">-1</p>
+                            <p name="mustEnter">false</p>
+                            <p name="readOnly">false</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="selectOnly">true</p>
+                            <p name="showText">false</p>
+                            <p name="sorted">false</p>
+                            <p name="tabOrder">0</p>
+                            <p name="useCommonSeparator">false</p>
+                            <p name="valueUpper">false</p>
+                            <p name="visible">true</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlResult">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="borderVisible">true</p>
+                        <p name="bounds">5,150,1000,515</p>
+                        <p name="font">Dialog,12,1,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="iconStyle">1</p>
+                        <p name="tabOrder">0</p>
+                        <p name="visible">true</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlResult.tblReportLogs">
+                        <style>
+                            <p name="appendable">false</p>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">10,14,980,485</p>
+                            <p name="cellSelectionEnabled">false</p>
+                            <p name="columnSelectionAllowed">false</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">true</p>
+                            <p name="editable">true</p>
+                            <p name="excelImportable">false</p>
+                            <p name="extendable">true</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">50</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="mustEnter">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="rowHeaderVisible">true</p>
+                            <p name="rowHeight">20</p>
+                            <p name="rowSelectionAllowed">false</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">false</p>
+                            <p name="showGrid">true</p>
+                            <p name="sortable">true</p>
+                            <p name="tabOrder">0</p>
+                            <p name="titleLineCount">1</p>
+                            <p name="visible">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REPORT_NAME" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Rapor Adı" type="TEXT_ADAPTER" visible="true" width="400">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">10</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REPORT_STATUS" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Durum" type="COMBO_ADAPTER" visible="true" width="125">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="enabled">true</p>
+                                            <p name="filtered">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="limit">-1</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="selectOnly">true</p>
+                                            <p name="showText">false</p>
+                                            <p name="sorted">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useCommonSeparator">false</p>
+                                            <p name="valueUpper">false</p>
+                                            <p name="visible">true</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REPORT_TYPE" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Rapor T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">10</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="START_TIME" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Başlangı&#xe7; Zamanı" type="TEXT_ADAPTER" visible="true" width="135">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="END_TIME" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Bitiş Zamanı" type="TEXT_ADAPTER" visible="true" width="135">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MEMBER_ID" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">10</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="USER_CODE" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Kullanıcı Kodu" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">10</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="USER_NAME" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Kullanıcı Adı" type="TEXT_ADAPTER" visible="true" width="200">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">2</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="INSTANCE_NAME" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Sunucu Adı" type="TEXT_ADAPTER" visible="true" width="125">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RESULT_COUNT" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Kayıt Sayısı" type="TEXT_ADAPTER" visible="true" width="80">
+                                        <style>
+                                            <p name="autoSkip">false</p>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="contentType">Plain</p>
+                                            <p name="editable">true</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">0,0,0</p>
+                                            <p name="horizontalAlignment">4</p>
+                                            <p name="limit">-1</p>
+                                            <p name="minCharCount">0</p>
+                                            <p name="mustEnter">false</p>
+                                            <p name="mustFill">false</p>
+                                            <p name="readOnly">false</p>
+                                            <p name="tabOrder">0</p>
+                                            <p name="useTrimmed">false</p>
+                                            <p name="visible">true</p>
+                                            <p name="zeroPad">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnbutton">
+                    <style>
+                        <p name="borderVisible">true</p>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="pageLoadOnce">false</p>
+                        <p name="popup">false</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                        <p name="tabOrder">0</p>
+                        <p name="visible">true</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="clearScreen" type="action">
+                <p id="Page.pnlFilter" m="cleanup"/>
+                <p id="Page.pnlResult.tblReportLogs" m="cleanup"/>
+            </lC>
+            <lC ref="getReportLogList" type="action">
+                <rC s="MKK_MANAGEMENT_GET_REPORT_LOG_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlFilter.cmbReportName" m="getSelectedText" n="REPORT_NAME"/>
+                        <p id="Page.pnlFilter.cmbReportType" m="getSelectedText" n="REPORT_TYPE"/>
+                        <p id="Page.pnlFilter.cmbReportState" m="getSelectedText" n="REPORT_STATUS"/>
+                        <p id="Page.pnlFilter.dtStartTime" m="getText" n="START_TIME"/>
+                        <p id="Page.pnlFilter.dtEndTime" m="getText" n="END_TIME"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlResult.tblReportLogs" m="getName" n="LOG_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="loadReportNameCombo" type="action">
+                <rC s="MKK_MANAGEMENT_GET_REPORT_NAME_LIST" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlFilter.cmbReportName" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="onPageLoad" type="action">
+                <ref>loadReportNameCombo</ref>
+                <ref>organizeButtons</ref>
+                <ref>setCurrentDateTime</ref>
+            </lC>
+            <lC ref="organizeButtons" type="action">
+                <p id="Page.rgnbutton.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnbutton.Page.btnGuncelle" m="setText">Sorgula</p>
+                <p id="Page.rgnbutton.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.rgnbutton.Page.btnIptal" m="setVisible">false</p>
+            </lC>
+            <lC ref="setCurrentDateTime" type="action">
+                <rC s="MKK_MANAGEMENT_GET_CURRENT_DATETIME" status="0">
+                    <inputs/>
+                    <outputs>
+                        <var id="CURRENT_DATETIME" n="CURRENT_DATETIME"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlFilter.dtStartTime" m="setText">
+                    <var id="CURRENT_DATETIME"/>
+                </p>
+                <p id="Page.pnlFilter.dtEndTime" m="setText">
+                    <var id="CURRENT_DATETIME"/>
+                </p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>onPageLoad</ref>
+            </lC>
+            <lC id="Page.rgnbutton.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>getReportLogList</ref>
+            </lC>
+            <lC id="Page.rgnbutton.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clearScreen</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="CURRENT_DATETIME"/>
+        <d id="Page.pnlFilter.cmbReportState">
+            <data n="G">Giriş</data>
+            <data n="W">&#xc7;alışıyor</data>
+            <data n="Q">Kuyrukta</data>
+            <data n="O">Tamamlandı</data>
+            <data n="D">Silindi</data>
+            <data n="N">Boş</data>
+            <data n="E">Hatalı</data>
+            <data n="P">İleri Tarihli</data>
+        </d>
+        <d id="Page.pnlFilter.cmbReportType">
+            <data n="Z">Zip</data>
+            <data n="S">Ekran</data>
+        </d>
+        <d id="Page.pnlResult.tblReportLogs">
+            <d id="REPORT_STATUS">
+                <data n="G">Giriş</data>
+                <data n="W">&#xc7;alışıyor</data>
+                <data n="Q">Kuyrukta</data>
+                <data n="O">Tamamlandı</data>
+                <data n="D">Silindi</data>
+                <data n="N">Boş</data>
+                <data n="E">Hatalı</data>
+                <data n="P">İleri Tarihli</data>
+            </d>
+        </d>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

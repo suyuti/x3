@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/account/message/webservice/v0_001" xmlns="http://ksp.mkk.com.tr/account/message/webservice/v0_001" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="Account">
+		<xs:annotation>
+			<xs:documentation>Hesap ile ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="GetAccountIdentityInfo">
+								<xs:annotation>
+									<xs:documentation>Hesap kimlik bilgilerini sorgulamak için kullanılır</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="ByMemberCode">
+											<xs:annotation>
+												<xs:documentation>Üye kodu ve hesap numarası ile sorgulama</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="MemberCode" type="cm:MemberCode"/>
+													<xs:element name="AccountNo" type="cm:AccountNumber"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ByRegistryNo">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası ile sorgulama</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ByMernis">
+											<xs:annotation>
+												<xs:documentation>Türkiye Cumhuriyeti Kimlik Numarası İle Sorgulama</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Mernis" type="cm:InvestorIdentityNumber">
+														<xs:annotation>
+															<xs:documentation>Türkiye Cumhuriyeti Kimlik Numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GetAddress">
+								<xs:annotation>
+									<xs:documentation>Üye ya da yatırımcının adreslerini bulmak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="By">
+											<xs:complexType>
+												<xs:choice>
+													<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcının sicil numarası. Servis bu parametre ile çağrıldığında yatırımcının adreslerini döndürür</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="InvIdentityNumber" type="cm:InvestorIdentityNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcının T.C. Kimlik No. Yatırımcının sicil numarası. Servis bu parametre ile çağrıldığında yatırımcının adreslerini döndürür</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MemberCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Üye kodu. Servis bu parametre ile çağrıldığında üyenin adreslerini döndürür</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="IsContactAddress" type="cm:YesNo" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>- Gonderilmezse, tum adresler, 
+- Y ise, sadece irtibat adresi
+- N ise, irtibat adresi disindakiler</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="UpdateInvestorAddress">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının WEB adresini güncellemek için kullanılır. Yatırımcıya onay kodu gönderilir.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="UpdateInvestorAddressRequest">
+											<xs:complexType>
+												<xs:choice>
+													<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı Sicil Numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="InvIdentityNumber" type="cm:InvestorIdentityNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı T.C. Kimlik No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Email" type="cm:EMailType" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı E-Posta Adresi</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MobileNumber" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı Cep Telefon Numarası</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:maxLength value="15"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ConfirmInvestorAddress">
+								<xs:annotation>
+									<xs:documentation>Yatırımcı tarafından güncellenen WEB adresini onay kodu ile onaylamasını sağlar.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ConfirmInvestorAddressRequest">
+											<xs:complexType>
+												<xs:choice>
+													<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı Sicil Numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="InvIdentityNumber" type="cm:InvestorIdentityNumber">
+														<xs:annotation>
+															<xs:documentation>Yatırımcı T.C. Kimlik No.</xs:documentation>
+														</xs:annotation>
+													</xs:element>													
+													<xs:element name="ConfirmationCode" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>Onay Kodu</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="xs:string">
+																<xs:maxLength value="22"/>
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

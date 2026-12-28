@@ -1,0 +1,108 @@
+<ebml language="tr" pid="PP_YS_UYE_KODU.ebml" size="400x500" techVersion="3.0.0" type="1" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">YS &#xdc;ye Kodları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">220,60,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">90,110,210,365</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MBR_ID" importable="true" menuVisible="true" order="0" title="Yetkili Sınıflandırıcı &#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="168">
+                                    <style>
+                                        <p name="bounds">0,0,168,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblLdMbrId">
+                    <style>
+                        <p name="bounds">10,20,170,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Lisanslı Depo &#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtLdMbrId">
+                    <style>
+                        <p name="bounds">180,20,160,25</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">60,60,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.MEMID">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">310,20,64,25</p>
+                        <p name="editable">false</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page.btnclean_actionPerformed" type="action">
+                <p id="Page.txtLdMbrId" m="setText">&quot;&quot;</p>
+                <p id="Page.DefaultTable" m="clear"/>
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC ref="page_load" type="action">
+                <p id="Page.txtLdMbrId" m="setText" rule="IS_VAR_EDITABLE_SELECT"/>
+                <p id="Page.txtLdMbrId" m="setEditable" rule="IS_VAR_EDITABLE_SELECT">true</p>
+                <p id="Page.txtLdMbrId" m="setEditable" rule="!IS_VAR_EDITABLE_SELECT">false</p>
+            </lC>
+            <lC id="Page.btnclean" n="actionPerformed" type="event">
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>page_load</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_EDITABLE_SELECT"/>
+    </data>
+    <ruleset>
+        <rule id="BAGLANAN_UYE_MKK_MI" op="EQ" source="var:$organization" target="const:MKK"/>
+        <rule id="IS_VAR_EDITABLE_SELECT" op="EQ" source="var:VAR_EDITABLE_SELECT" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

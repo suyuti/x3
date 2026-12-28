@@ -1,0 +1,764 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/collateral/message/RT/v0_005"
+	xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns="http://ksp.mkk.com.tr/collateral/message/RT/v0_005" elementFormDefault="qualified"
+	attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005"
+		schemaLocation="Commons.xsd" />
+	<xs:element name="PledgeeLienor">
+		<xs:annotation>
+			<xs:documentation>Rehin Teminat İşlemleri</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RootMsg" type="cm:AbstractMessageType" />
+				<xs:element name="PledgeeLienorBody">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="NewPL">
+								<xs:annotation>
+									<xs:documentation>Yeni R/T verme talep bilgileri</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="NewPLEntry">
+											<xs:annotation>
+												<xs:documentation>
+													FUNCTION : GİRİŞ --> NEW_PL
+												</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="SendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ValueDate" type="cm:DateType">
+														<xs:annotation>
+															<xs:documentation>Transfer Valörü: Transfer İşleminin Yapılacağı Tarih.
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklamacı Kurum Kodu : R/T verme talebi yapılan üye Kodu
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Hesap No: R/T a verilen kıymetlerin saklanacağı hesap
+																no</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>Saklamacıdaki Yatırımcı Alt Hesap No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLRef" type="cm:MessageReference" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>R/T Referansı (P/L REFERENCE): Farklı nedenlerden dolayı R/T’a
+																kıymet gönderiliyor ise Farklı referanslar ile ayrıma gidilecektir. Örneğin: A/K
+																Kredisi, Direk Yatırımcı Kredisi veya GEDAV Referansı (opsiyonel)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLEntryOrder" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="OrderSeqNo" type="cm:CRINumber">
+																	<xs:annotation>
+																		<xs:documentation>Emir Sıra Numarası:Birden fazla transfer yapılmak istenmesi
+																			durumunda ardışık olarak verilecek sıra numarası.</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLReason" type="cm:PLReasonCode">
+																	<xs:annotation>
+																		<xs:documentation>R/T Verme Nedeni :
+																			0-Kredili Alım
+																			1-Özkaynak
+																			2-GEDAV
+																			3-Diğer
+																			O:Ödünç Hisse Piyasası için teminat verme,
+																			B:Borsa Para Piyasası için teminat verme
+																			M:Menkul Kıymet Kredisi için teminat verme
+																			V:Vadeli İşlemler Piyasası için teminat verme
+																			A:AKB
+																			G:VOB Garanti Fonu
+																			I:IVP
+																			P:IVPGF
+																		</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="MIC" type="cm:MICCode" />
+																<xs:element name="ISIN" type="cm:ISIN" />
+																<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" />
+																<xs:element name="PLSendAccNo" type="cm:AccountNumber">
+																	<xs:annotation>
+																		<xs:documentation>R/T Gönderen Yatırımcı Hesap No : Teminata kıymet gönderen
+																			müşteri hesap numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLSendSubAccNo" type="cm:SubAccountCode">
+																	<xs:annotation>
+																		<xs:documentation>R/T Gönderen Yatırımcı Alt Hesap No : Teminata kıymet gönderen
+																			müşteri alt hesap numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Amount" type="cm:AmountType" />
+																<xs:element name="SecSendInstDesc" type="cm:FreeDescriptionType" />
+																<xs:element name="RelatedMsgId" type="cm:MessageId" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>Eğer girilen RT verme talep mesajı daha önce girilen bir RT
+																			Verme talep emrinin düzeltmesi ise bu saha kullanılacaktır. Düzeltme değil ise
+																			boş olacaktır. Düzeltilecek mesaj ID</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="RelatedOrderSeqNo" type="cm:CRINumber" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>Eğer girilen RT verme talep mesajı daha önce girilen bir RT
+																			Verme talep emrinin düzeltmesi ise bu saha kullanılacaktır. Düzeltme değil ise
+																			boş olacaktır. Düzeltilecek Emir Sıra no</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ExitPL">
+								<xs:annotation>
+									<xs:documentation>R/T çıkış bilgileri</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="ExitPLEntry">
+											<xs:annotation>
+												<xs:documentation>
+													FUNCTION : GİRİŞ --> NEW_EXIT_PL_ENTRY
+												</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="SendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ValueDate" type="cm:DateType">
+														<xs:annotation>
+															<xs:documentation>Transfer Valörü: Transfer İşleminin Yapılacağı Tarih.
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLRef" type="cm:MessageReference" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>R/T Referansı (P/L REFERENCE): Farklı nedenlerden dolayı R/T’a
+																kıymet gönderiliyor ise Farklı referanslar ile ayrıma gidilecektir. Örneğin: A/K
+																Kredisi, Direk Yatırımcı Kredisi veya GEDAV Referansı (opsiyonel)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklamacı Üye Kodu : R/T verme talebi yapılan üye Kodu
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLCsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Hasap No: R/T Çıkış talebi yapılan hesap no
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLCsdSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Alt Hasap No: R/T Çıkış talebi yapılan hesap no
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ExitPLOrder" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="OrderSeqNo" type="cm:CRINumber">
+																	<xs:annotation>
+																		<xs:documentation>KT Emir Sıra Numarası:Birden fazla transfer yapılmak istenmesi
+																			durumunda ardışık olarak verilecek sıra numarası.</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLReason" type="cm:PLReasonCode">
+																	<xs:annotation>
+																		<xs:documentation>R/T Verme Nedeni :
+																			0-Kredili Alım
+																			1-Özkaynak
+																			2-GEDAV
+																			3-Diğer
+																			O:Ödünç Hisse Piyasası için teminat verme,
+																			B:Borsa Para Piyasası için teminat verme
+																			M:Menkul Kıymet Kredisi için teminat verme
+																			V:Vadeli İşlemler Piyasası için teminat verme
+																			A:AKB
+																			G:VOB Garanti Fonu
+																			I:IVP
+																			P:IVPGF
+																		</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="MIC" type="cm:MICCode" />
+																<xs:element name="ISIN" type="cm:ISIN" />
+																<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" />
+																<xs:element name="PLSendAccNo" type="cm:AccountNumber">
+																	<xs:annotation>
+																		<xs:documentation>R/T Gönderen Yatırımcı Hesap No : Teminattan kıymeti çıkılacak
+																			müşteri hesap numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLSendSubAccNo" type="cm:SubAccountCode">
+																	<xs:annotation>
+																		<xs:documentation>R/T Gönderen Yatırımcı Alt Hesap No : Teminattan kıymeti
+																			çıkılacak müşteri alt hesap numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Amount" type="cm:AmountType" />
+																<xs:element name="SecSendInstDesc" type="cm:FreeDescriptionType" />
+																<xs:element name="RelatedMsgId" type="cm:MessageId" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>Eğer girilen RT Çıkış Talep mesajı daha önce girilen bir RT
+																			Çıkış Talep emrinin düzeltmesi ise bu saha kullanılacaktır. Düzeltme değil ise
+																			boş olacaktır. Düzeltilecek mesaj ID</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="RelatedOrderSeqNo" type="cm:CRINumber" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>Eğer girilen RT Çıkış Talep mesajı daha önce girilen bir RT
+																			Çıkış Talep emrinin düzeltmesi ise bu saha kullanılacaktır. Düzeltme değil ise
+																			boş olacaktır. Düzeltilecek Emir Sıra no</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="SellPL">
+								<xs:annotation>
+									<xs:documentation>R/T satış bilgileri</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="SellPLEntry">
+											<xs:annotation>
+												<xs:documentation>
+													FUNCTION : GİRİŞ --> NEW_SELL_PL
+												</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsdInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Saklamacı Üye Kodu: Mesajı gönderen üye kodu </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ValueDate" type="cm:DateType">
+														<xs:annotation>
+															<xs:documentation>Transfer Valörü: Transfer İşleminin Yapılacağı Tarih.
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdPortAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>Saklamacı Üye Portföy Hesap No: R/T virmanlanacak Saklamacı üye
+																portföy hesap numarası </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdPortSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>Saklamacı Üye Portföy Alt Hesap No: R/T virmanlanacak Saklamacı üye
+																portföy alt hesap numarası </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLCsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Hesap No : Satılan R/Tın bulunduğu hesap no
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLCsdSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Alt Hesap No : Satılan R/Tın bulunduğu alt hesap no
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLRef" type="cm:MessageReference">
+														<xs:annotation>
+															<xs:documentation>R/T referansı</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SellSecurityOrder" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="MIC" type="cm:MICCode" />
+																<xs:element name="ISIN" type="cm:ISIN" />
+																<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" />
+																<xs:element name="PLReason" type="cm:PLReasonCode" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>R/T Verme Nedeni :
+																			0-Kredili Alım
+																			1-Özkaynak
+																			2-GEDAV
+																			3-Diğer
+																			O:Ödünç Hisse Piyasası için teminat verme,
+																			B:Borsa Para Piyasası için teminat verme
+																			M:Menkul Kıymet Kredisi için teminat verme
+																			V:Vadeli İşlemler Piyasası için teminat verme
+																			A:AKB
+																			G:VOB Garanti Fonu
+																			I:IVP
+																			P:IVPGF
+																		</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLSendAccNo" type="cm:AccountNumber" minOccurs="0">
+																	<xs:annotation>
+																		<xs:documentation>Gönderen Hesap No : Opsiyonel</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Amount" type="cm:AmountType" minOccurs="0" />
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="SoldCancelPL">
+								<xs:annotation>
+									<xs:documentation>Gerçekleşen R/T SATIŞ İptal
+
+										FUNCTION : YENİ --> ENTRY_SOLD_CANCEL
+
+										FUNCTION : ONAY --> ACCEPT_SOLD_CANCEL
+
+										FUNCTION : RET --> REFUSE_SOLD_CANCEL
+									</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RelatedMsgId" type="cm:MessageId">
+											<xs:annotation>
+												<xs:documentation>İlgili mesaj numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ProratableSell">
+								<xs:annotation>
+									<xs:documentation>R/T Oransal Satış Değişiklik</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="ProratableSellEntry">
+											<xs:annotation>
+												<xs:documentation>
+													FUNCTION : GİRİŞ --> NEW_PRORATABLE_SELL
+												</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="SendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="RelatedMsgId" type="cm:MessageId">
+														<xs:annotation>
+															<xs:documentation>İlgili Oransal R/T Satış mesaj ID</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MIC" type="cm:MICCode" />
+													<xs:element name="ISIN" type="cm:ISIN" />
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" />
+													<xs:element name="SellCorrectOrder" maxOccurs="unbounded">
+														<xs:complexType>
+															<xs:sequence>
+																<xs:element name="OrderSeqNo" type="cm:CRINumber">
+																	<xs:annotation>
+																		<xs:documentation>Emir Sıra numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLReason" type="cm:PLReasonCode">
+																	<xs:annotation>
+																		<xs:documentation>R/T Verme Nedeni :
+																			0-Kredili Alım
+																			1-Özkaynak
+																			2-GEDAV
+																			3-Diğer
+																			O:Ödünç Hisse Piyasası için teminat verme,
+																			B:Borsa Para Piyasası için teminat verme
+																			M:Menkul Kıymet Kredisi için teminat verme
+																			V:Vadeli İşlemler Piyasası için teminat verme
+																			A:AKB
+																			G:VOB Garanti Fonu
+																			I:IVP
+																			P:IVPGF
+																		</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="PLSendAccNo" type="cm:AccountNumber">
+																	<xs:annotation>
+																		<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+																	</xs:annotation>
+																</xs:element>
+																<xs:element name="Amount" type="cm:AmountType" />
+															</xs:sequence>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ProcessPL" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>FUNCTION : ONAY --> APPROVE_PL
+										FUNCTION : İPTAL --> CANCEL_PL
+										FUNCTION : DÜZELTMEYE GÖNDER -->SEND_TO_UPDATE_PL
+										FUNCTION : İLK ONAY -->FIRST_ACCEPT_PL
+										FUNCTION : İLK RET --> FIRST_REFUSE_PL
+										FUNCTION : İLK ONAYA GÜNCELLEMEYE GÖNDER--> SEND_TO_FIRST_ACCEPT_PL
+										FUNCTION : KABUL ONAY --> ACCEPT_PL
+										FUNCTION : KABUL RET -->REFUSE_PL
+										FUNCTION : ONAYLANMIŞ RT İPTALİ --> CANCEL_PL_ACCEPTED FUNCTION : ONAY--> APPROVE_EXIT_PL
+
+										FUNCTION : İPTAL --> CANCEL_EXIT_PL
+
+										FUNCTION : DÜZELTME --> NEW_PL_FIRST_CORRECTION
+
+										FUNCTION : İLK KABUL --> FIRST_ACCEPT_EXIT_PL
+
+										FUNCTION : İLK RET --> FIRST_REFUSE_EXIT_PL
+
+										FUNCTION : KABUL ONAY --> ACCEPT_EXIT_PL
+
+										FUNCTION : KABUL RET -->REFUSE_EXIT_PL
+
+										FUNCTION : İLK KABULE DÜZELTMEYE GÖNDER --> SEND_TO_FIRST_ACCEPT_EXIT_PL
+
+										FUNCTION : İPTAL --> CANCEL_SELL_PL
+
+										FUNCTION : ONAY --> APPROVE_SELL_PL
+										FUNCTION : ONAY --> APPROVE_PRORATABLE_SELL
+
+										FUNCTION : İPTAL -->CANCEL_PRORATABLE_SELL
+									</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RelatedMsgId" type="cm:MessageId">
+											<xs:annotation>
+												<xs:documentation>İlgili Mesaj Numarası </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RelatedOrderSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>İlgili Mesaj Emir Numarası </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Explanation" type="cm:FreeDescriptionType" minOccurs="0" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CSVContent" type="xs:string">
+								<xs:annotation>
+									<xs:documentation>dosya aktarımı</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="RequestInternalTransferOfCollateral">
+								<xs:annotation>
+									<xs:documentation>Piyasalar Arası R/T Aktarımı</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="RequestPLTransfer">
+											<xs:annotation>
+												<xs:documentation>FUNCTION: REQUEST_INTERNAL_TRANSFER_OF_COLLATERAL</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="SendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLSendAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Hesap No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLSendSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Alt Hesap</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklamacı Üye Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Hasap No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdSubAccNo">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Alt Hasap No</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="cm:SubAccountCode">
+																<xs:enumeration value="RHNA" />
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="NewCsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Aktarılacak Hesap No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewCsdSubAccNo">
+														<xs:annotation>
+															<xs:documentation>R/T Aktarılacak Alt Hesap</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="cm:SubAccountCode">
+																<xs:enumeration value="RHNA" />
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="MIC" type="cm:MICCode">
+														<xs:annotation>
+															<xs:documentation>MIC Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN">
+														<xs:annotation>
+															<xs:documentation>ISIN Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+														<xs:annotation>
+															<xs:documentation>Ek Tanım</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Amount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Aktarılacak Adet</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLReason" type="cm:PLReasonCode">
+														<xs:annotation>
+															<xs:documentation>R/T Verme Nedeni :
+																0-Kredili Alım
+																1-Özkaynak
+																2-GEDAV
+																3-Diğer
+																O:Ödünç Hisse Piyasası için teminat verme,
+																B:Borsa Para Piyasası için teminat verme
+																M:Menkul Kıymet Kredisi için teminat verme
+																V:Vadeli İşlemler Piyasası için teminat verme
+																A:AKB
+																G:VOB Garanti Fonu
+																I:IVP
+																P:IVPGF
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLReason" type="cm:PLReasonCode">
+														<xs:annotation>
+															<xs:documentation>Yeni R/T Verme Nedeni :
+																0-Kredili Alım
+																1-Özkaynak
+																2-GEDAV
+																3-Diğer
+																O:Ödünç Hisse Piyasası için teminat verme,
+																B:Borsa Para Piyasası için teminat verme
+																M:Menkul Kıymet Kredisi için teminat verme
+																V:Vadeli İşlemler Piyasası için teminat verme
+																A:AKB
+																G:VOB Garanti Fonu
+																I:IVP
+																P:IVPGF
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLRef" type="cm:MessageReference" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>R/T Referansı</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="RequestBackUpMbrTransferOfCollateral">
+								<xs:annotation>
+									<xs:documentation>BackUp Üye Durumundan Rehin Veren Üye/Hesap Aktarımı
+									</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="RequestBackupPLTransfer">
+											<xs:annotation>
+												<xs:documentation>FUNCTION: REQUEST_BACKUP_MBR_TRANSFER_OF_COLLATERAL</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="CsdInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>R/T Saklamacı Üye Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Hasap No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="CsdSubAccNo">
+														<xs:annotation>
+															<xs:documentation>R/T Saklama Alt Hasap No</xs:documentation>
+														</xs:annotation>
+														<xs:simpleType>
+															<xs:restriction base="cm:SubAccountCode">
+																<xs:enumeration value="RHNA" />
+															</xs:restriction>
+														</xs:simpleType>
+													</xs:element>
+													<xs:element name="PLSendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Üye Kurum Kodu (Eski Rehin Veren Üye)
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLSendAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Hesap No (Eski Rehin Veren Hesap)
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLSendSubAccNo" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>Kıymet Gönderen Alt Hesap (Eski Rehin Veren AltHesap)
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLSendInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Yeni Kıymet Gönderen Üye (Yeni Rehin Veren Üye)</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLSendAccNo" type="cm:AccountNumber">
+														<xs:annotation>
+															<xs:documentation>Yeni Kıymet Gönderen Hesap No (Yeni Rehin Veren Hesap)
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLSendSubAccNo" form="qualified" type="cm:SubAccountCode">
+														<xs:annotation>
+															<xs:documentation>Yeni Kıymet Gönderen Alt Hesap (Yeni Rehin Veren Althesap)
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MIC" type="cm:MICCode">
+														<xs:annotation>
+															<xs:documentation>MIC Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN">
+														<xs:annotation>
+															<xs:documentation>ISIN Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+														<xs:annotation>
+															<xs:documentation>Ek Tanım</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Amount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Aktarılacak Adet</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLReason" type="cm:PLReasonCode">
+														<xs:annotation>
+															<xs:documentation>R/T Verme Nedeni :
+																0-Kredili Alım
+																1-Özkaynak
+																2-GEDAV
+																3-Diğer
+																O:Ödünç Hisse Piyasası için teminat verme,
+																B:Borsa Para Piyasası için teminat verme
+																M:Menkul Kıymet Kredisi için teminat verme
+																V:Vadeli İşlemler Piyasası için teminat verme
+																A:AKB
+																G:VOB Garanti Fonu
+																I:IVP
+																P:IVPGF
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="NewPLReason" type="cm:PLReasonCode">
+														<xs:annotation>
+															<xs:documentation>Yeni R/T Verme Nedeni :
+																0-Kredili Alım
+																1-Özkaynak
+																2-GEDAV
+																3-Diğer
+																O:Ödünç Hisse Piyasası için teminat verme,
+																B:Borsa Para Piyasası için teminat verme
+																M:Menkul Kıymet Kredisi için teminat verme
+																V:Vadeli İşlemler Piyasası için teminat verme
+																A:AKB
+																G:VOB Garanti Fonu
+																I:IVP
+																P:IVPGF
+															</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="PLRef" type="cm:MessageReference" minOccurs="0">
+														<xs:annotation>
+															<xs:documentation>R/T Referansı</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

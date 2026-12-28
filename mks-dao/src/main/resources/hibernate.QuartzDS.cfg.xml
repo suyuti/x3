@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC 
+	"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<property name="connection.datasource">QuartzDS</property>
+		<property name="show_sql">false</property>
+		<property name="format_sql">false</property>
+		<property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
+		
+		<property name="hibernate.connection.pool_size">0</property>
+		<property name="hibernate.transaction.coordinator_class">org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorBuilderImpl</property>
+		<property name="hibernate.transaction.jta.platform">org.hibernate.engine.transaction.jta.platform.internal.WeblogicJtaPlatform</property>
+
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchDefs" />
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchDefinitionRel" />
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchRun" />
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchControlStatement" />
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchRunDetail" />
+		<mapping class="tr.com.mkk.ksp.common.batch.orm.BatchParam" />
+		
+		<!-- Engine -->
+		<mapping class="tr.com.mkk.ksp.common.engine.orm.EngineCron"/>
+		<mapping class="tr.com.mkk.ksp.common.engine.orm.EngineDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.engine.orm.EngineDefinitionLog"/>
+		<mapping class="tr.com.mkk.ksp.common.engine.orm.EngineRun"/>
+		<mapping class="tr.com.mkk.ksp.common.engine.orm.EngineStatus"/>
+
+	</session-factory>
+</hibernate-configuration>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/accesscontrol/message/webservice/v0_001" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/accesscontrol/message/webservice/v0_001" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="AccessControl">
+		<xs:annotation>
+			<xs:documentation>Kimlik doğrulama ile ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="AuthInvByAccountNo">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının kimliğini hesap bilgileriyle doğrulamak için kullanılır</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MemberCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="AccountPassword" type="cm:AccountPassword">
+											<xs:annotation>
+												<xs:documentation>4 haneli hesap şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvIdentityNumber" type="cm:InvestorIdentityNumber" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>T.C. Kimlik No. Müşterek hesaplarda, belirli bir yatırımcıyı tespit edebilmek için kullanılır</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="AuthInvByRegistryNo">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının kimliğini sicil bilgileriyle doğrulamak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RegNoPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Yatıcımcının sicil şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CreateInvRegNoPasswd">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının sicil şifresini oluşturmak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="NewRegNoPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Yeni sicil şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>							
+							<xs:element name="ChangeInvRegNoPasswd">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının sicil şifresini değiştirmek için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="CurrentRegNoPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Mevcut sicil şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="NewRegNoPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Yeni sicil şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="NewRegNoConfirmationPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Yeni sicil şifresi (dogrulamak icin)</xs:documentation>
+											</xs:annotation>
+										</xs:element>										
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						<xs:element name="ForgetInvRegNoPasswd">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının Unutulan sicil şifresini belirlemek için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ForgetRegNoPasswd" type="cm:RegistryNoPassword">
+											<xs:annotation>
+												<xs:documentation>Yeni sicil şifresi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Aracı Kurum bilgisi</xs:documentation>
+											</xs:annotation>
+										</xs:element>										
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>							
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

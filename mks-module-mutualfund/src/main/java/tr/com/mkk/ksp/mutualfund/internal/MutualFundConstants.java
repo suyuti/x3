@@ -1,0 +1,366 @@
+package tr.com.mkk.ksp.mutualfund.internal;
+
+import tr.com.mkk.ksp.common.intface.KSPConstants;
+
+/**
+ * Yatırım fonları ekranları için kullanılan etiketlerin ve sabitlerin yer aldığı class.
+ */
+
+public class MutualFundConstants implements KSPConstants {
+
+	public static final String STATUS_CODE_QUEUE = "Q";
+	public static final String STATUS_CODE_WORKING = "W";
+	public static final String STATUS_CODE_ERROR = "E";
+
+	public static final String PURPOSE_SHARE_DECREASE = "DECREASE_SHARE";
+	public static final String PURPOSE_SHARE_INCREASE = "INCREASE_SHARE";
+	public static final String PURPOSE_SHARE_AMOUNT_CHANGE_ENTRY = "SHARE_AMOUNT_CHANGE_ENTRY";
+	public static final String PURPOSE_INCREASE_SHARE = "INCREASE_SHARE";
+	public static final String PURPOSE_DECREASE_SHARE = "DECREASE_SHARE";
+	public static final String PURPOSE_CANCEL_SHARE_AMOUNT_CHANGE = "CANCEL_SHARE_AMOUNT_CHANGE";
+	public static final String PURPOSE_INSERT_MUT_FUND = "INSERT_MUT_FUND_PARAM";
+	public static final String PURPOSE_DELETE_MUT_FUND = "DELETE_MUT_FUND_PARAM";
+	public static final String PURPOSE_NEW_MF = "NEW_TRADE";
+	public static final String PURPOSE_UPDATE_MF = "UPDATE_TRADE";
+	public static final String PURPOSE_ACCEPT = "ACCEPT_TRADE";
+	public static final String PURPOSE_APPROVE = "APPROVE_TRADE";
+	public static final String PURPOSE_CANCEL = "CANCEL_TRADE";
+	public static final String PURPOSE_REFUSE = "REFUSE_TRADE";
+	public static final String PURPOSE_SEND_UPDATE = "SENT_TO_UPDATE_TRADE";
+	public static final String PURPOSE_FIRST_REFUSE = "FIRST_REFUSE_TRADE";
+	public static final String PURPOSE_FIRST_ACCEPT = "FIRST_ACCEPT_TRADE";
+	public static final String PURPOSE_APPROVE_COMP_CANCEL = "NEW_CANCEL_REQUEST_TRADE";
+	public static final String PURPOSE_CANCELLATION_APPROVE = "APPROVE_CANCEL_REQUEST_TRADE";
+	public static final String PURPOSE_CANCELLATION_REFUSE = "REFUSE_CANCEL_REQUEST_TRADE";
+	public static final String PURPOSE_CORRECT = "CORRECT_TRADE";
+	public static final String PURPOSE_NEW_CSV = "NEW_TRADE_CSV";
+	public static final String PURPOSE_BATCH_SINGLE_TRADE = "BATCH_SINGLE_TRADE";
+	public static final String PURPOSE_TEFAS_LACK_MEMBER = "TEFAS_LACK_MEMBER";
+	public static final String PURPOSE_TEFAS_LACK_ISIN = "TEFAS_LACK_ISIN";
+	public static final String PURPOSE_FONDESC_LACK_ISIN = "FONDESC_LACK_ISIN";
+	public static final String PURPOSE_TEFASP_ACCOUNT_CONTROL = "MF_ACCOUNT_CONTROL";
+	public static final String PURPOSE_TEFASP_MEMBER_NOTIFY = "TEFAS_MEMBERS";
+	public static final String PURPOSE_TEFASP_SECURITIES_NOTIFY = "TEFAS_SECURITIES";
+	public static final String PURPOSE_YF48_YF_TRADE_CSV = "YF_TRADE_TVS";
+	public static final String PURPOSE_YF50_APPROVE = "YF50_APPROVE_TRADE";
+	public static final String PURPOSE_YF50_REFUSE = "YF50_REFUSE_TRADE";
+	public static final String PURPOSE_YF50_CANCEL = "YF50_CANCEL_TRADE";
+	public static final String PURPOSE_YF50_FIRST_REFUSE = "YF50_FIRST_REFUSE_TRADE";
+	public static final String PURPOSE_YF50_FIRST_ACCEPT = "YF50_FIRST_ACCEPT_TRADE";
+	public static final String PURPOSE_YF50_ACCEPT = "YF50_ACCEPT_TRADE";
+	public static final String PURPOSE_YF50_REFUSE_TRADE_TVS = "YF50_REFUSE_TRADE_TVS";
+	public static final String PURPOSE_YF_TRADE_TVS_END = "YF_TRADE_TVS_END";
+	//
+	public static final String PURPOSE_SHARE_DECREASE_APPROVE = "DECREASE_SHARE_APPROVE";
+	public static final String PURPOSE_SHARE_INCREASE_APPROVE = "INCREASE_SHARE_APPROVE";
+	public static final String PURPOSE_SHARE_DECREASE_CANCEL = "DECREASE_SHARE_CANCEL";
+	public static final String PURPOSE_SHARE_INCREASE_CANCEL = "INCREASE_SHARE_CANCEL";
+	//
+	public static final String PURPOSE_NEW_YF70_REQUEST = "NEW_YF70_REQUEST";
+	public static final String PURPOSE_DELETE_YF70_REQUEST = "DELETE_YF70_REQUEST";
+	public static final String PURPOSE_CONFIRM_YF71_REQUEST = "CONFIRM_YF71_REQUEST";
+	public static final String PURPOSE_CANCEL_YF71_REQUEST = "CANCEL_YF71_REQUEST";
+	public static final String PURPOSE_NEW_YF80_REQUEST = "NEW_YF80_REQUEST";
+	public static final String PURPOSE_DELETE_YF80_REQUEST = "DELETE_YF80_REQUEST";
+	public static final String PURPOSE_CONFIRM_YF81_REQUEST = "CONFIRM_YF81_REQUEST";
+	public static final String PURPOSE_CANCEL_YF81_REQUEST = "CANCEL_YF81_REQUEST";
+	public static final String PURPOSE_UPDATE_MUT_FUND = "UPDATE_MUT_FUND_PARAM";
+
+	// SP ve CSBag tipindeki paketler için kullanılan etiket alanlar.
+	public static final String LBL_ADD_DEF_CODE_OID = "ADD_DEF_CODE_OID";
+	public static final String LBL_ACCOUNT_OID = "ACCOUNT_OID";
+	public static final String LBL_SUBACCOUNT_OID = "SUBACCOUNT_OID";
+	public static final String LBL_USER_CODE = "USER_CODE";
+	public static final String LBL_MSG_PURPOSE = "MSG_PURPOSE";
+	public static final String LBL_MKK_INST_CODE = "MKK_INST_CODE";
+	public static final String LBL_SUBACCCODE_LC = "subAccCode";
+	public static final String LBL_ACC_CLASS = "ACC_CLASS";
+	public static final String LBL_MKK_INST_CANCEL_OID = "MKK_INST_CANCEL_OID";
+	public static final String LBL_MKK_INST_CANCEL_TYPE = "MKK_INST_CANCEL_TYPE";
+	public static final String LBL_MKK_INST_MSG_OID = "MKK_INST_MSG_OID";
+	public static final String LBL_SELL_TOTAL = "SELL_TOTAL";
+	public static final String LBL_UPDATED_ROW_COUNT = "UPDATED_ROW_COUNT";
+	public static final String LBL_MBR_ID = "MBR_ID";
+	public static final String LBL_ADD_DEF_CODE = "ADD_DEF_CODE";
+	public static final String LBL_MBR_OID = "MBR_OID";
+	public static final String LBL_INST_OID = "INST_OID";
+	public static final String LBL_ORDER_NO = "ORDER_NO";
+	public static final String LBL_ISIN_MIC_OID = "ISIN_MIC_OID";
+	public static final String LBL_MESSAGE_OID = "MESSAGE_OID";
+	public static final String LBL_ADD_DEF_OID = "ADD_DEF_OID";
+	public static final String LBL_ERROR_CODE = "ERROR_CODE";
+	public static final String LBL_ERROR_DETAILS = "ERROR_DETAILS";
+	public static final String LBL_ACC_OID = "ACC_OID";
+	public static final String LBL_USER_TYPE = "USER_TYPE";
+	public static final String LBL_MSG_TYPE = "MSG_TYPE";
+	public static final String LBL_MSG_FUNCTION = "MSG_FUNCTION";
+	public static final String LBL_SEND_OR_RECEIVE = "SEND_OR_RECEIVE";
+	public static final String LBL_SENDER_RECEIVER = "SENDER_RECEIVER";
+	public static final String LBL_ACC_NO = "ACC_NO";
+	public static final String LBL_MEMBER_ID = "MEMBER_ID";
+	public static final String LBL_MESSAGE_ID = "MESSAGE_ID";
+	public static final String LBL_SENDER = "SENDER";
+	public static final String LBL_XML = "XML";
+	public static final String LBL_TYPE = "TYPE";
+	public static final String LBL_PURPOSE = "PURPOSE";
+	public static final String LBL_EXIST = "EXIST";
+	public static final String LBL_MBR_ID_OID = "MBR_ID_OID";
+	public static final String LBL_CAPITAL = "CAPITAL";
+	public static final String LBL_CAPITAL_CEILING = "CAPITAL_CEILING";
+	public static final String LBL_REG_VALUE = "REG_VALUE";
+	public static final String LBL_SENDER_MEMBER = "SENDER_MEMBER";
+	public static final String LBL_STATUE_TYPE = "STATUE_TYPE";
+	public static final String LBL_MIC_CODE = "MIC_CODE";
+	public static final String LBL_OID = "OID";
+	public static final String LBL_TABLE = "TABLE";
+	public static final String LBL_PERM_MEMBER = "PERM_MEMBER";
+	public static final String LBL_MBR_TITLE = "MBR_TITLE";
+	public static final String LBL_PERM_MEMBER_DESC = "PERM_MEMBER_DESC";
+	public static final String LBL_REQ_LASTTIME = "REQ_LASTTIME";
+	public static final String LBL_OBJID = "OBJID";
+	public static final String LBL_DAYS_FOR_NOTIF = "DAYS_FOR_NOTIF";
+	public static final String LBL_DAYS_FOR_NOTIFICATION = "DAY_FOR_NOTIFICATION";
+	public static final String LBL_BALANCE = "BALANCE";
+	public static final String LBL_ISSUER_MEMBER = "ISSUER_MEMBER";
+	public static final String LBL_BUYSELL_MEMBER = "BUYSELL_MEMBER";
+	public static final String LBL_INST_TABLE = "INST_TABLE";
+	public static final String LBL_INST_CODE_OID = "INST_CODE_OID";
+	public static final String LBL_INST_REMAINDER = "INST_REMAINDER";
+	public static final String LBL_CSV = "CSV";
+	public static final String LBL_ORDER_INDEX = "ORDER_INDEX";
+	public static final String LBL_PUR_TRA = "PUR_TRA";
+	public static final String LBL_COND_FREE = "COND_FREE";
+	public static final String LBL_INV_ACCNO = "INV_ACCNO";
+	public static final String LBL_INV_SUB_ACCNO = "INV_SUB_ACCNO";
+	public static final String LBL_EK_TANIM = "EK_TANIM";
+	public static final String LBL_PREPARATION_DATE = "PREPARATION_DATE";
+	public static final String LBL_RECEIVED_DATE = "RECEIVED_DATE";
+	public static final String LBL_SENDER_REFERENCE = "SENDER_REFERENCE";
+	public static final String LBL_CORR_MSG_ID = "CORR_MSG_ID";
+	public static final String LBL_CORR_SEQ_NO = "CORR_SEQ_NO";
+	public static final String LBL_CSVMEM = "CSVMEM";
+	public static final String LBL_VALORDATE_LC = "ValorDate";
+	public static final String LBL_AMOUNT_LC = "Amount";
+	public static final String LBL_ORDERNO_LC = "OrderNo";
+	public static final String LBL_VALUEDATE_LC = "ValueDate";
+	public static final String LBL_ISDVP_LC = "isDVP";
+	public static final String LBL_BUYORSELL_LC = "BuyOrSell";
+	public static final String LBL_INVSACCNO_LC = "InvsAccNo";
+	public static final String LBL_SECADDDEFCODE_LC = "SecAddDefCode";
+	public static final String LBL_INVSSUBACCNO_LC = "InvsSubAccNo";
+	public static final String LBL_NOOFDAYSFORNOTIFICATION_LC = "NoOfDaysForNotification";
+	public static final String LBL_MEMBERS_LC = "Members";
+	public static final String LBL_MEMBERCODE_LC = "MemberCode";
+	public static final String LBL_SEQUENCE_LC = "sequence";
+	public static final String LBL_SUBACCOID_LC = "subAccOid";
+	public static final String LBL_MSG_FUNCTION_OID = "MSG_FUNCTION_OID";
+	public static final String LBL_CSV_ROW = "CSV_ROW";
+	public static final String LBL_BS_BATCH_OID = "BS_BATCH_OID";
+	public static final String LIKIT_FON = "F19";
+	public static final String PARA_PIYASASI_FONU = "F44";
+	public static final String LBL_FON_UNVANI = "FON_UNVANI";
+	public static final String LBL_GUNLUK_YONETIM_UCRETI_ORANI = "GUNLUK_YONETIM_UCRETI_ORANI";
+	public static final String LBL_YILLIK_YONETIM_UCRETI_ORANI = "YILLIK_YONETIM_UCRETI_ORANI";
+	public static final String LBL_GUNLUK_UYGULANAN_YONETIM_UCRETI = "GUNLUK_UYGULANAN_YONETIM_UCRETI";
+	public static final String LBL_YILLIK_UYGULANAN_YONETIM_UCRETI = "YILLIK_UYGULANAN_YONETIM_UCRETI";
+	public static final String LBL_GIRIS_KOMISYONU = "GIRIS_KOMISYONU";
+	public static final String LBL_GIRIS_KOMISYONU_ACIKLAMA = "GIRIS_KOMISYONU_ACIKLAMA";
+	public static final String LBL_CIKIS_KOMISYONU = "CIKIS_KOMISYONU";
+	public static final String LBL_CIKIS_KOMISYONU_ACIKLAMA = "CIKIS_KOMISYONU_ACIKLAMA";
+	public static final String LBL_ISLEM_TIPI = "ISLEM_TIPI";
+	public static final String LBL_ISLEM_TIPI_EKLE = "E";
+	public static final String LBL_ISLEM_TIPI_SILME = "S";
+	public static final String LBL_RECEIVER = "RECEIVER";
+	public static final String LBL_CORE_RC = "CORE_RC";
+	public static final String LBL_SIGN = "SIGN";
+	public static final String LBL_VERSION = "VERSION";
+	public static final String LNL_ISIN_OID = "ISIN_OID";
+	public static final String LBL_SATILABILIR_PAY = "SATILABILIR_PAY";
+	public static final String LBL_LIST = "LIST";
+	public static final String LBL_CORE_MESSAGE = "CORE_MESSAGE";
+	public static final String LBL_CORE_INFO_MESSAGE_ID = "CORE_INFO_MESSAGE_ID";
+	public static final String LBL_SERMAYETAV = "SERMAYETAV";
+	public static final String LBL_SERMAYETAVANI = "SERMAYETAVANI";
+	public static final String LBL_SATILABILIR_PAY_ADET = "SATILABILIR_PAY_ADET";
+	public static final String LBL_DOLASIMDAKI_PAY_ADET = "DOLASIMDAKI_PAY_ADET";
+	public static final String LBL_CIKARTILMISPAYADET = "CIKARTILMISPAYADET";
+	public static final String LBL_ISINMIC_OID = "ISINMIC_OID";
+	public static final String LBL_SATPAY = "SATPAY";
+	public static final String LBL_MEMBER_OID = "MEMBER_OID";
+	public static final String LBL_CORE_ORGANIZATION_ID = "CORE_ORGANIZATION_ID";
+	public static final String LBL_CORE_USERNAME = "CORE_USERNAME";
+	public static final String LBL_ORDER_TYPE = "ORDER_TYPE";
+	public static final String LBL_SON = "SON";
+	public static final String LBL_ONAY = "ONAY";
+	public static final String LBL_ILK = "ILK";
+	public static final String LBL_KABUL = "KABUL";
+	public static final String LBL_RED = "RED";
+	public static final String LBL_IPTALGIRIS = "IPTALGIRIS";
+	public static final String LBL_IPTAL = "IPTAL";
+	public static final String LBL_PAGE_LC = "Page";
+	public static final String LBL_FARK_LC = "Fark";
+	public static final String LBL_ALL_LC = "All";
+	public static final String LBL_OBJ_ID = "OBJ_ID";
+	public static final String LBL_OTABLE = "OTABLE";
+	public static final String LBL_ORDER_STATE = "ORDER_STATE";
+	public static final String LBL_SENDER_AK = "SENDER_AK";
+	public static final String LBL_ORDER_LC = "Order";
+	public static final String LBL_SECADDDEF_LC = "SecAddDef";
+	public static final String LBL_NUMBERTRANSFERED_LC = "NumberTransfered";
+	public static final String LBL_DESCRIPTION_LC = "Description";
+	public static final String LBL_CHOOSE_LC = "Choose";
+	public static final String LBL_BUTTON_LC = "button";
+	public static final String LBL_DUZELT = "DUZELT";
+	public static final String LBL_ITABLE = "ITABLE";
+	public static final String LBL_ERROR = "ERROR";
+	public static final String LBL_CSV_TEXT = "CSV_TEXT";
+	public static final String LBL_SENDER_TYPE = "SENDER_TYPE";
+	public static final String LBL_CORR_SEQ_ID = "CORR_SEQ_ID";
+	public static final String LBL_IOBJID = "IOBJID";
+	public static final String LBL_AD = "AD";
+	public static final String LBL_SOYAD = "SOYAD";
+	public static final String LBL_UNVAN = "UNVAN";
+	public static final String LBL_TITLE = "TITLE";
+	public static final String LBL_AIM_TITLE = "AIM_TITLE";
+	public static final String LBL_SARTLI_LC = "Sartli";
+	public static final String LBL_ISIN_CODE = "ISIN_CODE";
+	public static final String LBL_DAY_FOR_NOTIFICATION = "DAY_FOR_NOTIFICATION";
+	public static final String LBL_REGISTRY_NO = "REGISTRY_NO";
+	public static final String LBL_REG_NO = "REG_NO";
+	public static final String LBL_ERROR_ORDER = "ERROR_ORDER";
+	public static final String LBL_MEMBERS = "MEMBERS";
+	public static final String LBL_MBR_PROC_DATE = "MBR_PROC_DATE";
+
+	// Ekran etiketleri.
+	public static final String LBL_MSG_NO = "MSG_NO";
+	public static final String LBL_TARIH = "TARIH";
+	public static final String LBL_MIC = "MIC";
+	public static final String LBL_ISIN = "ISIN";
+	public static final String LBL_EKTANIM = "EKTANIM";
+	public static final String LBL_ADET = "ADET";
+	public static final String LBL_SAT_PAY = "SAT_PAY";
+	// Talimat etiketleri.
+	public static final String LBL_MKK_INST_ID = "MKK_INST_ID";
+	public static final String LBL_MKK_INST_SEQ_NO = "MKK_INST_SEQ_NO";
+	public static final String LBL_MKK_INST_CODE_OID = "MKK_INST_CODE_OID";
+	public static final String LBL_MKK_INST_DATE = "MKK_INST_DATE";
+	public static final String LBL_MKK_INST_ADD_DEF_CODE_OID = "MKK_INST_ADD_DEF_CODE_OID";
+	public static final String LBL_MKK_INST_STATUS = "MKK_INST_STATUS";
+	public static final String LBL_MKK_INST_TIME = "MKK_INST_TIME";
+	public static final String LBL_MKK_INST_AMOUNT = "MKK_INST_AMOUNT";
+	public static final String LBL_MKK_INST_REMAINDER = "MKK_INST_REMAINDER";
+	public static final String LBL_MKK_INST_START_DATE = "MKK_INST_START_DATE";
+	public static final String LBL_MKK_INST_START_TIME = "MKK_INST_START_TIME";
+	public static final String LBL_MKK_INST_END_DATE = "MKK_INST_END_DATE";
+	public static final String LBL_MKK_INST_END_TIME = "MKK_INST_END_TIME";
+	public static final String LBL_MKK_INST_PIECED = "MKK_INST_PIECED";
+	public static final String LBL_MKK_INST_PRIORITY = "MKK_INST_PRIORITY";
+	public static final String LBL_MKK_INST_FROM_MEMBER_OID = "MKK_INST_FROM_MEMBER_OID";
+	public static final String LBL_MKK_INST_TO_MEMBER_OID = "MKK_INST_TO_MEMBER_OID";
+	public static final String LBL_MKK_INST_FROM_ACC_OID = "MKK_INST_FROM_ACC_OID";
+	public static final String LBL_MKK_INST_TO_ACC_OID = "MKK_INST_TO_ACC_OID";
+	public static final String LBL_MKK_INST_ISINMIC_OID = "MKK_INST_ISINMIC_OID";
+	public static final String LBL_MKK_INST_FROM_SUB_OID = "MKK_INST_FROM_SUB_OID";
+	public static final String LBL_MKK_INST_TO_SUB_OID = "MKK_INST_TO_SUB_OID";
+	public static final String LBL_MKK_INST_CSD_PRIORITY = "MKK_INST_CSD_PRIORITY";
+	public static final String LBL_MKK_INST_MSG_SEQ_NO = "MKK_INST_MSG_SEQ_NO";
+	public static final String LBL_MKK_INST_MSG_ID_OID = "MKK_INST_MSG_ID_OID";
+	
+	public static final String MF_CPT_OBJID = "MF_CPT_OBJID";
+
+	public static final String ERRDESC_IHBAR_PZTF = "İhbar gün bilgisi pozitif değerli olmalıdır.";
+	public static final String ERRDESC_IHBAR_SAYISAL = "İhbar gün bilgisi sayısal olmalıdır.";
+
+	// Diğer hatalar.
+	public static final String TARIH_DOLU_OLMALI = "Tarihi bilgisi dolu olmalıdır.";
+	public static final String MIC_DOLU_OLMALI = "MIC bilgisi dolu olmalıdır.";
+	public static final String ISIN_DOLU_OLMALI = "ISIN bilgisi dolu olmalıdır.";
+	public static final String EKTANIM_DOLU_OLMALI = "Ek tanım bilgisi dolu olmalıdır.";
+	public static final String ADET_DOLU_OLMALI = "Adet bilgisi dolu olmalıdır.";
+	public static final String IHRACCI_UYE_BULUNAMADI = "İlgili ihraçcı üye bulunamadı.";
+	public static final String VALOR_TARIHI_DOLU_OLMALI = "Valör tarihi bilgisi dolu olmalıdır.";
+	public static final String SARTLI_SERBEST_DOLU_OLMALI = "Şartlı serbest bilgisi dolu olmalıdır.";
+	public static final String ALIS_SATIS_DOLU_OLMALI = "Alış satış bilgisi dolu olmalıdır.";
+	public static final String GONDEREN_HESAP_DOLU_OLMALI = "Gönderen hesap bilgisi dolu olmalıdır.";
+	public static final String GUNCELLEME_MESAJ_ID_DOLU_OLMALI = "Güncelleme için mesaj id bilgisi dolu olmalıdır.";
+	public static final String GUNCELLEME_SIRA_NO_DOLU_OLMALI = "Güncelleme için mesaj sırası bilgisi dolu olmalıdır.";
+
+	// Sequence isimleri.
+	public static final String VAL_SQNC_INST = "SEQ_INSTRUCTION_ID";
+
+	// Sabit değerler.
+	public static final String BLANK = "";
+	public static final String S_FLAG = "S";
+	public static final String B_FLAG = "B";
+	public static final String N_FLAG = "N";
+	public static final String R_FLAG = "R";
+	public static final String A_FLAG = "A";
+	public static final String Y_FLAG = "Y";
+	public static final String U_FLAG = "U";
+	public static final String VAL_FALSE = "false";
+	public static final String VAL_STR_1 = "1";
+	public static final String VAL_ONAY_LC = "onay";
+	public static final String VAL_STR_0 = "0";
+	public static final String VAL_MKK = KSPConstants.MKK_CODE;
+	public static final String VAL_STR_5 = "5";
+	public static final String VAL_STR_3DGT_0 = "0.000";
+	public static final String VAL_NOT = "NOT";
+	public static final String VAL_ALIS = "ALIŞ";
+	public static final String VAL_SATIS = "SATIŞ";
+	public static final String VAL_KABUL_LC = "kabul";
+	public static final String VAL_RED_LC = "red";
+	public static final String VAL_ERROR_LC = "error";
+	public static final String SERB = "SERB";
+	public static final String NOSMARTCARD = "No SmartCard is present";
+
+	public static final String MFUND_BS_BATCH_PACKAGE_SIZE = "MFUND_BS_BATCH_PACKAGE_SIZE";
+
+	public static final String MFUND_BS_BATCH_HINT_FOR_BUY_SELL = "MFUND_BS_BATCH_HINT_FOR_BUY_SELL";
+	public static final String MFUND_BS_BATCH_HINT_FOR_OTHER = "MFUND_BS_BATCH_HINT_FOR_OTHER";
+
+	// Sabit değerler.
+	public static final String MF_TYPE_BUY = "B";
+	public static final String MF_TYPE_SELL = "S";
+	public static final String MF_TYPE_CANCEL = "C";
+
+	public static final String ISSUER_FLAG_YES = "Y";
+	public static final String ISSUER_FLAG_NO = "N";
+	public static final String ISIN_SECURITY_PASSIVE = "N";
+	public static final String BS_FLAG_ARTIRIM = "I";
+
+	public static final String OP_STAT_GIRIS = "GR";
+	public static final String OP_STAT_SILME = "SG";
+	public static final String OP_STAT_ONAY = "ON";
+	public static final String OP_STAT_IPTAL_ONAY = "IO";
+	public static final String OP_STAT_SILME_ONAY = "SO";
+	public static final String OP_STAT_IPTAL = "IP";
+	public static final String OP_STAT_IPTAL_GIRIS = "IG";
+	public static final String OP_GIRIS_IPTAL = "GI";
+	public static final String OP_SILME_IPTAL = "SI";
+	public static final String OP_STAT_GUNCELLEME = "GN";
+	public static final String OP_KABUL_GIRIS = "KG";
+	public static final String OP_KABUL_ONAY = "KO";
+	public static final String OP_KABUL_ONAY_EKLEME = "KE";
+	public static final String OP_STAT_SILME_IPTAL = "KI";
+
+	public static final String OP_TYPE_AKTIF = "A";
+	public static final String OP_TYPE_PASIF = "P";
+
+	public static final String NOTIF_TRUE = "1";
+	public static final String NOTIF_FALSE = "0";
+
+	public static final String ERR_9999 = "9999";
+	public static final String IHRACCI_SATILABILIR_PAYLAR_HAVUZ_HESABI_BULUNAMADI = "İhraçcı Satılabilir Paylar havuz hesabı bulunmadı.";
+	public static final String IHRACCI_UYE_HAVUZ_HESABINDA_BAKIYE_BULUNAMADI = "İhraçcı üye havuz hesabından bakiye bilgisi bulunamadı.";
+	public static final String EMIR_TIPI_TANIMSIZ = "Emir Tipi tanımsız.";
+	public static final String DURUM_TIPI_TANIMSIZ = "Durum Tipi tanımsız.";
+	public static final String ISLEM_TIPI_TANIMSIZ = "İşlem Tipi tanımsız.";
+	public static final String BASILMIS_BUTON_ALGILANAMADI = "Basılmış olan button algılanamadı.";
+	public static final String HERHANGI_BIR_KAYIT_GIRMEDINIZ = "Herhangi bir kayıt girmediniz.";
+	public static final String ILGILI_EMRE_ILISKIN_MESAJ_BULUNAMADI = "İlgili emre ilişkin mesaj bulunamadı.";
+	public static final String ILGILI_EMRE_ILISKIN_ISINMIC_BULUNAMADI = "İlgili emre ilişkin ISIN MIC bulunamadı.";
+	public static final String ILGILI_EMRE_ILISKIN_EKTANIM_BULUNAMADI = "İlgili emre ilişkin ek tanım bulunamadı.";
+	public static final String HERHANGI_BIR_KAYIT_SECMEDINIZ = "Herhangi bir kayıt seçmediniz.";
+	public static final String UYE_KODU_BILGISI_EKSIK = "Üye kodu bilgisi eksik.";
+
+}

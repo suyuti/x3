@@ -1,0 +1,56 @@
+<ebml language="tr" pid="TU10_PoolAccs.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">T&#xfc;m &#xdc;yeler i&#xe7;in Havuz Hesapları Yaratma</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSetPoolAccs">
+                    <style>
+                        <p name="bounds">349,245,290,120</p>
+                        <p name="focusable">true</p>
+                        <p name="text">T&#xfc;m &#xdc;yeler i&#xe7;in Havuz Hesaplarını Yarat</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="CALL_ME" type="action">
+                <rC s="SET_ALL_MEMBERS_POOL_ACCOUNTS" status="0">
+                    <inputs/>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+            </lC>
+            <lC id="Page.btnSetPoolAccs" n="actionPerformed" type="event">
+                <ref>CALL_ME</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,61 @@
+<weblogic-ejb-jar
+	xmlns="http://xmlns.oracle.com/weblogic/weblogic-ejb-jar"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.oracle.com/weblogic/weblogic-ejb-jar  http://xmlns.oracle.com/weblogic/weblogic-ejb-jar/1.1/weblogic-ejb-jar.xsd">
+	
+	<weblogic-enterprise-bean>
+		<ejb-name>BistechMessageMDB</ejb-name>
+		<message-driven-descriptor>
+			<pool>
+				<max-beans-in-free-pool>1</max-beans-in-free-pool>
+				<initial-beans-in-free-pool>1</initial-beans-in-free-pool>
+			</pool>
+		</message-driven-descriptor>
+	</weblogic-enterprise-bean>
+	
+	<weblogic-enterprise-bean>
+		<ejb-name>BistechMessageParserMDB</ejb-name>
+		<message-driven-descriptor>
+			<pool>
+				<max-beans-in-free-pool>1</max-beans-in-free-pool>
+				<initial-beans-in-free-pool>1</initial-beans-in-free-pool>
+			</pool>
+		</message-driven-descriptor>
+	</weblogic-enterprise-bean>
+
+	<weblogic-enterprise-bean>
+		<ejb-name>BistechServiceExecutionMDB</ejb-name>
+		<message-driven-descriptor>
+			<pool>
+				<max-beans-in-free-pool>1</max-beans-in-free-pool>
+				<initial-beans-in-free-pool>1</initial-beans-in-free-pool>
+			</pool>
+		</message-driven-descriptor>
+	</weblogic-enterprise-bean>
+
+	<weblogic-enterprise-bean>
+		<ejb-name>TradeMDB</ejb-name>
+		<dispatch-policy>TradeMDBExecuteQueue</dispatch-policy>
+	</weblogic-enterprise-bean>
+	
+	<weblogic-enterprise-bean>
+		<ejb-name>InstructionForTradeMDB</ejb-name>
+		<dispatch-policy>InstructionForTradeMDBExecuteQueue</dispatch-policy>
+	</weblogic-enterprise-bean>
+	
+	<weblogic-enterprise-bean>
+		<ejb-name>TvsBatchMDB</ejb-name>
+		<dispatch-policy>TvsBatchMDBExecuteQueue</dispatch-policy>
+	</weblogic-enterprise-bean>
+	
+	<weblogic-enterprise-bean>
+		<ejb-name>TvsMessageMDB</ejb-name>
+		<dispatch-policy>TvsMessageMDBExecuteQueue</dispatch-policy>
+	</weblogic-enterprise-bean>
+
+	<weblogic-enterprise-bean>
+		<ejb-name>TvsServiceExecutionMDB</ejb-name>
+		<dispatch-policy>TvsServiceExecutionMDBExecuteQueue</dispatch-policy>
+	</weblogic-enterprise-bean>
+
+</weblogic-ejb-jar>

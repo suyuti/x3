@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/trade/message/AS/v0_005" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/trade/message/AS/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons.xsd"/>
+	<xs:element name="TradeMessage">
+		<xs:annotation>
+			<xs:documentation>ALIM SATIM İŞLEMLERİ</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RootMsg" type="cm:AbstractMessageType"/>
+				<xs:element name="TradeMessageBody">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="CustodianTrade">
+								<xs:annotation>
+									<xs:documentation>Alım Satım Saklamacı Kurum Bildirimleri
+
+FUNCTION : GİRİŞ --> NEW_CUSTODIAN_TRADE
+FUNCTION : İPTAL --> DELETE_CUSTODIAN_TRADE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="IntInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+										<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode"/>
+										<xs:choice>
+											<xs:element name="RelatedMsgId" type="cm:MessageId">
+												<xs:annotation>
+													<xs:documentation>İlgili Mesajın Numarası: İptal edilecek mesajın referans numarası</xs:documentation>
+												</xs:annotation>
+											</xs:element>
+											<xs:element name="TradeOrder" maxOccurs="unbounded">
+												<xs:annotation>
+													<xs:documentation>Saklamacı kurum alım satım emir bilgileri</xs:documentation>
+												</xs:annotation>
+												<xs:complexType>
+													<xs:sequence>
+														<xs:element name="OrderSeqNo" type="cm:CRINumber">
+															<xs:annotation>
+																<xs:documentation>Saklamacı Sıra: (1..n) </xs:documentation>
+															</xs:annotation>
+														</xs:element>
+														<xs:element name="CsdMbrCode" type="cm:MemberCode">
+															<xs:annotation>
+																<xs:documentation>Saklamacı kurum kodu</xs:documentation>
+															</xs:annotation>
+														</xs:element>
+														<xs:element name="DebitOrCredit" type="cm:ChoiceDebitCredit">
+															<xs:annotation>
+																<xs:documentation>Borç / Alacak : D : Debit ( Borçlu ) C: Credit ( Alacak )</xs:documentation>
+															</xs:annotation>
+														</xs:element>
+														<xs:element name="Amount" type="cm:AmountType">
+															<xs:annotation>
+																<xs:documentation>Saklamacı Kurumun yaptığı işlem adeti.</xs:documentation>
+															</xs:annotation>
+														</xs:element>
+													</xs:sequence>
+												</xs:complexType>
+											</xs:element>
+										</xs:choice>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ConfirmTradeInstructionOrder" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Acente işlemleri otomatik transfer olmayanlar
+
+FUNCTION : GİRİŞ -->APPROVE_INSTRUCTION_LIST</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="InstructionId" type="cm:InstructionId">
+											<xs:annotation>
+												<xs:documentation>Talimat Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InstructionSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Talimat Emir Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="IICIAutoTransfer">
+								<xs:annotation>
+									<xs:documentation>İşlemci saklamacı otomatik transfer kabul bilgisi
+
+FUNCTION : CHANGE_AUTO_TRANS_PARAM
+</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MbrCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Tanımlayan Üye Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ForMbrCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Tanımlanan Üye Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="IICIAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Saklamacı kurumun AK’daki  Hesap numarası:</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="AutomaticTransfer" type="cm:YesNo"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="TradeNetCorrectionCSV">
+								<xs:annotation>
+									<xs:documentation>Alım Satım Düzeltme bilgilerinin gönderilmesi
+
+FUNCTION : İPTAL VE GİRİŞ -->CORRECT_INVS_TRADE_INFO_CSV, CORRECT_INVS_TRADE_INFO_CSV_BRUT</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="TradeCSVCorrectionSection" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Alım satım düzeltme csv bilgileri</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="PoolToDefault">
+								<xs:annotation>
+									<xs:documentation>Takas havuzundan temerrüt havuzuna aktarım bilgileri
+
+FUNCTION : GİRİŞ -->TRANSFER_TO_DEFAULT_POOL, TRANSFER_TO_DEFAULT_POOL_BRUT, TRANSFER_TO_DEFAULT_POOL_VIP, TRANSFER_TO_DEFAULT_POOL_FUTURE
+FUNCTION : İPTAL -->CANC_TRANS_TO_DEFAULT_POOL, CANC_TRANS_TO_DEFAULT_POOL_BRUT, CANC_TRANS_TO_DEFAULT_POOL_VIP, CANC_TRANS_TO_DEFAULT_POOL_FUTURE, TRANSFER_TO_NET, TRANSFER_TO_BRUT</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Gönderen Kurum Kodu : Takasbank </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Alıcı Kurum Kodu : Takasbank</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="Transfer" type="cm:YesNo"/>
+										<xs:element name="PoolToDefaultOrder" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Takas havuzundan temerrüt havuzuna aktarım emir bilgileri</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OrderSeqNo" type="cm:CRINumber">
+														<xs:annotation>
+															<xs:documentation>Emir Sıra Numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN"/>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode"/>
+													<xs:element name="Amount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Transfer Adedi </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ReturnDebitClearing">
+								<xs:annotation>
+									<xs:documentation>Takasbank Borç Kapama Iadesi
+
+FUNCTION : GİRİŞ -->RETURN_DEBIT_CLEARING, RETURN_DEBIT_CLEARING_BRUT, RETURN_DEBIT_CLEARING_VIP, RETURN_DEBIT_CLEARING_FUTURE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Gönderen Kurum Kodu :Takasbank</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi: Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="ReturnDebitClearingDetails" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Takasbank Borç Kapama Iadesi Detay Bilgileri</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OrderSeqNo" type="cm:CRINumber">
+														<xs:annotation>
+															<xs:documentation>Emir Sıra Numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="RcvInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Alıcı Kurum Kodu</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN"/>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode"/>
+													<xs:element name="TransferAmount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Transfer Adedi</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="TradeNetCSV">
+								<xs:annotation>
+									<xs:documentation>AS10 Alım Satım dosya bilgilerinin aktarımı
+
+FUNCTION : GİRİŞ --> SEND_SETTL_INFO_CSV, SEND_SETTL_INFO_CSV_BRUT, SEND_SETTL_INFO_CSV_VIP, SEND_SETTL_INFO_CSV_FUTURE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotIntInst" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam Aracı Kurum Sayısı: Listedeki toplam aracı kurum sayısı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotSec" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam MIC+ISIN+Ek Tanım Sayısı: Listedeki toplam MIC+ISIN+Ek Tanım sayısı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotSecCredit" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam MIC+ISIN  + Ek Tanım Alış Sayısı: Listedeki MIC+ISIN+Ek Tanım bazlı Alacak kayıtlarının sayısı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotSecCreditAmount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>Toplam MIC+ISIN  + Ek Tanım Alış Adedi: Listedeki MIC+ISIN+Ek Tanım  bazlı Alacak kayıt Adetlerinin toplamı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotSecDebit" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam MIC+ISIN  + Ek Tanım Satış Sayısı: Listedeki MIC+ISIN+Ek Tanım bazlı Borç kayıtlarının sayısı. </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotSecDebitAmount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>Toplam MIC+ISIN  + Ek Tanım Satış Adedi: Listedeki MIC+ISIN+Ek Tanım bazlı Borç kayıt Adetlerinin toplamı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotInvsAccNumber" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam yatırımcı hesap sayısı : Listedeki toplam yatırımcı sayısı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TotRecNumber" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Toplam Kayıt Sayısı: Alım-Satım Listesindeki  toplam kayıt sayısı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode">
+											<xs:annotation>
+												<xs:documentation>MIC Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TradeCSVSection" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Alım Satım Dosya Bilgileri</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CreditDistribution">
+								<xs:annotation>
+									<xs:documentation>Alacak Dağıtımı
+
+FUNCTION : GİRİŞ -->DISTRIBUTE_SETTL_RCV, DISTRIBUTE_SETTL_RCV_BRUT, DISTRIBUTE_SETTL_RCV_VIP, DISTRIBUTE_SETTL_RCV_FUTURE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Gönderen Kurum Kodu : Takasbank</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi : Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="CreditDistributionDetails" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Alacak Dağıtımı Detay bilgileri</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OrderSeqNo" type="cm:CRINumber">
+														<xs:annotation>
+															<xs:documentation>Emir sıra numarası</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="RcvInstCode" type="cm:MemberCode">
+														<xs:annotation>
+															<xs:documentation>Alıcı Kurum Kodu </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN"/>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode"/>
+													<xs:element name="TransferAmount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Transfer Adedi </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CreditDistributionCSV">
+								<xs:annotation>
+									<xs:documentation>Alacak Dağıtımı
+
+FUNCTION : GİRİŞ -->DISTRIBUTE_SETTL_RCV</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Gönderen Kurum Kodu : Takasbank</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi : Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="CSVDetails" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Alacak Dağıtımı Detay bilgileri</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="VIPAccountControl">
+								<xs:annotation>
+									<xs:documentation>Vip kurum hesap kontrol mesajı FUNCTION :  VIP_ACCOUNT_CONTROL </xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence maxOccurs="unbounded">
+										<xs:element name="OrderSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Üye Kurum Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="OSBARefund" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Özel Sektör Borçlanma Araçları alacak dağıtım,borç iade ve repo geri dönüşlerinin sistemine giriş mesajı  FUNCTION : HTR_DEBT_DISTRIBUTION_REFUND</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="OrderSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation> Emir Sıra Numarası:Birden fazla transfer yapılmak istenmesi durumunda ardışık olarak verilecek sıra numarası.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TransferDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Transfer Tarihi: Transfer İşleminin Verildiği Tarih. </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="OSBAOpType" type="cm:OSBAOpType">
+											<xs:annotation>
+												<xs:documentation>HI: Hisse Repo Borç İade, HD:Hisse Repo Alacak Dağıtım </xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvestmentFundCHMbrCode" type="cm:CHMemberCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Yatırım Fonu Takas Üye Kodu: 
+Hesap sınıfı 3,8 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInvsSubAccNo" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Alt Hesap No</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Alıcı Üye Kodu: Kıymet Girişi Olacak Alıcı Kurumun Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsSubAccNo" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Alt Hesap No: Kıymet Girişi Yapılacak Yatırımcının Alt Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+										<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode"/>
+										<xs:element name="Amount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>Transfer Adeti: Adet</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

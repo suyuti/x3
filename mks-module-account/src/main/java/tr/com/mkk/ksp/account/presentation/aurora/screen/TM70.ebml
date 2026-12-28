@@ -1,0 +1,308 @@
+<ebml language="tr" pid="TM70.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM70 Yatırımcı Alt Hesap T&#xfc;r&#xfc; Tanımlama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlAltHesap">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,40,1000,616</p>
+                        <p name="title"> Alt Hesap Tanımlama </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlAltHesap.tblAltHsp">
+                        <style>
+                            <p name="bounds">340,40,453,540</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">150</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_ACC_CODE" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Alt Hesap Kodu" type="TEXT_ADAPTER" visible="true" width="101">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_ACC_DESC" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="296">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlAltHesap.lblAltHspKodu">
+                        <style>
+                            <p name="bounds">20,145,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alt Hesap Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlAltHesap.lblAltHspKoduAcklm">
+                        <style>
+                            <p name="bounds">20,215,185,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alt Hesap Kodu A&#xe7;ıklama</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlAltHesap.txtAltHspKodu">
+                        <style>
+                            <p name="bounds">20,170,110,25</p>
+                            <p name="comment">Alt Hesap Kodu alanı zorunludur!</p>
+                            <p name="limit">4</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlAltHesap.txtAltHspKoduAcklm">
+                        <style>
+                            <p name="bounds">20,240,291,25</p>
+                            <p name="comment">Alt Hesap Kodu A&#xe7;ıklama alanı zorunludur!</p>
+                            <p name="limit">50</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="BUTTON_STATE" type="action">
+                <ref>EKLE_YETKI_KONTROL</ref>
+                <ref>GUNCELLE_YETKI_KONTROL</ref>
+                <ref>SIL_YETKI_KONTROL</ref>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">
+                    <rule id="R_EKLE_ENABLE"/>
+                </p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">
+                    <rule id="R_GUNCELLE_ENABLE"/>
+                </p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC ref="DELETE" type="action">
+                <var id="PURPOSE">DELETE_SUB_ACC</var>
+                <rC s="MKK_PR20_DELETE" status="0">
+                    <inputs>
+                        <p id="Page.pnlAltHesap.txtAltHspKodu" m="getText" n="SUB_ACC_CODE"/>
+                        <p id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="getText" n="SUB_ACC_DESC"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC ref="EKLE_YETKI_KONTROL" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="VAR_PURPOSE_EKLE" n="PURPOSE_0"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_EKLE_YETKI" n="HAS_PRIVILAGE_0"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GUNCELLE_YETKI_KONTROL" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="VAR_PURPOSE_GUNCELLE" n="PURPOSE_0"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_GUNCELLE_YETKI" n="HAS_PRIVILAGE_0"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page.rgButtons.Page.btnEkle_actionPerformed" type="action">
+                <var id="VAR">
+                    <comp id="Page.pnlAltHesap.tblAltHsp" m="selectFirst">
+                        <value>SUB_ACC_CODE</value>
+                        <comp id="Page.pnlAltHesap.txtAltHspKodu" m="getText"/>
+                    </comp>
+                </var>
+                <ref>SAVE</ref>
+                <p id="Page.pnlAltHesap.tblAltHsp" m="addRow" rule="!R_KAYIT_VAR">
+                    <array>
+                        <comp id="Page.pnlAltHesap.txtAltHspKodu" m="getText"/>
+                        <comp id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="getText"/>
+                    </array>
+                </p>
+                <ref>SELECT</ref>
+            </lC>
+            <lC ref="Page.rgButtons.Page.btnGuncelle_actionPerformed" type="action">
+                <ref>UPDATE</ref>
+                <var id="VAR">
+                    <comp id="Page.pnlAltHesap.tblAltHsp" m="selectFirst">
+                        <value>SUB_ACC_CODE</value>
+                        <comp id="Page.pnlAltHesap.txtAltHspKodu" m="getText"/>
+                    </comp>
+                </var>
+                <p id="Page.pnlAltHesap.tblAltHsp" m="updateRow" rule="R_KAYIT_VAR">
+                    <array>
+                        <comp id="Page.pnlAltHesap.txtAltHspKodu" m="getText"/>
+                        <comp id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="getText"/>
+                    </array>
+                </p>
+                <ref>SELECT</ref>
+            </lC>
+            <lC ref="Page.rgButtons.Page.btnSil_actionPerformed" type="action">
+                <ref>DELETE</ref>
+                <p id="Page.pnlAltHesap.tblAltHsp" m="deleteRow"/>
+                <ref>SELECT</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <rC s="MKK_PR20_LIST_SUBACC_FOR_TABLE" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlAltHesap.tblAltHsp" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+                <var id="ACTION">G</var>
+                <ref>BUTTON_STATE</ref>
+            </lC>
+            <lC ref="SAVE" type="action">
+                <var id="PURPOSE">OPEN_SUB_ACC</var>
+                <rC s="MKK_PR20_SAVE" status="0">
+                    <inputs>
+                        <p id="Page.pnlAltHesap.txtAltHspKodu" m="getText" n="SUB_ACC_CODE"/>
+                        <p id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="getText" n="SUB_ACC_DESC"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC ref="SELECT" type="action">
+                <var id="ROW">
+                    <comp id="Page.pnlAltHesap.tblAltHsp" m="getSelectedRow"/>
+                </var>
+                <var id="ACTION">DI</var>
+                <p id="Page.pnlAltHesap.txtAltHspKodu" m="setEditable">false</p>
+                <p id="Page.pnlAltHesap.txtAltHspKodu" m="setText" rule="R_SATIR_SECILI">
+                    <table col="SUB_ACC_CODE" id="Page.pnlAltHesap.tblAltHsp"/>
+                </p>
+                <p id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="setText" rule="R_SATIR_SECILI">
+                    <table col="SUB_ACC_DESC" id="Page.pnlAltHesap.tblAltHsp"/>
+                </p>
+                <p id="Page.pnlAltHesap.txtAltHspKodu" m="setEditable" rule="R_SATIRBOS_SECILI">true</p>
+                <ref>BUTTON_STATE</ref>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled" rule="R_SATIRBOS_SECILI">true</p>
+            </lC>
+            <lC ref="SIL_YETKI_KONTROL" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="VAR_PURPOSE_SIL" n="PURPOSE_0"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_SIL_YETKI" n="HAS_PRIVILAGE_0"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <var id="ACTION">G</var>
+                <p id="Page.pnlAltHesap.txtAltHspKodu" m="setText"/>
+                <p id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="setText"/>
+                <ref>BUTTON_STATE</ref>
+                <p id="Page.pnlAltHesap.txtAltHspKodu" m="setEditable">true</p>
+            </lC>
+            <lC ref="UPDATE" type="action">
+                <var id="PURPOSE">UPDATE_SUB_ACC</var>
+                <rC s="MKK_PR20_UPDATE" status="0">
+                    <inputs>
+                        <p id="Page.pnlAltHesap.txtAltHspKodu" m="getText" n="SUB_ACC_CODE"/>
+                        <p id="Page.pnlAltHesap.txtAltHspKoduAcklm" m="getText" n="SUB_ACC_DESC"/>
+                        <var id="PURPOSE" n="PURPOSE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlAltHesap.tblAltHsp" n="rowSelected" type="event">
+                <ref>SELECT</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>Page.rgButtons.Page.btnEkle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>Page.rgButtons.Page.btnGuncelle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>Page.rgButtons.Page.btnSil_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACTION"/>
+        <var id="VAR"/>
+        <var id="ROW"/>
+        <var id="PURPOSE"/>
+        <var id="VAR_EKLE_YETKI"/>
+        <var id="VAR_GUNCELLE_YETKI"/>
+        <var id="VAR_SIL_YETKI"/>
+        <var id="VAR_MSG_TYPE">TH</var>
+        <var id="VAR_PURPOSE_EKLE">INSERT_SUB_ACC</var>
+        <var id="VAR_PURPOSE_GUNCELLE">UPDATE_SUB_ACC</var>
+        <var id="VAR_PURPOSE_SIL">DELETE_SUB_ACC</var>
+    </data>
+    <ruleset>
+        <rule id="R_EKLE_YETKI_VAR" op="EQ" source="var:VAR_EKLE_YETKI" target="const:1"/>
+        <rule id="R_GIRIS" op="EQ" source="var:ACTION" target="const:G"/>
+        <rule id="R_GUNCELLE_YETKI_VAR" op="EQ" source="var:VAR_GUNCELLE_YETKI" target="const:1"/>
+        <rule id="R_KAYIT_VAR" op="NE" source="var:VAR" target="const:-1"/>
+        <rule id="R_SATIR_BOS" op="ISEMPTY" source="comp:Page.pnlAltHesap.tblAltHsp.SUB_ACC_CODE"/>
+        <rule id="R_SATIR_SECILI" op="NE" source="var:ROW" target="const:-1"/>
+        <rule id="R_SIL_YETKI_VAR" op="EQ" source="var:VAR_SIL_YETKI" target="const:1"/>
+        <rule id="R_EKLE_ENABLE"> R_GIRIS AND R_EKLE_YETKI_VAR </rule>
+        <rule id="R_GUNCELLE_ENABLE"> ! R_GIRIS AND R_GUNCELLE_YETKI_VAR </rule>
+        <rule id="R_SATIRBOS_SECILI"> R_SATIR_BOS AND R_SATIR_SECILI </rule>
+        <rule id="R_SIL_ENABLE"> ! R_GIRIS AND R_SIL_YETKI_VAR </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

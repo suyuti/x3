@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC 
+	"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+		<property name="connection.datasource">EDistressDS</property>
+		<property name="show_sql">false</property>
+		<property name="format_sql">false</property>
+		<property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
+		
+		<property name="hibernate.connection.pool_size">0</property>
+		<property name="hibernate.transaction.coordinator_class">org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorBuilderImpl</property>
+		<property name="hibernate.transaction.jta.platform">org.hibernate.engine.transaction.jta.platform.internal.WeblogicJtaPlatform</property>
+
+		<!-- GIB -->
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressCancel" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressPackage" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressRequest" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressResponse" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressResponsePackage" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressResponseAccount" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressResponseAccountDHA" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressProcess" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressProcessAccount" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.EDistressException" />
+		
+		<!-- SGK -->
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressCancel" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressPackage" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressRequest" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressResponse" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressResponsePackage" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressResponseAccount" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressResponseAccountDHA" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressProcess" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressProcessAccount" />
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ESGKDistressException" />
+		
+		<!-- Common -->
+		<mapping class="tr.com.mkk.ksp.edistress.orm.ExceptionDescription" />
+
+	</session-factory>
+</hibernate-configuration>

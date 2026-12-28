@@ -1,0 +1,63 @@
+<report v="1.00" 
+	columns="3"
+	type="sql" 
+	column1="ALT_HESAP"
+    column2="ALT_HESAP_ACIKLAMA"
+    column3="BAKIYE"
+    csvSupport="true">
+<sql dataSource="MKKDS">    
+<query>
+SELECT /*+INDEX(BLNCS UNQ_BALANCES_6I)*/ SA.SUB_ACC_CODE ALT_HESAP, SA.SUB_ACC_DESC ALT_HESAP_ACIKLAMA,
+         ROUND(SUM (BLNCS.BALANCE),3) BAKIYE
+    FROM BALANCES BLNCS, SUB_ACCOUNTS SA
+   WHERE SA.RECORD_STATUS = 'A'
+     AND BLNCS.SUB_ACC_CODE_OID = SA.OBJID
+     AND BLNCS.CSD_ACC_ID_OID = ?
+     AND BLNCS.IS_LAST IN ('E', 'H')
+     AND BLNCS.MBR_ID_OID = ?
+     AND BLNCS.ISIN_MIC_OID = ?
+     AND BLNCS.ADD_DEF_CODE_OID = ?
+     AND BLNCS.BALANCE > 0
+     AND BLNCS.BAL_TARIH <= TO_DATE (?, 'YYYYMMDD')
+     AND BLNCS.VALID_UNTIL > TO_DATE (?, 'YYYYMMDD')
+GROUP BY SA.SUB_ACC_CODE, SA.SUB_ACC_DESC
+UNION ALL
+SELECT /*+INDEX(BLNCS BALANCES_OLD_5I)*/ SA.SUB_ACC_CODE ALT_HESAP, SA.SUB_ACC_DESC ALT_HESAP_ACIKLAMA,
+         ROUND(SUM (BLNCS.BALANCE),3) BAKIYE
+    FROM BALANCES_OLD BLNCS, SUB_ACCOUNTS SA
+   WHERE SA.RECORD_STATUS = 'A'
+     AND BLNCS.SUB_ACC_CODE_OID = SA.OBJID
+     AND BLNCS.CSD_ACC_ID_OID = ?
+     AND BLNCS.MBR_ID_OID = ?
+     AND BLNCS.ISIN_MIC_OID = ?
+     AND BLNCS.ADD_DEF_CODE_OID = ?
+     AND BLNCS.BALANCE > 0
+     AND BLNCS.BAL_TARIH <= TO_DATE (?, 'YYYYMMDD')
+     AND BLNCS.VALID_UNTIL > TO_DATE (?, 'YYYYMMDD')
+     AND BLNCS.BALANCE > 0
+GROUP BY SA.SUB_ACC_CODE, SA.SUB_ACC_DESC
+</query>
+	<parameters>
+        <param prefix="" suffix=""  type="string">CSD_ACC_ID_OID</param>
+        <param prefix="" suffix=""  type="string">MBR_ID_OID</param>
+        <param prefix="" suffix=""  type="string">ISIN_MIC_OID</param>
+        <param prefix="" suffix=""  type="string">ADD_DEF_CODE_OID</param>
+        <param prefix="" suffix=""  type="string">TARIH_2</param>
+        <param prefix="" suffix=""  type="string">TARIH_2</param>
+        <param prefix="" suffix=""  type="string">CSD_ACC_ID_OID</param>
+        <param prefix="" suffix=""  type="string">MBR_ID_OID</param>
+        <param prefix="" suffix=""  type="string">ISIN_MIC_OID</param>
+        <param prefix="" suffix=""  type="string">ADD_DEF_CODE_OID</param>
+        <param prefix="" suffix=""  type="string">TARIH_2</param>
+        <param prefix="" suffix=""  type="string">TARIH_2</param>
+	</parameters>
+</sql>
+	<report-parameters>
+	        <param>CSD_ACC_ID_OID</param>
+	        <param>MBR_ID_OID</param>
+    	    <param>ISIN_MIC_OID</param>
+        	<param>ADD_DEF_CODE_OID</param>
+	        <param>TARIH_2</param>
+ 	</report-parameters>
+
+</report>

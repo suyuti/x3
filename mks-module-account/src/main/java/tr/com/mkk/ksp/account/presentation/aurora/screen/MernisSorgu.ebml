@@ -1,0 +1,156 @@
+<ebml language="tr" pid="MernisSorgu.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Mernis Sorgu Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">10,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.regionMernis">
+                    <style>
+                        <p name="bounds">10,15,1000,645</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MERNIS</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="askMernisKPS" type="action">
+                <ref>cleanPage2</ref>
+                <rC s="ACCOUNT_MERNIS_QUERY_PERSON" status="0">
+                    <inputs>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtMernis" m="getText" n="MERNIS"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.cbIsForeign" m="getSelectionValue" n="IS_FOREIGN"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.blueCard" m="getSelectionValue" n="MK_FLAG"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.rgMkkCaptcha.Page.lblSalt" m="getText" n="SALT"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.rgMkkCaptcha.Page.txtCaptcha" m="getText" n="CAPTCHA_VALUE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtBirthDate" n="BIRTH_DATE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtFirstName" m="getText" n="FIRST_NAME"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtLastName" m="getText" n="LAST_NAME"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtBirthDate" m="getText" n="BIRTH_DATE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtFathername" m="getText" n="FATHER_NAME"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtMothername" m="getText" n="MOTHER_NAME"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.lblStatus" m="getText" n="STATUS"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtBirthPlace" m="getText" n="BIRTH_PLACE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtGender" m="getText" n="GENDER"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtNufKayilIl" m="getText" n="NUF_KAYIT_IL"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtNufKayilIlce" m="getText" n="NUF_KAYIT_ILCE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtNufKayMahKoy" m="getText" n="NUF_KAYIT_MAH_KOY"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtfamilyRowNo" m="getText" n="FAMILY_ROW_NO"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtRowNo" m="getText" n="ROW_NO"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtVolumeNo" m="getText" n="VOLUME_NO"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtMaritalStat" m="getText" n="MARITAL_STAT"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtReligion" m="getText" n="RELIGION"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtBloodType" m="getText" n="BLOOD_TYPE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtDeathDate" m="getText" n="DEATH_DATE"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtDurum" m="getText" n="DURUM"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.txtUlke" m="getText" n="NATIONALITY_DESC"/>
+                        <p id="Page.regionMernis.Page.pnlHesap.blueCard" m="getSelectionValue" n="MK_FLAG"/>
+                    </outputs>
+                </rC>
+                <ref>regionMernis_generateCaptcha</ref>
+            </lC>
+            <lC ref="checkForeign" type="action">
+                <p id="Page.regionMernis.Page.pnlHesap.cbIsForeign" m="setSelected">true</p>
+            </lC>
+            <lC ref="cleanPage" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="cleanPage2" type="action">
+                <p id="Page.regionMernis.Page.pnlHesap.txtFirstName" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtLastName" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtFathername" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtMothername" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtBirthPlace" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtGender" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtNufKayilIl" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtNufKayilIlce" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtNufKayMahKoy" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtfamilyRowNo" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtRowNo" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtVolumeNo" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtMaritalStat" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtReligion" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtBloodType" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtDeathDate" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtDurum" m="setText"/>
+                <p id="Page.regionMernis.Page.pnlHesap.txtUlke" m="setText"/>
+            </lC>
+            <lC ref="onLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setText">Sorgula</p>
+                <ref>regionMernis_generateCaptcha</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>askMernisKPS</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>onLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>cleanPage</ref>
+            </lC>
+            <lC id="Page.regionMernis.Page.pnlHesap.blueCard" n="itemStateSelected" type="event">
+                <ref>checkForeign</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_ACC_REP"/>
+        <var id="VAR_EKLE_YETKI"/>
+        <var id="VAR_HSPACMFON_GECIS">FG</var>
+        <var id="VAR_GUNCELLE_YETKI"/>
+        <var id="VAR_HAYIR">N</var>
+        <var id="VAR_HSPACMNDN_NORMAL">N</var>
+        <var id="VAR_HSPISLMDRM_NORMAL">A</var>
+        <var id="VAR_HSPSNF_1">1</var>
+        <var id="VAR_HSPSNF_10">10</var>
+        <var id="VAR_HSPSNF_11">11</var>
+        <var id="VAR_HSPSNF_2">2</var>
+        <var id="VAR_HSPSNF_3">3</var>
+        <var id="VAR_HSPSNF_4">4</var>
+        <var id="VAR_HSPSNF_5">5</var>
+        <var id="VAR_HSPSNF_6">6</var>
+        <var id="VAR_HSPSNF_7">7</var>
+        <var id="VAR_HSPSNF_8">8</var>
+        <var id="VAR_HSPSNF_9">9</var>
+        <var id="VAR_HSPTIPI_HAMILINE">R</var>
+        <var id="VAR_HSPTIPI_NAMA">B</var>
+        <var id="VAR_HSPTUR_MUSTEREK">J</var>
+        <var id="VAR_HSPTUR_TEKIL">I</var>
+        <var id="VAR_HSPYSKDRM_KIMLIKSIZ">K</var>
+        <var id="VAR_HSPYSKDRM_NORMAL">N</var>
+        <var id="VAR_IHRACCI">IH</var>
+        <var id="VAR_MKK">MKK</var>
+        <var id="VAR_MSG_TYPE">TH</var>
+        <var id="VAR_PURPOSE_EKLE">NEW_ACCOUNT</var>
+        <var id="VAR_PURPOSE_GUNCELLE">UPDATE_ACCOUNT</var>
+        <var id="VAR_PURPOSE_SIL">DELETE_ACCOUNT</var>
+        <var id="VAR_SIL_YETKI"/>
+        <var id="VAR_YTRMFON">F</var>
+        <var id="VAR_YTRMORTK">O</var>
+        <var id="VAR_HSPACMNDN"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

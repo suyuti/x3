@@ -1,0 +1,94 @@
+<ebml language="tr" pid="PP_EK_TANIM_SORGULA.ebml" size="400x500" techVersion="3.0.0" type="1" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Ek Tanım Sorgulama Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="bounds">280,60,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,90,391,390</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EK_TANIM_KODU" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Ek Tanım Kodu" type="TEXT_ADAPTER" visible="true" width="160">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EKTANIMDESC" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Ek Tanım A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="183">
+                                    <style>
+                                        <p name="bounds">0,0,140,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblektanimkodu">
+                    <style>
+                        <p name="bounds">10,30,99,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Ek Tanım Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtektanimkodu">
+                    <style>
+                        <p name="bounds">110,30,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">9</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="bounds">150,60,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page.txtektanimkodu" m="setText"/>
+                <p id="Page.DefaultTable" m="cleanup"/>
+            </lC>
+            <lC id="Page.btnclean" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

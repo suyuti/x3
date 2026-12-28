@@ -1,0 +1,101 @@
+<ebml v="@VERSION@" pid="PP_IHRACCI_UYE_SORGU.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">İhraçcı Üye Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">10,120,379,361</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="UYEKODU" width="86" editable="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Üye Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="UYEADI" width="239" editable="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Üye Ünvanı">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="OID" width="75" editable="true" visible="false" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OID">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblihracciuye">
+                    <style>
+                        <p name="bounds">10,30,64,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Üye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtihracciuyeadi">
+                    <style>
+                        <p name="bounds">80,30,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbluyeadi">
+                    <style>
+                        <p name="bounds">10,60,72,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Üye Ünvanı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtuyeadi">
+                    <style>
+                        <p name="bounds">80,60,308,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnClear">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">170,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnClear_actionPerformed">
+                <p m="setText" id="Page.txtihracciuyeadi"/>
+                <p m="setText" id="Page.txtuyeadi"/>
+                <p m="clear" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnClear">
+                <ref>Page.btnClear_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

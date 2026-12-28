@@ -1,0 +1,652 @@
+<ebml language="tr" pid="EM42.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">EM42 EMKT Mesajlarının Sorgulanması</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlIlgiliMesajlar">
+                    <style>
+                        <p name="bounds">5,230,1000,405</p>
+                        <p name="title">İlgili Mesajlar</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlIlgiliMesajlar.table">
+                        <style>
+                            <p name="bounds">10,17,980,380</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="30">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Objid" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SORGU_NUMARASI" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Sorgu Numarası" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISTEM_NO" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="İstem Numarası" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SERVIS_ADI" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Servis Adı" type="COMBO_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MESAJ_KODU" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Mesaj Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MESAJ_TARIHI" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Mesaj Tarihi" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MESAJ_YONU" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Mesaj Y&#xf6;n&#xfc;" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DURUM_KODU" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Durum Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="HATA_KODU" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Hata Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="HATA_ACIKLAMA" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Hata A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GONDEREN_BANKA_KODU" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="G&#xf6;nderen Banka Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GONDEREN_SUBE_KODU" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="G&#xf6;nderen Şube Kodu" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ALAN_BANKA_KODU" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Alan Banka Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ALAN_SUBE_KODU" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Alan Şube Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GRUP_NUMARASI" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Grup Numarası" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GIRIS_SAATI" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Giriş Saati" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="VERI" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="Veri" type="BUTTON_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="text">*</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MESAJ_ID" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="Mesaj ID" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMesajBilgileri">
+                    <style>
+                        <p name="bounds">5,0,1000,175</p>
+                        <p name="title">Mesaj Bilgileri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMesajBilgileri.SORGULAMA_NO">
+                        <style>
+                            <p name="bounds">795,25,125,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="limit">20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.pnlMesajBilgileri.MESAJ_TARIHI">
+                        <style>
+                            <p name="bounds">165,25,125,25</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblMesajTarihi">
+                        <style>
+                            <p name="bounds">10,25,95,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Tarihi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblSarvisAdi">
+                        <style>
+                            <p name="bounds">10,60,95,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Servis Adı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMesajBilgileri.SERVIS_ADI">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">165,60,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblMesajYonu">
+                        <style>
+                            <p name="bounds">320,25,95,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Y&#xf6;n&#xfc;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMesajBilgileri.MESAJ_YONU">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">490,25,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblMesajKodu">
+                        <style>
+                            <p name="bounds">320,60,95,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMesajBilgileri.MESAJ_KODU">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">490,60,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblSorgulamaNo">
+                        <style>
+                            <p name="bounds">685,25,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sorgulama No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblMesajDurumu">
+                        <style>
+                            <p name="bounds">685,60,95,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMesajBilgileri.MESAJ_DURUMU">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">795,60,125,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU">
+                        <style>
+                            <p name="bounds">165,95,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_EFT_CODE</p>
+                            <p name="inputs">Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU~Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU.Page.EFT_KODU$</p>
+                            <p name="outputs">Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU.Page.DefaultTable.BANK_CODE~Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU">
+                        <style>
+                            <p name="bounds">165,130,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_BRANCH_CODE</p>
+                            <p name="inputs">Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU~Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU.Page.BRANCH_CODE$Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU~Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU.Page.PP_EFT_CODE$</p>
+                            <p name="outputs">Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU.Page.DefaultTable.BRANCH_CODE~Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblGonderenBankaKodu">
+                        <style>
+                            <p name="bounds">10,95,155,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xf6;nderen Banka Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblGonderenSubeKodu">
+                        <style>
+                            <p name="bounds">10,130,150,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xf6;nderen Sube Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlMesajBilgileri.ALAN_BANKA_KODU">
+                        <style>
+                            <p name="bounds">490,95,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_EFT_CODE</p>
+                            <p name="inputs">Page.pnlMesajBilgileri.ALAN_BANKA_KODU~Page.pnlMesajBilgileri.ALAN_BANKA_KODU.Page.EFT_KODU$</p>
+                            <p name="outputs">Page.pnlMesajBilgileri.ALAN_BANKA_KODU.Page.DefaultTable.BANK_CODE~Page.pnlMesajBilgileri.ALAN_BANKA_KODU$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlMesajBilgileri.ALAN_SUBE_KODU">
+                        <style>
+                            <p name="bounds">490,130,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_BRANCH_CODE</p>
+                            <p name="inputs">Page.pnlMesajBilgileri.ALAN_SUBE_KODU~Page.pnlMesajBilgileri.ALAN_SUBE_KODU.Page.BRANCH_CODE$Page.pnlMesajBilgileri.ALAN_BANKA_KODU~Page.pnlMesajBilgileri.ALAN_SUBE_KODU.Page.PP_EFT_CODE$</p>
+                            <p name="outputs">Page.pnlMesajBilgileri.ALAN_SUBE_KODU.Page.DefaultTable.BRANCH_CODE~Page.pnlMesajBilgileri.ALAN_SUBE_KODU$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblAlanBankaKodu">
+                        <style>
+                            <p name="bounds">320,95,155,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alan Banka Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMesajBilgileri.lblAlanSubeKodu">
+                        <style>
+                            <p name="bounds">320,130,150,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alan Sube Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMesajBilgileri.btnSorgula">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">725,130,160,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">SORGULA</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnGeleniYenidenIsle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">140,645,185,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Geleni Yeniden İşle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnGndYenidenIsle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">410,645,185,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">G&#xf6;nderileni Yeniden İşle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTcmbYenidenIste">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">675,645,195,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Tcmb&apos;den Yeniden İste</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnVeri">
+                    <style>
+                        <p name="borderVisible">false</p>
+                        <p name="bounds">610,435,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_EM42_SERVICE_PARAM</p>
+                        <p name="title">EMKT Servis Parametresi</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.JCSPanel4012">
+                    <style>
+                        <p name="bounds">5,180,1000,45</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSPanel4012.lblWarn1">
+                        <style>
+                            <p name="bounds">10,0,60,20</p>
+                            <p name="text">UYARI  : </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSPanel4012.lblWarn2">
+                        <style>
+                            <p name="bounds">65,0,850,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Alan Şube Kodu alanı boş olduğu i&#xe7;in SH durumuna g&#xfc;ncellenen D06 mesajlarının bilgileri ters &#xe7;evrilerek, sistem tarafından otomatik olarak</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSPanel4012.lblWarn2">
+                        <style>
+                            <p name="bounds">65,20,500,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">D06 mesajı &#xfc;retilir ve EMKT sistemine g&#xf6;nderilir. Sisteme bakiye girişi yapılmaz.</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GELENI_YENIDEN_ISLE" type="action">
+                <var id="VAR_PROCESS_TYPE">GELEN</var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>MESAJ_SORGULA</ref>
+            </lC>
+            <lC ref="GONDERENI_YENIDEN_ISLE" type="action">
+                <var id="VAR_PROCESS_TYPE">GIDEN</var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>MESAJ_SORGULA</ref>
+            </lC>
+            <lC ref="HATALI_MESAJ_SIL" type="action">
+                <var id="VAR_PROCESS_TYPE">SIL</var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>MESAJ_SORGULA</ref>
+            </lC>
+            <lC ref="LOAD_SERVICE_PARAM" type="action">
+                <var id="VAR_PROCESS_TYPE">SP</var>
+                <var id="VAR_OBJID">
+                    <table col="OBJID" id="Page.pnlIlgiliMesajlar.table"/>
+                </var>
+                <var id="VAR_MESAJ_YONU">
+                    <table col="MESAJ_YONU" id="Page.pnlIlgiliMesajlar.table"/>
+                </var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <var id="VAR_OBJID" n="OBJID"/>
+                        <var id="VAR_MESAJ_YONU" n="MESAJ_YONU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgnVeri.Page.pnlGenel.pnlData.JCSTextPane07775" m="getText" n="SP_MESSAGE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgnVeri" m="showPopup"/>
+            </lC>
+            <lC ref="MESAJ_SORGULA" type="action">
+                <var id="VAR_PROCESS_TYPE">LIST</var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_LIST" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.pnlMesajBilgileri.MESAJ_TARIHI" m="getText" n="MESAJ_TARIHI"/>
+                        <p id="Page.pnlMesajBilgileri.MESAJ_KODU" m="getSelectedText" n="MESAJ_KODU"/>
+                        <p id="Page.pnlMesajBilgileri.SORGULAMA_NO" m="getText" n="SORGULAMA_NO"/>
+                        <p id="Page.pnlMesajBilgileri.GONDEREN_BANKA_KODU" m="getText" n="GONDEREN_BANKA_KODU"/>
+                        <p id="Page.pnlMesajBilgileri.GONDEREN_SUBE_KODU" m="getText" n="GONDEREN_SUBE_KODU"/>
+                        <p id="Page.pnlMesajBilgileri.ALAN_BANKA_KODU" m="getText" n="ALAN_BANKA_KODU"/>
+                        <p id="Page.pnlMesajBilgileri.ALAN_SUBE_KODU" m="getText" n="ALAN_SUBE_KODU"/>
+                        <p id="Page.pnlMesajBilgileri.MESAJ_YONU" m="getSelectedText" n="MESAJ_YONU"/>
+                        <p id="Page.pnlMesajBilgileri.MESAJ_DURUMU" m="getSelectedText" n="MESAJ_DURUMU"/>
+                        <p id="Page.pnlMesajBilgileri.SERVIS_ADI" m="getSelectedText" n="SERVIS_ADI"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">true</p>
+                <p id="Page.pnlMesajBilgileri.MESAJ_TARIHI" m="setText">
+                    <var id="$today"/>
+                </p>
+            </lC>
+            <lC ref="TCMB_YENIDEN_ISLE" type="action">
+                <var id="VAR_PROCESS_TYPE">TCMB</var>
+                <rC s="EMK42_EMKT_PROCESS" status="0">
+                    <inputs>
+                        <var id="VAR_PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlIlgiliMesajlar.table" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+                <ref>MESAJ_SORGULA</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlMesajBilgileri.btnSorgula" n="actionPerformed" type="event">
+                <ref>MESAJ_SORGULA</ref>
+            </lC>
+            <lC id="Page.pnlIlgiliMesajlar.table.VERI" n="actionPerformed" type="event">
+                <ref>LOAD_SERVICE_PARAM</ref>
+            </lC>
+            <lC id="Page.btnTcmbYenidenIste" n="actionPerformed" type="event">
+                <ref>TCMB_YENIDEN_ISLE</ref>
+            </lC>
+            <lC id="Page.btnGndYenidenIsle" n="actionPerformed" type="event">
+                <ref>GONDERENI_YENIDEN_ISLE</ref>
+            </lC>
+            <lC id="Page.btnGeleniYenidenIsle" n="actionPerformed" type="event">
+                <ref>GELENI_YENIDEN_ISLE</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>HATALI_MESAJ_SIL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACCOUNT"/>
+        <var id="GONDERIM_ALIM"/>
+        <var id="HESAPTA_BAKIYE_VAR"/>
+        <var id="MEMBER_CODE"/>
+        <var id="SUB_ACCOUNT"/>
+        <var id="VAR_ACIKLAMA"/>
+        <var id="VAR_ADET"/>
+        <var id="VAR_ALAN_HESAP"/>
+        <var id="VAR_ALAN_UYE"/>
+        <var id="VAR_ALIS_MALIYETI"/>
+        <var id="VAR_ALIS_TARIHI"/>
+        <var id="VAR_EK_TANIM"/>
+        <var id="VAR_EMKT_DEPO"/>
+        <var id="VAR_EMKT_HESAP"/>
+        <var id="VAR_EMKT_SUBE"/>
+        <var id="VAR_EMKT_UYE"/>
+        <var id="VAR_FOP_ORDER_OID"/>
+        <var id="VAR_GONDEREN_HESAP"/>
+        <var id="VAR_GONDEREN_UYE"/>
+        <var id="VAR_ISIN"/>
+        <var id="VAR_ISLEM_REF"/>
+        <var id="VAR_KUSURAT_FARK_KABUL"/>
+        <var id="VAR_LIST">LIST</var>
+        <var id="VAR_PARA_BIRIMI"/>
+        <var id="VAR_PROCESS_TYPE"/>
+        <var id="VAR_SORGU">SORGU</var>
+        <var id="VAR_SVE14"/>
+        <var id="VAR_TUTAR"/>
+        <var id="VAR_VALOR_TARIHI"/>
+        <var id="VAR_VERGI_NO"/>
+        <var id="VAR_VERGI_ORANI"/>
+        <var id="VAR_YATIRIMCI_REF"/>
+        <var id="VAR_OBJID"/>
+        <var id="VAR_MESAJ_YONU"/>
+        <d id="Page.pnlIlgiliMesajlar.table">
+            <d id="SERVIS_ADI">
+                <data n="E">emktAl</data>
+                <data n="H">haberAl</data>
+                <data n="G">emktGonder</data>
+            </d>
+        </d>
+        <d id="Page.pnlMesajBilgileri.SERVIS_ADI">
+            <data n="E">emktAl</data>
+            <data n="G">emktGonder</data>
+            <data n="H">haberAl</data>
+        </d>
+        <d id="Page.pnlMesajBilgileri.MESAJ_YONU">
+            <data n="GE">Gelen</data>
+            <data n="GI">Giden</data>
+            <data n="HE">Hepsi</data>
+        </d>
+        <d id="Page.pnlMesajBilgileri.MESAJ_KODU">
+            <data n="D02">MKK Kıymet Satış İşlemi</data>
+            <data n="D05">Kıymet Satış İptal İşlemi</data>
+            <data n="D06">Kıymet Aktarım İşlemi</data>
+            <data n="D10">EMKT2 Doğrudan Kıymet Alacaklandırma İşlemi</data>
+            <data n="B82">G&#xfc;nsonu Kıymet Varlık Bildirimi</data>
+            <data n="B83">EMKT2 Hata-İptal-Red Bildirimi</data>
+            <data n="B84">Kıymet İşlemi Bildirimi</data>
+            <data n="B85">MKK Kıymet İşlemi Bildirimi</data>
+            <data n="B86">EMKT2 Veri G&#xfc;ncellendi Bildirimi</data>
+            <data n="B90">Kıymet Geri &#xd6;deme Bildirimi</data>
+            <data n="B91">Kıymet Faiz &#xd6;deme Bildirimi</data>
+            <data n="M05">MKK Bildirim</data>
+        </d>
+        <d id="Page.pnlMesajBilgileri.MESAJ_DURUMU">
+            <data n="GR">Giriş</data>
+            <data n="GH">Giriş Hatalı</data>
+            <data n="CH">&#xc7;ıkış Hatalı</data>
+            <data n="MH">TCMB&apos;den Alınamadı</data>
+            <data n="MB">Merkez Bekleniyor</data>
+            <data n="IG">İade Giriş</data>
+            <data n="IO">İade Onay</data>
+            <data n="OK">Tamamlandı</data>
+            <data n="GO">Serviste</data>
+            <data n="SB">Servis Bulunamadı</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="HESAPTA_BAKIYE_YOK_MESAJ" messageType="INFO" title="HESAPTA BAKIYE YOK" type="OK">Se&#xe7;ilen hesaba ait bakiye bilgisi bulunmamaktadır.</message>
+        <rule id="ALIM_ISLEMI" op="EQ" source="var:GONDERIM_ALIM" target="const:B"/>
+        <rule id="GONDERIM_ALIM_BOS" op="ISEMPTY" source="var:GONDERIM_ALIM"/>
+        <rule id="GONDERIM_ISLEMI" op="EQ" source="var:GONDERIM_ALIM" target="const:S"/>
+        <rule id="HESAPTA_BAKIYE_VAR" op="EQ" source="var:HESAPTA_BAKIYE_VAR" target="const:Y"/>
+        <rule id="HESAPTA_BAKIYE_VAR_MI_KONTROL"> ! HESAPTA_BAKIYE_VAR AND HESAPTA_BAKIYE_YOK_MESAJ </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

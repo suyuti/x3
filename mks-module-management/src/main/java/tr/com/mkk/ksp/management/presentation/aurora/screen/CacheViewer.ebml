@@ -1,0 +1,154 @@
+<ebml language="tr" pid="CacheViewer.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Cache İzleme Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.panelSearch">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">7,25,1000,45</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.panelSearch.cmbCacheName">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">85,10,235,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.panelSearch.lblCacheName">
+                        <style>
+                            <p name="bounds">10,10,110,25</p>
+                            <p name="text">Cache Adı :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.panelSearch.lblSearch">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">760,10,105,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="icon">core/search.gif</p>
+                            <p name="text">Sorgula</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.panelSearch.lblSortField">
+                        <style>
+                            <p name="bounds">380,10,105,25</p>
+                            <p name="text">Sıralanacak Alan :</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.panelSearch.cmbSortField">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">495,10,215,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.panelResult">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">7,95,1000,555</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.panelResult.cacheContentResult">
+                        <style>
+                            <p name="bounds">65,5,870,545</p>
+                            <p name="contentType">text/html</p>
+                            <p name="editable">false</p>
+                            <p name="enabled">true</p>
+                            <p name="focusable">true</p>
+                            <p name="text">&lt;html&gt;
+  &lt;head&gt;
+    
+  &lt;/head&gt;
+  &lt;body&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtonSet">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="cacheNameChange" type="action">
+                <rC s="MKK_MANAGEMENT_GET_CACHE_CLASS_DISPLAY_FIELDS" status="0">
+                    <inputs>
+                        <p id="Page.panelSearch.cmbCacheName" m="getSelectedText" n="CACHE_CLASS"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.panelSearch.cmbSortField" m="getSelectedText" n="CACHE_DISPLAY_FIELDS"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="cleanPage" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="getCacheData" type="action">
+                <rC s="MKK_MANAGEMENT_CACHE_VIEW" status="0">
+                    <inputs>
+                        <p id="Page.panelSearch.cmbCacheName" m="getSelectedText" n="CACHE_CLASS"/>
+                        <p id="Page.panelSearch.cmbSortField" m="getSelectedText" n="COMP_COLUMN_NO"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.panelResult.cacheContentResult" m="getText" n="CACHE_CONTENT_DATA"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <rC s="MKK_MANAGEMENT_GET_CACHE_CONFIG_COMBO" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.panelSearch.cmbCacheName" m="getSelectedText" n="CACHE_CONFIG"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgButtonSet.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgButtonSet.Page.btnOnay" m="setVisible">false</p>
+                <p id="Page.rgButtonSet.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgButtonSet.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.rgButtonSet.Page.btnIptal" m="setVisible">false</p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.panelSearch.lblSearch" n="actionPerformed" type="event">
+                <ref>getCacheData</ref>
+            </lC>
+            <lC id="Page.rgButtonSet.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>cleanPage</ref>
+            </lC>
+            <lC id="Page.panelSearch.cmbCacheName" n="actionPerformed" type="event">
+                <ref>cacheNameChange</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

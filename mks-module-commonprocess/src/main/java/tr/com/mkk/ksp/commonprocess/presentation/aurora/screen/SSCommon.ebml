@@ -1,0 +1,211 @@
+<ebml language="tr" pid="SSCommon.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Sistem Sabitleri Tanım Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblScreen">
+                    <style>
+                        <p name="bounds">63,21,65,20</p>
+                        <p name="font">Dialog,18,1,0,0</p>
+                        <p name="text">Ekran</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.cmbSSConfig">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">8,51,155,25</p>
+                        <p name="directNavigation">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reverseNavigation">false</p>
+                        <p name="searchKeyDelay">700</p>
+                        <p name="sorted">true</p>
+                        <p name="useCommonSeparator">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSorgula">
+                    <style>
+                        <p name="bounds">33,116,100,25</p>
+                        <p name="focusable">true</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDynamicPanel" id="Page.ssFieldsPanel">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="borderVisible">true</p>
+                        <p name="bounds">185,10,820,135</p>
+                        <p name="font">Dialog,12,1,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="iconStyle">1</p>
+                        <p name="tabOrder">0</p>
+                        <p name="visible">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.buttons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain">
+                    <style>
+                        <p name="bounds">5,180,1000,470</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDynamicTable" id="Page.pnlMain.tblDynamicFiltered">
+                        <style>
+                            <p name="appendable">false</p>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">25,5,950,463</p>
+                            <p name="cellSelectionEnabled">false</p>
+                            <p name="columnSelectionAllowed">false</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">true</p>
+                            <p name="editable">true</p>
+                            <p name="excelImportable">false</p>
+                            <p name="extendable">true</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">true</p>
+                            <p name="maxRowCount">1000</p>
+                            <p name="minimumRowCount">20</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="mustEnter">false</p>
+                            <p name="pageSize">50</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="rowHeaderVisible">true</p>
+                            <p name="rowHeight">20</p>
+                            <p name="rowSelectionAllowed">false</p>
+                            <p name="selectAllAllowed">true</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="showGrid">true</p>
+                            <p name="sortable">true</p>
+                            <p name="tabOrder">0</p>
+                            <p name="titleLineCount">1</p>
+                            <p name="visible">false</p>
+                            <p name="adapterInfo">
+                                <columns/>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="addSystemDefinition" type="action">
+                <var id="PROCESS_TYPE">INSERT</var>
+                <rC s="MKK_COMMON_SS_OPERATIONS" status="0">
+                    <inputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.ssFieldsPanel" n="GRID_VALUES"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>ssConfigChanged</ref>
+            </lC>
+            <lC ref="clearPage" type="action">
+                <p id="Page.cmbSSConfig" m="cleanup"/>
+                <p id="Page.ssFieldsPanel" m="cleanup"/>
+                <p id="Page.pnlMain.tblDynamicFiltered" m="cleanup"/>
+            </lC>
+            <lC ref="deleteSystemDefinition" type="action">
+                <var id="PROCESS_TYPE">DELETE</var>
+                <rC s="MKK_COMMON_SS_OPERATIONS" status="0">
+                    <inputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.tblDynamicFiltered" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>ssConfigChanged</ref>
+            </lC>
+            <lC ref="page_Load" type="action">
+                <rC s="MKK_COMMON_SS_GET_CONFIG_NAME_LIST" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="SS_CONFIG"/>
+                    </outputs>
+                </rC>
+                <p id="Page.buttons.Page.btnIptal" m="setVisible">false</p>
+            </lC>
+            <lC ref="searchSystemDefinition" type="action">
+                <var id="PROCESS_TYPE">SEARCH</var>
+                <rC rule="!isSSConfigEmpty" s="MKK_COMMON_SS_LIST" status="0">
+                    <inputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.ssFieldsPanel" n="GRID_VALUES"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMain.tblDynamicFiltered" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="ssConfigChanged" type="action">
+                <rC s="MKK_COMMON_GET_DYNAMIC_PAGE_COMPONENTS" status="0">
+                    <inputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.ssFieldsPanel" n="COMPONENTS"/>
+                        <p id="Page.pnlMain.tblDynamicFiltered" n="TABLE_COLUMNS"/>
+                    </outputs>
+                </rC>
+                <ref>searchSystemDefinition</ref>
+            </lC>
+            <lC ref="updateSystemDefinition" type="action">
+                <var id="PROCESS_TYPE">UPDATE</var>
+                <rC s="MKK_COMMON_SS_OPERATIONS" status="0">
+                    <inputs>
+                        <p id="Page.cmbSSConfig" m="getSelectedText" n="DYNAMIC_PAGE_CONFIG_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.tblDynamicFiltered" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>ssConfigChanged</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>page_Load</ref>
+            </lC>
+            <lC id="Page.cmbSSConfig" n="itemStateChanged" type="event">
+                <ref>ssConfigChanged</ref>
+            </lC>
+            <lC id="Page.buttons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>addSystemDefinition</ref>
+            </lC>
+            <lC id="Page.btnSorgula" n="actionPerformed" type="event">
+                <ref>searchSystemDefinition</ref>
+            </lC>
+            <lC id="Page.buttons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>updateSystemDefinition</ref>
+            </lC>
+            <lC id="Page.buttons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>deleteSystemDefinition</ref>
+            </lC>
+            <lC id="Page.buttons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clearPage</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="PROCESS_TYPE"/>
+    </data>
+    <ruleset>
+        <rule id="isSSConfigEmpty" op="ISEMPTY" source="comp:Page.cmbSSConfig" sourceMethod="getSelectedText"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

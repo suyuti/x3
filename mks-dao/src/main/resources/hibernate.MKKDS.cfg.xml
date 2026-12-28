@@ -1,0 +1,729 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC 
+	"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+	
+		<property name="connection.datasource">MKKDS</property>
+		<property name="show_sql">false</property>
+		<property name="format_sql">false</property>
+		<property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
+		
+		<property name="hibernate.connection.pool_size">0</property>
+		<property name="hibernate.transaction.coordinator_class">org.hibernate.resource.transaction.backend.jta.internal.JtaTransactionCoordinatorBuilderImpl</property>
+		<property name="hibernate.transaction.jta.platform">org.hibernate.engine.transaction.jta.platform.internal.WeblogicJtaPlatform</property>
+
+		<!-- Annotated Mapping files -->
+			
+		<!-- ACCOUNT -->
+		<mapping class="tr.com.mkk.ksp.account.orm.AccMbrClassRelation" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Account" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccountClass" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccountIdentity" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccsInMbr" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccountUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Address" />
+		<mapping class="tr.com.mkk.ksp.account.orm.CiPool" />
+		<mapping class="tr.com.mkk.ksp.account.orm.CHMbrCodeUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Investor" />
+		<mapping class="tr.com.mkk.ksp.account.orm.SubAccsAuth" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TempAccsInMbr" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TempInvestor" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TempAddress" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TempInvWithoutAccount" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TempAddWithoutAccount" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvestorUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.TaxOffice" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Maliye" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Mernis" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Mersis" />
+		<mapping class="tr.com.mkk.ksp.account.orm.MersisTemsilciBilgisi" />
+		<mapping class="tr.com.mkk.ksp.account.orm.MersisFirmaSermayeBilgisi" />
+		<mapping class="tr.com.mkk.ksp.account.orm.MersisFirmaOrtakBilgisi" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvestorInVisible" />
+		<mapping class="tr.com.mkk.ksp.account.orm.City" />
+		<mapping class="tr.com.mkk.ksp.account.orm.CityLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Country" />
+		<mapping class="tr.com.mkk.ksp.account.orm.CountryLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.County" />
+		<mapping class="tr.com.mkk.ksp.account.orm.CountyLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvMergeRegistry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvestorMkkUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccStatNotif" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccountNoUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvMergeUpdate" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvRegPasswdReq" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvestorLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvLogFieldMapping" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvBulkQueryLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvBulkQueryBalanceLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvLogOperation" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccountLogOperation" />
+		<mapping class="tr.com.mkk.ksp.account.orm.MernisInquiryLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.MaliyeInquiryLog" />		
+		<mapping class="tr.com.mkk.ksp.account.orm.DorAccBalance" />
+		<mapping class="tr.com.mkk.ksp.account.orm.DormantAccount" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvLogFieldLookups" />
+		<mapping class="tr.com.mkk.ksp.account.orm.DeletedAccounts" />
+		<mapping class="tr.com.mkk.ksp.account.orm.DeletedAccountsInvestors" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AddressLog" />
+		<mapping class="tr.com.mkk.ksp.account.orm.PrintMergeRegistry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.ControlMbrAccClose" />
+		<mapping class="tr.com.mkk.ksp.account.orm.AccIdentityCancelEntry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.NewAccountNotif" />
+		<mapping class="tr.com.mkk.ksp.account.orm.JointDeclarationEntry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.JointDeclaration" />
+		<mapping class="tr.com.mkk.ksp.account.orm.JointReasonCode" />
+		<mapping class="tr.com.mkk.ksp.account.orm.QualifyInvs" />
+		<mapping class="tr.com.mkk.ksp.account.orm.DistrictPostPrices" />
+		<mapping class="tr.com.mkk.ksp.account.orm.SGKResult" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Insider" />
+		<mapping class="tr.com.mkk.ksp.account.orm.EvedoIslem" />		
+		<mapping class="tr.com.mkk.ksp.account.orm.InsiderEntry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.Proxy" />
+		<mapping class="tr.com.mkk.ksp.account.orm.ProxyEntry" />
+		<mapping class="tr.com.mkk.ksp.account.orm.ProxyLogs" />
+		<mapping class="tr.com.mkk.ksp.account.orm.ProxyMapping" />
+		<mapping class="tr.com.mkk.ksp.account.orm.InvAdnksAddressOperation" />
+		<mapping class="tr.com.mkk.ksp.account.orm.GrossSettlementInvestors" />
+		<mapping class="tr.com.mkk.ksp.account.orm.BorclanmaOtcIslem" />
+
+		<!-- ACCESSCONTROL -->		
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgFunctionLog" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.LoginLogMembers" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserType" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgType" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserFields" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserUpdateLogs" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUser" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserAuth" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserAuthEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrRoleDef" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.RoleDef" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgFunction" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgFuncRelation" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.DepartmentsMsgFuncDesc" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MessageChannel" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgMbrMatrix" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MKKCertificate" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserCertificate" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.CACertificate" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.LoginLog" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.InvHesapDurum" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.InvPrintPwdFiles" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MbrUserUpdateEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.AgentType" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.PasswdChangeLogs" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.CertificateRevLists" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.OcspLogs" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgTypeEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgFunctionEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.MsgMbrMatrixEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.Department" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.DepartmentsMsgFuncDescEntries" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.InvestorLoginLog" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.InvestorPasswordInfo" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.InvestorPasswordInfoLog" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.DeptMsgAut" />
+		<mapping class="tr.com.mkk.ksp.accesscontrol.orm.DeptMsgAuthEntries" />
+		
+		<!-- MUTUALFUND -->		
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundBsList" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundBsFile" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfPerfFeeDeclaration" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundMbrParams" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundMbrParamEntry" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundCptIncreases" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundBsBatch" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundBsBatchPackage" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfundTefaspBlockage" />
+		<mapping class="tr.com.mkk.ksp.mutualfund.orm.MfAppPayDeclaration" />
+
+		<!-- DVP -->				
+		<mapping class="tr.com.mkk.ksp.dvp.orm.DVPContract" />
+		<mapping class="tr.com.mkk.ksp.dvp.orm.DVPChainedContract" />
+		<mapping class="tr.com.mkk.ksp.dvp.orm.DVPClearingDefinedContracts" />
+		<mapping class="tr.com.mkk.ksp.dvp.orm.FailedDVPContracts" />
+		<mapping class="tr.com.mkk.ksp.dvp.orm.DVPNonDefSecs" />
+		
+		<!-- INSTRUCTION -->						
+		<mapping class="tr.com.mkk.ksp.instruction.orm.Instruction" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.InstructionLog" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.MbrIsinBalance" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.Transaction" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.DorAccInstructions" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.InstructionCode" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.Balance" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.BalanceLog" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.ElusIsinBalance" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.ElusIsinBalanceEntry" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.ElusInstCodeRelation" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.ElusIsinBalanceNet" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.Br12Control" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.OldBalanceDetails" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.PrintMemberBalances" />
+		<mapping class="tr.com.mkk.ksp.instruction.orm.InstructionPackage" />
+		
+		
+		<!-- REDEMPTION -->								
+		<mapping class="tr.com.mkk.ksp.redemption.orm.OdemeBilgileri" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.OdemeYapilacakKiymet" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.OdemeYapilacakKiymetMiktari" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.TCMBBilgileri" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.RehinDetay" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.VarantKiymetItfaDetay" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.EarlyRedemptionRequest" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.OdemeYapilmayacaklar" />
+		<mapping class="tr.com.mkk.ksp.redemption.orm.DibsPaymentPolicy" />
+
+		<!-- KAP -->
+		<mapping class="tr.com.mkk.ksp.kapintegration.orm.KAPCaMessage"/>
+		<mapping class="tr.com.mkk.ksp.kapintegration.orm.KAPMessageFieldMapping"/>
+		
+		<!-- GENERAL_ASSEMBLY -->
+		<mapping class="tr.com.mkk.ksp.generalassembly.orm.GkInfo"/>
+		<mapping class="tr.com.mkk.ksp.generalassembly.orm.GkInfoLog"/>
+		<mapping class="tr.com.mkk.ksp.generalassembly.orm.GkControlInfo"/>
+		<mapping class="tr.com.mkk.ksp.generalassembly.orm.GkInfoLogFieldMapping"/>
+		
+		<!-- RETENTION -->
+		<mapping class="tr.com.mkk.ksp.retention.orm.RetentionEntry"/>
+		
+		<!-- GMS -->
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsCouponDesc"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsDesc"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsFlatDescription"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsOperationLogs"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsParamMappings"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsPrimaryObligationRequest"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsPrimaryObligationRequestLog"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsPrimaryObligationWithdraw"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsProjectDescription"/>
+		<mapping class="tr.com.mkk.ksp.erec.orm.GmsProjectFlatLog"/>
+		
+		<!-- CASH -->
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankAccBalanceInfos"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankAccount"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankAccTrans"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankAccTransUpdate"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankAccType"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankBalance"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrbankCashEntry"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.CorrBankDividendTransEntries"/>
+		<mapping class="tr.com.mkk.ksp.cash.orm.UnusedCashOutput"/>
+		
+		<!-- DIBS -->
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSAnuiteDesc"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSAnuiteGuncelleme"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DibsASTradeBatch"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DibsASTradeOrders"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSCoupon"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSCouponGuncelleme"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSDepoDevirListesi"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSDesc"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSGuncelleme"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSHabrGenlDetail"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSSecTypeDibsTuruRels"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DibsTCMBMKKBakiye"/>
+		<mapping class="tr.com.mkk.ksp.dibs.orm.DIBSTuru"/>
+		
+		<!-- EMKT -->
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTBranchEntries"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTDetay"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EmktDirectSecurityOps"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTGelen"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTGiden"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTMessageQuery"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.EMKTService"/>
+		<mapping class="tr.com.mkk.ksp.emkt.orm.GunlukBakiyeDagilim"/>
+		
+		<!-- RIGHTUSING -->
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.CancelledRuWpInvestor"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DBScriptDef"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DBScriptRun"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DistressedDivPayments"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DivDistinctionReqInvs"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DividendApprove"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DividentUpdateEntry"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.DivPayProgressControl"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.EarlyDivPayment"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.GrossDividend"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.MahsupUWInvestor"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.MbrTransmission"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.MbrTransmissionLog"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RightUsers"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RightUsingInfo"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuInfoCapDecrease"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuInfoDivident"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuInfoWithPrice"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuInfoWOPrice"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuJointInfo"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RuWpInvestor"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.SecRuInfoLogDetail"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.SecRuSqueezeOut"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.SecRuSqueezeOutExcList"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.UnusedShareDels"/>
+		<mapping class="tr.com.mkk.ksp.rightusing.orm.RightUserCandidate"/>
+		
+		<!-- ECOMMODITY -->
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECAnalyseAmountOp"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECAnalysisName"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECAnalysisResult"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranch"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchCpcity"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchLog"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchStock"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchUserAuth"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECCommClass"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECCommGroup"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECCommodityType"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECCommStorageDate"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECCommSubGroup"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECExchangeContract"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECExchangeContractsDepository"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECIsinDetail"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECIsinDetailLog"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ElusIsinEntry"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECLdwhDetail"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOperationDepositDate"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOperationEntry"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOperationForm"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOperationReason"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOperationStateLog"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECOpTransaction"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECStockExchange"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECTuribTransaction"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBlockageOrder"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECExpiredIsinTransaction"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECInvGrossPreOrder"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECInvGrossPreOrderDgs"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchSubCapacity"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ElusTradeDocument"/>
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECBranchSuspendedDate"/>
+		
+		<!-- ECOMMODITY TRADE -->
+		<mapping class="tr.com.mkk.ksp.ecommoditytrade.orm.ECTradeOrder"/>
+		<mapping class="tr.com.mkk.ksp.ecommoditytrade.orm.ECTradeNetOrder"/>
+		
+		<!-- COMMON PROCESS -->
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpListParamMapping"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpMemberStepActionDef"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpProcessDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpProcessEntry"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpProcessEntryLog"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpProcessParameter"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpServiceParamMapping"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpStateDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpStepActionDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpStepActionHistory"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.CpStepDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicCompAction"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicComponent"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicCompRule"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicPageConfig"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicRemoteService"/>
+		<mapping class="tr.com.mkk.ksp.common.process.orm.DynamicTableColumn"/>
+		
+		<!-- COMMON -->
+		<mapping class="tr.com.mkk.ksp.common.orm.BalanceQueryLog"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CsvContent"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CSVDailyLimit"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CSVDailyLimitLog"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CsvMsgFunction"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CSVTemplate"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CsvTemplateParam"/>
+		<mapping class="tr.com.mkk.ksp.common.csv.orm.CsvMsgFunctionStatus"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.Currency"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.CurrencyLog"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.EngineIsinsMic"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.ErrorCode"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.ExchangeRate"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.ExchangeRateLog"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.FTPParam"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.GeneralParam"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.GeneralParamEntry"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.InfoMessage"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.InfoMessageEntry"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.InfoMessageLog"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.Language"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.Message" />
+		<mapping class="tr.com.mkk.ksp.common.orm.MessageDetail"/>
+		<mapping class="tr.com.mkk.ksp.common.menu.orm.MkkMenu"/>
+		<mapping class="tr.com.mkk.ksp.common.menu.orm.MkkMenuPage"/>
+		<mapping class="tr.com.mkk.ksp.common.menu.orm.MkkMenuPageFunc"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.PostDatedReportRequest"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.ProcessPackage"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.ReasonCode"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.RepCriteriaTitle"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.RepCriteriaTitleMapping"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportDefinition"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportDefLog"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportField"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportLog"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportLogDetail"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportLogFieldMapping"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportUserAuth"/>
+		<mapping class="tr.com.mkk.ksp.common.report.orm.ReportValidator"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.SSCommonLog"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.SubAccount"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.UploadedCSVFiles"/>
+		
+		<!-- MEMBER -->
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrMicDef" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrNote" />
+		<mapping class="tr.com.mkk.ksp.member.orm.Member" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberClass" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberType" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrIPAdresses" />
+		<mapping class="tr.com.mkk.ksp.member.orm.TradeRegistryOffice" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberRelationType" />
+		<mapping class="tr.com.mkk.ksp.member.orm.Sector" />
+		<mapping class="tr.com.mkk.ksp.member.orm.SectorLog" />
+		<mapping class="tr.com.mkk.ksp.member.orm.SubSector" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrAuthContacts" />
+		<mapping class="tr.com.mkk.ksp.member.orm.Bank" />
+		<mapping class="tr.com.mkk.ksp.member.orm.BankBranch" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrBankDetails" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrEmgContact" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrEmgContactEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrEntFeeNotif" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrEntFeeNotifEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrPortfolio" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrTypesClass" />
+		<mapping class="tr.com.mkk.ksp.member.orm.AccBicCode" />
+		<mapping class="tr.com.mkk.ksp.member.orm.CertifiedMember" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberRelation" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.CertifiedMemberEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrBankDetailEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrMicDefEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrNoteEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberStatus" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberStatusDesc" />
+		<mapping class="tr.com.mkk.ksp.member.orm.SubSectorLog" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MemberTransferParam" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrIssueClass" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrIssueClassEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.UpdatedMbrCode" />
+		<mapping class="tr.com.mkk.ksp.member.orm.FinanceCode" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrBicCodeEntry" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrBicCode" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrCodeUpdate" />
+		<mapping class="tr.com.mkk.ksp.member.orm.MbrCodeMasterUpdate" />
+		
+		<!-- DISTRESS -->
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressBalance" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressList" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressInformation" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressParams" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressRemoveInformation" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressTransactions" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.EndeksPriorityParams" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.SecurityPriorityParams" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressOnlineConformity" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistInfoUpdateLog" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressInfoRelation" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.OfficialActuonPrintList" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressInjunctionInformation" />
+		<mapping class="tr.com.mkk.ksp.distress.orm.DistressBalanceFixLog" />	
+		
+		<!-- NOTIFICATION -->
+		<mapping class="tr.com.mkk.ksp.notification.orm.Notification" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotifOperation" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotificationList" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotificationAttachment" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotificationTemplate" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotificationRule" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotificationQueue" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotification" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotificationList" />		
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotifOperation" />						
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotificationAttachment" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotificationChoice" />		
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotifChannel" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotifMbrMailAddress" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotifExemption" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.Ecas2TransactionDateControl" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.NotifPrivateKey" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotifRule" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InvNotifRuleLog" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.InstCodeSecClass" />
+		<mapping class="tr.com.mkk.ksp.notification.orm.ItfaSwiftNotif" />
+		
+		<!-- MANAGEMENT -->
+		<mapping class="tr.com.mkk.ksp.management.orm.ControlUserInfo" />
+		<mapping class="tr.com.mkk.ksp.management.orm.ControlTemplateInfoRels" />
+		<mapping class="tr.com.mkk.ksp.management.orm.ControlMKKSmsLogs" />
+		<mapping class="tr.com.mkk.ksp.management.orm.ControlSmsProcessType" />
+		<mapping class="tr.com.mkk.ksp.management.orm.QueryDef" />
+		<mapping class="tr.com.mkk.ksp.management.orm.QueryGroupDef" />
+		<mapping class="tr.com.mkk.ksp.management.orm.QueryGroupContent" />
+		<mapping class="tr.com.mkk.ksp.management.orm.QueryRunLog" />
+		<mapping class="tr.com.mkk.ksp.management.orm.DeadQueueMessage" />
+		<mapping class="tr.com.mkk.ksp.management.orm.DeferredQueueMessage" />
+		<mapping class="tr.com.mkk.ksp.management.orm.MessageSearchConcept" />
+		<mapping class="tr.com.mkk.ksp.management.orm.MessageSearchMapping" />
+		<mapping class="tr.com.mkk.ksp.management.orm.MessageToMkkMapping" />
+		<mapping class="tr.com.mkk.ksp.management.orm.CacheUpdateLogs" />	
+		
+		
+		<!-- MEVITAS -->
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasReportRequest" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasReport" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasVeraReport" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasUnsolicitedReport" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasUnsolicitedReportFile" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MevitasDownloadLog" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.MemberFolder" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.FolderUserAuthority" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.FolderUserAuthEntry" />
+		<mapping class="tr.com.mkk.ksp.mevitas.orm.PeriodicalReport" />
+		
+		
+		<!-- COLLETERAL -->
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlBalance" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlEntry" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlList" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlSalesEntry" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlSalesTransaction" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlBatch" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlBatchPackage" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.PlTransaction" />
+		<mapping class="tr.com.mkk.ksp.collateral.orm.DorAccPlBalance" />
+		
+		<!-- EXCHANGEBAN -->
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchangeBan" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchBannedSecadddef" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchangeBanLog" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchangeBanType" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchBanLogFieldMapping" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchangeBanCancelType" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchangeBanUpdate" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchBanBalanceLog" />
+		<mapping class="tr.com.mkk.ksp.exchangeban.orm.ExchBanBalanceTransType" />
+		
+		<!-- SDD -->
+		<mapping class="tr.com.mkk.ksp.sdd.orm.IiSecDefault" />
+		<mapping class="tr.com.mkk.ksp.sdd.orm.SecDefaultContract" />
+		<mapping class="tr.com.mkk.ksp.sdd.orm.SecDefaultTransfer" />
+		<mapping class="tr.com.mkk.ksp.sdd.orm.SecDefaultOsbaTransfer" />
+		
+		<!-- BISTECH -->
+		<mapping class="tr.com.mkk.ksp.bistech.orm.BistechAccBalanceInfos" />
+		<mapping class="tr.com.mkk.ksp.bistech.orm.BistechMessages" />
+		<mapping class="tr.com.mkk.ksp.bistech.orm.BistechMsgDetails" />
+				
+		<!-- SECURITY -->
+		<mapping class="tr.com.mkk.ksp.security.orm.BalanceComparision" />
+		<mapping class="tr.com.mkk.ksp.security.orm.InstComparision" />
+		<mapping class="tr.com.mkk.ksp.security.orm.UnauthorizedMemberLogs" />		
+		
+		<!-- SWIFTINTEGRATION -->
+		<mapping class="tr.com.mkk.ksp.swiftintegration.orm.SwiftOut" />	
+		<mapping class="tr.com.mkk.ksp.swiftintegration.orm.SwiftIn" />
+		<mapping class="tr.com.mkk.ksp.swiftintegration.orm.SwiftProcessMapping" />		
+		
+		<!-- SECURITIES -->
+		<mapping class="tr.com.mkk.ksp.securities.orm.EmtiaEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Emtia" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Isin" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.TransferGuarantee" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinsMic" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Denomination" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DenominationEntries" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DenominationLogs" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Usufruct" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecType" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Mic" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecurityPrice" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecurityPriceLog" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinEndeks" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.MicEndeks" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecAdditionalDef" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Xmarket" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.YYFFaund" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Portfolio" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecAdditionalDefLog" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecClasses" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecClassEntries" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecTypeEntries" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecClassLog" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinMicGroupCode" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.OSTDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.OSTCouponDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecNomBearerEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecNomBearerState" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.VotingRightEntries" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DenominationDestructInfo" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.ExemptSecTransfer" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DistressSecurityPrice" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DibsTcmbPrice" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DenomUpdateEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.VarantDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecurityEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.SecOpState" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.VDMKDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.VDMKCouponDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.StrippedIsinOperation" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.CrossListingIsin" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtIssueLimit" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtIssueSubLimit" />		
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtIssueLimitsIsinRel" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtSecGroup" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtSecGroupItem" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtOperation" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.LmtOperationUpdate" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinParamMapping" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.ExemptInvestor" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.FonDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.FonDescEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.FonCouponDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.FonCouponDescEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.TefasMembers" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DibsBulPrice" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DistMbrsForVarantIsin" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.OtcDerInstNotif" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.Oppose" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.NCMCode" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.OpposeEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.OpposesLog" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.PaymentBanEntry" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.TaksitliItfa" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.TaksitliItfaEntries" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinsImicsOpLog" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DBADesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DBACouponDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DDBSDesc" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.DDBSCoupon" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.IsinTransactionFactor" />
+						
+		<!-- TRADE -->
+		<mapping class="tr.com.mkk.ksp.trade.orm.IiSettlementDc" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.InvSettlementDc" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.IiCiSettlementDc" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.MbrSettlementConfirm" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.IiCiPolicy" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.MbrTavbPreference" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.TradePackages" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.SettlementCalender" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.SettlementCalenderLog" />
+		<mapping class="tr.com.mkk.ksp.trade.orm.BorcKapamaRepo" />
+				
+		<!-- TRANSFER -->
+		<mapping class="tr.com.mkk.ksp.transfer.orm.SecTransEntry" />
+		<mapping class="tr.com.mkk.ksp.transfer.orm.SecAcceptancePolicy" />
+		<mapping class="tr.com.mkk.ksp.transfer.orm.DirectTransException" />
+		<mapping class="tr.com.mkk.ksp.transfer.orm.InstructionAuth" />
+		<mapping class="tr.com.mkk.ksp.transfer.orm.MsgOrderTaxInfos" />
+		<mapping class="tr.com.mkk.ksp.transfer.orm.MarketTransfer" />
+				
+		<!-- FOP -->
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopOrderEntry" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopOrder" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopOrderLog" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopMatchedOrder" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopNotifParam" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopNotifParamEntry" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopExtAcc" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopBicCode" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopExtSubAcc" />
+		<mapping class="tr.com.mkk.ksp.fop.orm.FopExtAccBalance" /> 
+				
+		<!-- OHSP -->
+		<mapping class="tr.com.mkk.ksp.ohsp.orm.OhspContractMap" />
+		<mapping class="tr.com.mkk.ksp.ohsp.orm.OhspTransactionMap" />
+				
+		<!-- PON -->
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferNotification" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferTransfer" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferTransferFile" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferTransferLog" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferUnknownTransfer" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferNotificationLog" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PublicOfferTransferBatch" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PonFieldMapping" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PromotionRuOwner" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PromotionDef" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PromotionInvList" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PromotionRequest" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.PromotionBonusDistribution" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.OverseasExpOp" />
+		<mapping class="tr.com.mkk.ksp.pon.orm.BoardRegistrationFeeRatio" />
+				
+		<!-- UNKNOWNSHARE -->
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.AddDefCodeTrans" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.AddDefCodeTransReceipt" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.PhysicVirtueEntrance" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.YtmTransferEntrance" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.PhysicVirtueEntranceUpdate" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.UnknownShare" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.DIBSTransmission" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.SecDematSeriesEntry" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.BpProcessingOfIsin" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.InvTradeTransform" />
+		<mapping class="tr.com.mkk.ksp.unknownshare.orm.InvTradeTransformDetail" />
+				
+		<!-- INVBLOKAGE -->
+		<mapping class="tr.com.mkk.ksp.invblokage.orm.AutoBlockage" />		
+		
+		<!-- BANKRUPT -->
+		<mapping class="tr.com.mkk.ksp.bankrupt.orm.BankruptTransactions" />
+		<mapping class="tr.com.mkk.ksp.bankrupt.orm.Bankrupt" />
+		<mapping class="tr.com.mkk.ksp.bankrupt.orm.BankruptSuspendInfo" />
+		<mapping class="tr.com.mkk.ksp.bankrupt.orm.Tasfiye" />		
+		
+		<!-- INCOME -->
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeSegment" />
+		<mapping class="tr.com.mkk.ksp.income.orm.MkkKurumDevir" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeSegDetail" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeSegmentEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeSegDetailEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeDef" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeDefEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptMember" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptAcc" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptInv" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptAccClass" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptIsinMic" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeAccountCalc" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeDefInstCodeRelation" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeDefInstCodeRelationEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeTransferControl" />
+		<mapping class="tr.com.mkk.ksp.income.orm.GipIsinEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.GipIsin" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeType" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptAccClassEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptAccEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptInvEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptIsinMicEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptMemberEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptSecTypeEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeExemptSecType" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomeCommReportEntry" />
+		<mapping class="tr.com.mkk.ksp.income.orm.StockService" />
+		<mapping class="tr.com.mkk.ksp.income.orm.IncomePaymentPlanActionHistory" />
+				
+		<!-- ETF -->
+		<mapping class="tr.com.mkk.ksp.exchangetradefund.orm.EtfBalance" />
+		<mapping class="tr.com.mkk.ksp.exchangetradefund.orm.EtfDividentBalance" />
+				
+		<!-- TVSINTEGRATION -->
+		<mapping class="tr.com.mkk.ksp.tvsintegration.orm.SonicJmsMessages" />
+		<mapping class="tr.com.mkk.ksp.tvsintegration.orm.ConfirmMessages" />
+				
+		<!-- DVPE -->
+		<mapping class="tr.com.mkk.ksp.dvpe.orm.SVEDetail" />
+		
+		<mapping class="tr.com.mkk.ksp.onlineintegration.orm.OIAsyncServiceResult" />
+		
+		<!-- Darphane -->
+		<mapping class="tr.com.mkk.ksp.securities.orm.EmtiaTransform" />
+		<mapping class="tr.com.mkk.ksp.securities.orm.EmtiaTransformLog" />
+		
+		<!-- New Entities -->
+		<mapping class="tr.com.mkk.ksp.ecommodity.orm.ECInvGrossPreOrderError"/>
+		<mapping class="tr.com.mkk.ksp.common.orm.I18N"/>
+		
+	</session-factory>
+</hibernate-configuration>

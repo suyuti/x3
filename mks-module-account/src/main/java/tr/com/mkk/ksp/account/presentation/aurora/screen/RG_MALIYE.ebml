@@ -1,0 +1,129 @@
+<ebml v="@VERSION@" pid="RG_MALIYE.ebml" size="600x605" type="2" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">600,605</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMaliye">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,0,579,594</p>
+                        <p name="title">Maliye Sorgu Ekranı</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMaliye.txtVergiNo">
+                        <style>
+                            <p name="bounds">80,45,190,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="editable">false</p>
+                            <p name="limit">34</p>
+                            <p name="tabOrder">0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblVergiNo">
+                        <style>
+                            <p name="bounds">20,45,65,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Vergi No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblFirstName">
+                        <style>
+                            <p name="bounds">20,80,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Ad</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMaliye.txtFirstName">
+                        <style>
+                            <p name="bounds">80,80,190,25</p>
+                            <p name="editable">false</p>
+                            <p name="limit">34</p>
+                            <p name="tabOrder">0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblLastName">
+                        <style>
+                            <p name="bounds">20,115,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Soyad</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMaliye.txtLastName">
+                        <style>
+                            <p name="bounds">80,115,190,25</p>
+                            <p name="editable">false</p>
+                            <p name="limit">34</p>
+                            <p name="tabOrder">0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblFatherName">
+                        <style>
+                            <p name="bounds">20,187,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Baba Adı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMaliye.txtFathername">
+                        <style>
+                            <p name="bounds">80,185,190,25</p>
+                            <p name="editable">false</p>
+                            <p name="limit">40</p>
+                            <p name="tabOrder">0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblUnvan">
+                        <style>
+                            <p name="bounds">20,152,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&#xdc;nvan</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMaliye.txtUnvan">
+                        <style>
+                            <p name="bounds">80,150,490,25</p>
+                            <p name="editable">false</p>
+                            <p name="limit">100</p>
+                            <p name="tabOrder">0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.pnlMaliye.txtDogumTarihi">
+                        <style>
+                            <p name="bounds">150,225,100,25</p>
+                            <p name="editable">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMaliye.lblBirthDate">
+                        <style>
+                            <p name="bounds">20,227,135,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Doğum/Kuruluş Tarihi</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="MALIYE_SORGU">
+                <rC status="0" s="ACCOUNT_MALIYE_QUERY_TAXNO">
+                    <inputs>
+                        <p m="getText" n="VERGI_NO" id="Page.pnlHesap.txtVergiNo"/>
+                    </inputs>
+                    <outputs>
+                        <p m="getText" n="AD" id="Page.pnlHesap.txtFirstName"/>
+                        <p m="getText" n="SOYAD" id="Page.pnlHesap.txtLastName"/>
+                        <p m="getText" n="UNVAN" id="Page.pnlHesap.txtUnvan"/>
+                        <p m="getText" n="BABA_ADI" id="Page.pnlHesap.txtFathername"/>
+                        <p m="getText" n="DOGUM_TARIHI" id="Page.pnlHesap.txtDogumTarihi"/>
+                        <p m="getText" n="MESSAGE" id="Page.pnlHesap.lblMessage"/>
+                    </outputs>
+                </rC>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

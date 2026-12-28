@@ -1,0 +1,79 @@
+<configuration>
+  <connection name="senk1_server" fail="senk2_server">
+    <url>https://duzce3.mkk.com.tr:6013/server/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk2_server" fail="senk1_server">
+    <url>https://duzce4.mkk.com.tr:6023/server/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk3_server" fail="senk4_server">
+    <url>https://duzce3.mkk.com.tr:6033/server/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk4_server" fail="senk3_server">
+    <url>https://duzce4.mkk.com.tr:6043/server/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk1_listener" fail="senk2_listener">
+    <url>https://duzce3.mkk.com.tr:6013/listener/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk2_listener" fail="senk1_listener">
+    <url>https://duzce4.mkk.com.tr:6023/listener/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk3_listener" fail="senk4_listener">
+    <url>https://duzce3.mkk.com.tr:6033/listener/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="senk4_listener" fail="senk3_listener">
+    <url>https://duzce4.mkk.com.tr:6043/listener/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <commands>
+    <command name="sendNotification" execute="parallel"> 
+      <connections> 
+        <connection>senk1_server</connection>
+        <connection>senk3_server</connection>
+        <connection>senk2_server</connection>
+        <connection>senk4_server</connection>
+      </connections> 
+      <comm-class>tr.com.mkk.aurora.utility.command.CCommandSendNotification</comm-class> 
+    </command>
+    <command name="ebml" execute="serial">
+      <connections>
+        <connection>senk1_server</connection>
+        <connection>senk3_server</connection>
+        <connection>senk2_server</connection>
+        <connection>senk4_server</connection>
+      </connections>
+      <comm-class>tr.com.mkk.aurora.utility.command.CCommandEbml</comm-class>
+    </command>
+    <command name="cacheRefresh" execute="serial">
+      <connections>
+        <connection>senk1_server</connection>
+        <connection>senk3_server</connection>
+        <connection>senk2_server</connection>
+        <connection>senk4_server</connection>
+      </connections>
+      <comm-class>tr.com.mkk.aurora.utility.command.CCommandCacheRefresh</comm-class>
+    </command>  
+  </commands>
+</configuration>

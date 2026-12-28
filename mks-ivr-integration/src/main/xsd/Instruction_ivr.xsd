@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/instruction/message/webservice/v0_001"
+	xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns="http://ksp.mkk.com.tr/instruction/message/webservice/v0_001"
+	elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005"
+		schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="Instruction">
+		<xs:annotation>
+			<xs:documentation>Talimat ve bakiye ile ilgili işlemler için kullanılır.</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="GetInvBalances">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının bakiye bilgilerini sorgulamak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Key">
+											<xs:annotation>
+												<xs:documentation>Sorgu Türü : Hesap no ile veya Sicil no ile  </xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:choice>
+												<xs:element name="MemberAccountNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RegistryNo"
+												type="cm:TakasbankRegisterNumber">
+												<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SubAccount" type="cm:SubAccountCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Alt hesap kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityType" type="cm:SecurityType"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kıymet türü. 
+HS: Hisse
+F: Fon</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>ISIN kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GetIVRInvBalances">
+								<xs:annotation>
+									<xs:documentation>IVR üzerinden gelen yatırımcının bakiye bilgilerini sorgulamak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Key">
+											<xs:annotation>
+												<xs:documentation>Sorgu Türü : Hesap no ile veya Sicil no ile  </xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:choice>
+												<xs:element name="MemberAccountNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RegistryNo"
+												type="cm:TakasbankRegisterNumber">
+												<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SubAccount" type="cm:SubAccountCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Alt hesap kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityType" type="cm:SecurityType"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kıymet türü. 
+													HS: Hisse
+													F: Fon</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>ISIN kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GetInvExtre">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının ekstre bilgilerini sorgulamak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Key">
+											<xs:annotation>
+												<xs:documentation>Sorgu Türü : Hesap no ile veya Sicil no ile  </xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:choice>
+												<xs:element name="MemberAccountNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RegistryNo"
+												type="cm:TakasbankRegisterNumber">
+												<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:choice>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="BeginningDate" type="cm:DateType"/>
+										<xs:element name="EndDate" type="cm:DateType"/>
+										<xs:element name="MemberCode" type="cm:MemberCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityType" type="cm:SecurityType"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kıymet Türü</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>ISIN kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TransactionTypeCode"
+											type="cm:TransactionTypeCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>İşlem tip kodu. (Alım satım, şartlı virman, vb.). Hareket inceleme için kullanılacak.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="LastNRecords" type="xs:long" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Sorgu sonucu elde edilen kayitlardan N tanesinin donmesini saglar</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,34 @@
+#rootLogger writes to console
+log4j.rootLogger=@TEMPLATE_INSTANCE_VAR.LOG4J_ROOT_LOGGER@
+#log4j.rootLogger=info
+
+#console appender
+log4j.appender.console=org.apache.log4j.ConsoleAppender
+log4j.appender.console.layout=org.apache.log4j.PatternLayout
+log4j.appender.console.layout.ConversionPattern=[%d{dd.MM.yyyy HH:mm:ss}] [%-5p] %m%n
+#log4j.appender.console.Threshold=all
+
+log4j.appender.graylog2=org.graylog2.log.GelfAppender
+log4j.appender.graylog2.graylogHost=@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_HOST@
+log4j.appender.graylog2.originHost=@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_ORIGIN_HOST@
+log4j.appender.graylog2.facility=MKS
+log4j.appender.graylog2.layout=org.apache.log4j.PatternLayout
+log4j.appender.graylog2.extractStacktrace=true
+log4j.appender.graylog2.graylogPort=@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_PORT@
+log4j.appender.graylog2.addExtendedInformation=true
+log4j.appender.graylog2.additionalFields={@TEMPLATE_INSTANCE_VAR.LOG4J_GRAYLOG_ADDITIONAL_FIELDS@, 'className':'%replace{%replace{%msg}{\][\s\S]*}{}}{\[}{}'}
+
+#default logger
+log4j.logger.defaultLogger=error,defaultAppender
+
+#default appender
+log4j.appender.defaultAppender=org.apache.log4j.FileAppender
+log4j.appender.defaultAppender.File=@TEMPLATE_COMMON_VAR.MKKLOGGER_BUSINESS_LOG_FILE_DIR@/@TEMPLATE_INSTANCE_VAR.INSTANCE@/default/business.out
+log4j.appender.defaultAppender.layout=org.apache.log4j.PatternLayout
+log4j.appender.defaultAppender.layout.ConversionPattern=[%d]  [%-5p]  [%t]  [%c]  [%X{AD.requestGUID}]  %m%n
+
+
+
+
+
+

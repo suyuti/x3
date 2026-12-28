@@ -1,0 +1,218 @@
+<ebml v="@VERSION@" pid="RG_SCHEDULED_JOBS.ebml" size="500x400" type="2" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="rgScheduledTimes">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">500,400</p>
+                    <p name="popup">true</p>
+                    <p name="title">&#xc7;alışma Zamanları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="rgScheduledTimes.tblScheduledJobDates">
+                    <style>
+                        <p name="appendable">true</p>
+                        <p name="bounds">5,120,480,265</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="insertable">false</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="CRON_EXPRESSION" width="86" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Cron Expression">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Dialog,10,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="NAME" width="230" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Periyodik İşlem">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Dialog,10,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DATE" width="120" editable="false" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xc7;alışma Zamanı">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgScheduledTimes.lbCronExpression">
+                    <style>
+                        <p name="bounds">20,70,55,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Cron</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="rgScheduledTimes.txtCronExpression">
+                    <style>
+                        <p name="bounds">97,65,120,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="readOnly">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgScheduledTimes.lbTarihAraligi">
+                    <style>
+                        <p name="bounds">15,30,90,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Tarih Aralığı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="rgScheduledTimes.btnCalculate">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">250,65,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hesapla</p>
+                        <p name="toolTipText">ronun &#xc7;alışacağı tarihleri hesaplayın.</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSDateUtility" id="rgScheduledTimes.dtutility1">
+                    <style>
+                        <p name="bounds">225,5,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCheckBox" id="rgScheduledTimes.chkCurrentCron">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">95,95,195,20</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sadece Bu Cron i&#xe7;in &#xe7;alıştır</p>
+                        <p name="toolTipText">Se&#xe7;ilirse sadece bu cron i&#xe7;in hesaplama yapar.</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="rgScheduledTimes.dtfSecond">
+                    <style>
+                        <p name="bounds">250,25,110,25</p>
+                        <p name="mustEnter">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="rgScheduledTimes.dtfFirst">
+                    <style>
+                        <p name="bounds">100,25,120,25</p>
+                        <p name="mustEnter">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgScheduledTimes.lbTaskOid">
+                    <style>
+                        <p name="bounds">360,100,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSMath" id="rgScheduledTimes.JCSMath13253">
+                    <style>
+                        <p name="bounds">410,55,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgScheduledTimes.nextWeek">
+                    <style>
+                        <p name="bounds">430,95,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="ACTION_CHK_DESELECT">
+                <p m="clear" id="rgScheduledTimes.tblScheduledJobDates"/>
+                <p m="setReadOnly" id="rgScheduledTimes.txtCronExpression">true</p>
+                <p m="setColumnHidden" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>NAME</value>
+                    <value>false</value>
+                </p>
+                <p m="setColumnHidden" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>CRON_EXPRESSION</value>
+                    <value>false</value>
+                </p>
+                <p m="setColumnWidth" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>DATE</value>
+                    <value>120</value>
+                </p>
+            </lC>
+            <lC type="action" ref="ACTION_CHK_SELECT">
+                <p m="clear" id="rgScheduledTimes.tblScheduledJobDates"/>
+                <p m="setReadOnly" id="rgScheduledTimes.txtCronExpression">false</p>
+                <p m="setColumnHidden" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>NAME</value>
+                    <value>true</value>
+                </p>
+                <p m="setColumnHidden" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>CRON_EXPRESSION</value>
+                    <value>true</value>
+                </p>
+                <p m="setColumnWidth" id="rgScheduledTimes.tblScheduledJobDates">
+                    <value>DATE</value>
+                    <value>436</value>
+                </p>
+            </lC>
+            <lC type="action" ref="GET_SCHEDULED_TIMES">
+                <p m="clear" id="rgScheduledTimes.tblScheduledJobDates"/>
+                <rC status="0" s="MKK_BATCH_SIMULATE_CRON">
+                    <inputs>
+                        <p m="getText" n="CRON_EXPRESSION" id="rgScheduledTimes.txtCronExpression"/>
+                        <p m="getText" n="START_DATE" id="rgScheduledTimes.dtfFirst"/>
+                        <p m="getText" n="END_DATE" id="rgScheduledTimes.dtfSecond"/>
+                        <p m="getSelectionValue" n="FOR_CURRENT_CRON" id="rgScheduledTimes.chkCurrentCron"/>
+                    </inputs>
+                    <outputs>
+                        <p m="getName" n="TABLE" id="rgScheduledTimes.tblScheduledJobDates"/>
+                    </outputs>
+                </rC>
+                <p m="sortColumnAsc" id="rgScheduledTimes.tblScheduledJobDates">DATE</p>
+            </lC>
+            <lC type="action" ref="PAGE_LOAD">
+                <p m="setText" id="rgScheduledTimes.nextWeek">
+                    <comp m="addDay" id="rgScheduledTimes.dtutility1">
+                        <var id="$today"/>
+                        <value>7</value>
+                    </comp>
+                </p>
+                <p m="setText" id="rgScheduledTimes.dtfFirst">
+                    <comp m="formatDate" id="rgScheduledTimes.dtutility1">
+                        <var id="$today"/>
+                        <value>yyyyMMdd</value>
+                        <value>ddMMyyyyHHmm</value>
+                    </comp>
+                </p>
+                <p m="setText" id="rgScheduledTimes.dtfSecond">
+                    <comp m="formatDate" id="rgScheduledTimes.dtutility1">
+                        <comp m="getText" id="rgScheduledTimes.nextWeek"/>
+                        <value>yyyyMMdd</value>
+                        <value>ddMMyyyyHHmm</value>
+                    </comp>
+                </p>
+                <p m="setSelected" rule="!isCronEmpty" id="rgScheduledTimes.chkCurrentCron">true</p>
+            </lC>
+            <lC type="event" n="pageLoad" id="rgScheduledTimes">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="rgScheduledTimes.btnCalculate">
+                <ref>GET_SCHEDULED_TIMES</ref>
+            </lC>
+            <lC type="event" n="itemStateSelected" id="rgScheduledTimes.chkCurrentCron">
+                <ref>ACTION_CHK_SELECT</ref>
+            </lC>
+            <lC type="event" n="itemStateUnSelected" id="rgScheduledTimes.chkCurrentCron">
+                <ref>ACTION_CHK_DESELECT</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="SELECTED_ROW_NUMBER"/>
+        <var id="SELECTED_ROW_VALUE"/>
+        <var id="NEXT_WEEK"/>
+    </data>
+    <ruleset>
+        <rule sourceMethod="getText" source="comp:rgScheduledTimes.txtCronExpression" target="const:" op="EQ" id="isCronEmpty"/>
+        <rule sourceMethod="getSelectionValue" source="comp:rgScheduledTimes.chkCurrentCron" target="const:1" op="EQ" id="IS_CHK_SELECTED"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

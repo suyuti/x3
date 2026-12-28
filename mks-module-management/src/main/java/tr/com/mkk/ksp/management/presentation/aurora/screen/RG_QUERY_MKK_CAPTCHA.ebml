@@ -1,0 +1,70 @@
+<ebml language="tr" pid="RG_QUERY_MKK_CAPTCHA.ebml" size="200x165" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">200,165</p>
+                    <p name="resizeable">false</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnRefresh">
+                    <style>
+                        <p name="bounds">37,125,90,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Arial,11,1,0,0</p>
+                        <p name="horizontalAlignment">2</p>
+                        <p name="hotKey">S</p>
+                        <p name="text">YENİLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtCaptcha">
+                    <style>
+                        <p name="bounds">22,95,140,25</p>
+                        <p name="font">Dialog,12,1,0,0</p>
+                        <p name="limit">6</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSImage" id="Page.imgCaptcha">
+                    <style>
+                        <p name="bounds">6,24,179,70</p>
+                        <p name="focusable">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.txtMesajFonksiyonu">
+                    <style>
+                        <p name="bounds">3,2,135,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">G&#xfc;venlik kodunu giriniz.</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblSalt">
+                    <style>
+                        <p name="bounds">115,50,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="btnRefresh_ActionPerformed" type="action">
+                <rC s="MKK_CAPTCHA_GENERATOR" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.imgCaptcha" m="getImageData" n="IMAGE_DATA"/>
+                        <p id="Page.lblSalt" m="getText" n="SALT"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page.btnRefresh" n="actionPerformed" type="event">
+                <ref>btnRefresh_ActionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

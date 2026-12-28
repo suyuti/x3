@@ -1,0 +1,74 @@
+#!/bin/sh
+# ------------------------------------------------------------------------------
+# mks.mus5
+#
+# chkconfig: 2345 40 60
+#
+# ------------------------------------------------------------------------------
+# Copyright (c) 2014 Merkezi Kayit Kurulusu A.S.
+# This software is the proprietary information of Merkezi Kayit Kurulusu A.S.
+# All Rights Reserved.
+# ------------------------------------------------------------------------------
+# $Revision: 61530 $
+# $Author: akumlali $
+# $Date: 2014-02-18 14:54:10 +0200 (Sal, 18 Sub 2014) $
+# ------------------------------------------------------------------------------
+# Node'un servis olarak acilmasini, kapatilmasini, yeniden baslatilmasini
+# saglar.
+# 
+# Makina yeniden baslatildiginda node uzerindeki instance'larin otomatik
+# olarak baslatilmasi icin bu dosya /etc/init.d klasorune konmalidir.
+#
+# UYARI: bin altinda duran bu dosya deployment sirasinda ezileceginden, 
+#        dosyada manuel olarak yapilan islemler kaybolacaktir. Dosya
+#        /etc/init.d altina kopyalanmissa, deployment'tan 
+#        etkilenmeyecektir.
+# ------------------------------------------------------------------------------
+
+set -o errexit
+
+APP=mks
+DIR=/mw/mks
+MNGSCRIPT="$DIR"/bin/nodemng.sh
+USER=mw
+
+test -d "$DIR" || {
+	echo "ERROR: $APP not found: $DIR"
+	exit 1
+}
+
+grep ^"$USER": /etc/passwd >/dev/null || {
+	echo "ERROR: System user not found: $USER"
+	exit 2
+}
+
+export PATH="${PATH:+$PATH:}/usr/sbin:/sbin"
+
+case "$1" in
+  start)
+    test -x "$MNGSCRIPT" || exit 0
+    echo "Starting $APP..."
+    su - $USER -c "$MNGSCRIPT bringup-virtualip asenkdm"
+    su - $USER -c "$MNGSCRIPT start-nodemanager"
+    echo "done."
+    ;;
+  stop)
+    test -x "$MNGSCRIPT" || exit 0
+    echo "Stopping $APP..."
+    su - $USER -c "$MNGSCRIPT stop-managed-instances asenkdm"
+    su - $USER -c "$MNGSCRIPT stop-nodemanager"
+    su - $USER -c "$MNGSCRIPT bringdown-virtualip asenkdm"
+    echo "done."
+    ;;
+
+  restart)
+    "$0" stop
+    "$0" start
+    ;;
+
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit 0

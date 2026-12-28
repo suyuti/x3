@@ -1,0 +1,492 @@
+<project name="mks-conf" default="info" basedir="." xmlns:artifact="antlib:org.apache.maven.artifact.ant">
+
+    <!-- Load antcontrib tasks such as trycatch -->
+    <!--<taskdef resource="net/sf/antcontrib/antcontrib.properties"  classpathref="classpath" onerror="report" /> -->
+    <taskdef resource="net/sf/antcontrib/antcontrib.properties" onerror="report" />
+
+    <!--Macro to load MANIFEST.MF entries of given EAR -->
+    <macrodef name="loadmf">
+        <attribute name="ear" />
+        <attribute name="prefix" default="" />
+        <sequential>
+            <loadproperties>
+                <!-- Load the manifest entries -->
+                <zipentry zipfile="@{ear}" name="META-INF/MANIFEST.MF" />
+                <!-- Add the prefix -->
+                <filterchain>
+                    <prefixlines prefix="@{prefix}" />
+                </filterchain>
+            </loadproperties>
+        </sequential>
+    </macrodef>
+
+                        
+    <!-- Generate build time stamp -->
+    <tstamp>
+        <format property="build.time" pattern="dd/MM/yyyy hh:mm aa" />
+    </tstamp>
+
+    <property name="src.dir" value="src/main" />
+
+
+    <!-- =================================================================== 
+         JavaScript Utils                                                    
+       
+         Normally JavaScript is not necessary. But because we want to  
+         use only one configuration file([domain].properties) for  
+         configuration generation, deployment and some domain management
+         operations, we need to parse definitions in [domain].properties
+         file.                                           
+        =================================================================== -->
+    <target name="utils">
+
+      <script language="javascript"> <![CDATA[
+        
+         
+          function onlyUnique(_value, _index, _self) { 
+              return _self.indexOf(_value) === _index;
+          }
+
+          
+          function getValue (_property, _key) {
+
+              var property = project.getProperty(_property);
+              var keyValues = (property + "").split(";");          
+              
+              for (var i = 0; i < keyValues.length; i++) { 
+                  var keyValue = (keyValues[i] + "").split('|');
+                  var key = keyValue[0];
+                  var value = keyValue[1];
+
+                  if (key == _key) {
+                    return value; 
+                  }
+              }
+              
+              return "";
+          }
+
+          
+          function executeTargetOnNodesBase (_target, _nodes) {
+             
+             for (var i = 0; i < _nodes.length; i++) { 
+
+                  var callTask = project.createTask("antcall");                  
+                  callTask.setTarget(_target);
+                  
+                  var param = callTask.createParam();
+                  param.setName("node");
+                  param.setValue(_nodes[i]);
+          
+                  callTask.execute();
+              }          
+
+          }
+
+
+          function getDomains () {
+
+             var domains = [];
+             var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+             var domainNodeInstancesList = (property + "").split(";");
+      
+              for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                  var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                  domains.push(domainNodeInstances[0]);
+              }          
+
+              return domains.filter (onlyUnique);
+          }
+          
+          
+          function getNodes () {
+
+              var nodes = [];
+              var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+              var domainNodeInstancesList = (property + "").split(";");
+       
+               for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                   var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                   nodes.push(domainNodeInstances[1]);
+               }          
+    
+               return nodes.filter (onlyUnique);
+          }
+
+          
+          function createDomainConfigurations () {
+          
+              domains = getDomains ();
+              for (var i = 0; i < domains.length; i++) { 
+
+                  var callTask = project.createTask("antcall");                  
+                  callTask.setTarget("create-domain-conf");
+                  
+                  var param = callTask.createParam();
+                  param.setName("domain");
+                  param.setValue(domains[i]);
+
+                  param = callTask.createParam();
+                  param.setName("TEMPLATE_DOMAIN_VAR.DOMAIN");
+                  param.setValue(domains[i]);
+    
+                  callTask.execute();
+              }
+
+          }
+          
+          function createNodeConfigurations () {
+          
+            executeTargetOnNodesBase ("create-node-conf", getNodes())    
+
+          }
+          
+
+          function createInstanceConfigurations () {
+
+              var property = project.getProperty("TEMPLATE_COMMON_VAR.DOMAIN_NODE_INSTANCES");
+              var domainNodeInstancesList = (property + "").split(";");
+          
+              for (var i = 0; i < domainNodeInstancesList.length; i++) { 
+                  var domainNodeInstances = (domainNodeInstancesList[i] + "").split('|'); 
+                  var domain = domainNodeInstances[0];
+      	
+                  var node = domainNodeInstances[1];
+                  var instanceList = (domainNodeInstances[2] + "").split(",");
+                  for (var j = 0; j < instanceList.length; j++) {
+          
+                      instance = instanceList[j];
+                      if (!(instance == "admin" || instance == "admin_preprod")) {
+                    
+                          var callTask = project.createTask("antcall");
+                          callTask.setTarget("create-instance-conf");
+    
+                          var param = callTask.createParam();
+                          param.setName("domain");
+                          param.setValue(domain);
+                
+                          param = callTask.createParam();
+                          param.setName("node");
+                          param.setValue(node);
+                
+                          param = callTask.createParam();
+                          param.setName("instance");
+                          param.setValue(instance);
+
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.DOMAIN");
+                          param.setValue(domain);
+
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.INSTANCE");
+                          param.setValue(instance);
+                          
+                          
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.LOG4J_ROOT_LOGGER");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.LOG4J_ROOT_LOGGERS", instance));
+
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.LOG4J_GRAYLOG_ADDITIONAL_FIELDS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_ADDITIONAL_FIELDS", instance));      	
+      	
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.CONTROL_SERVICE_ACTIVATION_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.CONTROL_SERVICE_ACTIVATION_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_ADMIN");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_ADMINS", instance));
+      	
+				          param = callTask.createParam();
+				          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_STATUS");
+				          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_TVS_STATUSES", instance));
+				
+				          param = callTask.createParam();
+				          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_ADMIN");
+				          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_BATCH_TVS_ADMINS", instance));      	
+              
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_STATUS");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_STATUSES", instance));
+    
+                          param = callTask.createParam();
+                          param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_ADMIN");
+                          param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_ADMINS", instance));
+      	
+        				  param = callTask.createParam();
+          				  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_STATUS");
+        				  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_CRITICAL_STATUSES", instance));
+
+        				  param = callTask.createParam();
+        				  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_ADMIN");
+        				  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_CRITICAL_ADMINS", instance));
+      	
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_STATUS");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_OI_STATUSES", instance));
+				
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_ADMIN");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_OI_ADMINS", instance));
+      	
+      					  param = callTask.createParam();
+      					  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_STATUS");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TVS_STATUSES", instance));
+				
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_ADMIN");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TVS_ADMINS", instance));
+      	
+      					  param = callTask.createParam();
+      					  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_STATUS");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_EDISTRESS_STATUSES", instance));
+				
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_ADMIN");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_EDISTRESS_ADMINS", instance)); 
+      	
+      					  param = callTask.createParam();
+      	                  param.setName("TEMPLATE_INSTANCE_VAR.HAZELCAST_ADMIN");
+      	                  param.setValue(getValue("TEMPLATE_COMMON_VAR.HAZELCAST_ADMIN", instance));
+      	
+      					  param = callTask.createParam();
+      	      	          param.setName("TEMPLATE_INSTANCE_VAR.HAZELCAST_CLUSTER_GROUP_NAME");
+      	      	          param.setValue(getValue("TEMPLATE_COMMON_VAR.HAZELCAST_CLUSTER_GROUP_NAME", instance));
+
+		                  param = callTask.createParam();
+	                      param.setName("TEMPLATE_INSTANCE_VAR.HAZELCAST_MEMBER_LIST");
+	                      param.setValue(getValue("TEMPLATE_COMMON_VAR.HAZELCAST_MEMBER_LIST", instance));
+      	
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_STATUS");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TURIB_STATUSES", instance));
+				
+						  param = callTask.createParam();
+						  param.setName("TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_ADMIN");
+						  param.setValue(getValue("TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TURIB_ADMINS", instance)); 
+
+                          callTask.execute();
+                      }
+                  }
+              }
+          }
+          
+          
+          function executeTargetOnNodes (_target) {
+             executeTargetOnNodesBase (_target, getNodes())
+          }
+
+          
+          var utilFunction = project.getProperty("util.function");
+          var utilFunctionParam1 = project.getProperty("util.function.param1");
+          var utilFunctionParam2 = project.getProperty("util.function.param2");
+          
+          //echo = project.createTask("echo");
+          //echo.setMessage("utilFunction: " + utilFunction + "\tutilFunctionParam1: " + utilFunctionParam1 + "\tutilFunctionParam2: " + utilFunctionParam2);
+          //echo.perform();
+          
+          var utilFuncResult;
+          if (utilFunctionParam1 == null) {
+             eval (utilFunction + "();");
+          } else if (utilFunctionParam2 == null) {
+             eval (utilFunction + "(\"" + utilFunctionParam1 + "\");");
+          } else {
+             eval (utilFunction + "(\"" + utilFunctionParam1 + "\", \"" + utilFunctionParam2 + "\");");
+          }
+
+      ]]> </script>
+
+    </target>
+
+
+
+
+    <!-- =================================================================== 
+         General Targets  
+         
+                                                           
+        =================================================================== -->
+    <target name="info">
+        <echo>===============================================</echo>
+        <echo>Host: ${this.host}</echo>
+        <echo>OS Name: ${os.name}</echo>
+        <echo>OS Architecture: ${os.arch}</echo>
+        <echo>OS Version: ${os.version}</echo>        
+        <echo>Ant Home: ${ant.home}</echo>
+        <echo>Ant Version: ${ant.version}</echo>
+        <echo>Java Version: ${ant.java.version}</echo>
+        <echo>Environment: ${env}</echo>
+        <echo>MKS version: ${MKS_VERSION}</echo>
+        <echo>MKS configuration version: ${conf.version}</echo>
+        <echo>Build Number: ${env.BUILD_NUMBER}</echo>
+        <echo>Build Time: ${build.time}</echo>
+        <echo>User Home: ${user.home}</echo>
+        <echo>===============================================</echo>
+    </target>
+
+    
+    
+    <target name="clean">
+        <delete dir="${dest.dir}" failonerror="false" />
+        <mkdir dir="${dest.dir}" />
+    </target>
+    
+
+    <!-- =================================================================== 
+         Configuration Generation                                                    
+
+
+        =================================================================== -->
+    <!-- Domain, node ve instance bazinda degisiklik gostermeyen konfigurasyon -->
+    <target name="create-environment-common-conf">
+    
+        <!-- Copies non-template files -->
+        <copy toDir="${dest.dir}" overwrite="true">
+            <fileset dir="${src.dir}">
+                <exclude name="**/domain-specific/**" />
+                <exclude name="**/node-specific/**" />
+                <exclude name="**/instance-specific/**" />
+                <exclude name="**/*.template" />
+            </fileset>
+        </copy>
+    	
+    	 <!-- Copies non-template libs -->
+        <copy toDir="${dest.dir}/mw/mks/conf/mkk/ADS/AS/lib" overwrite="true">
+            <fileset dir="target/libs"></fileset>
+        </copy>
+
+        <!-- Generates actual files from templates -->
+        <copy toDir="${dest.dir}" overwrite="true">
+            
+            <fileset dir="${src.dir}">
+                <exclude name="**/domain-specific/**" />
+                <exclude name="**/node-specific/**" />
+                <exclude name="**/instance-specific/**" />
+                <include name="**/*.template" />
+            </fileset>
+            
+            <!-- Removes extension(.template) from file name -->
+            <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+            
+            <!-- Replaces tokens -->
+            <filterset>
+                <filtersfile file="properties/${env}.properties" />
+            </filterset>
+        </copy>
+        
+    </target>
+    
+
+    <target name="create-domain-conf">
+        
+        <copy toDir="${dest.dir}/mw/mks/conf" overwrite="true">
+
+            <fileset dir="${src.dir}/mw/mks/conf/domain-specific" />
+                
+            <!-- Removes extension(.template) from file name -->
+            <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+
+            <!-- Replaces tokens -->
+            <filterset>
+                <filtersfile file="properties/${env}.properties" />
+                <filter token="TEMPLATE_DOMAIN_VAR.XYZ" value="${TEMPLATE_DOMAIN_VAR.XYZ}" />
+            </filterset>
+                
+        </copy>
+
+    </target>    
+ 
+    
+    <target name="create-instance-conf">
+        
+        <!-- Generates actual files from templates -->
+        <copy toDir="${dest.dir}/mw/mks/conf/instances/${instance}" overwrite="true">
+
+            <fileset dir="${src.dir}/mw/mks/conf/instances/instance-specific" />
+
+            <!-- Removes extension(.template) from file name -->
+            <mapper type="regexp" from="^(.*)\.(.*)$$" to="\1" />
+
+            <!-- Replaces tokens -->
+            <filterset>
+                <filtersfile file="properties/${env}.properties" />
+                <filter token="TEMPLATE_INSTANCE_VAR.DOMAIN" value="${TEMPLATE_INSTANCE_VAR.DOMAIN}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.INSTANCE" value="${TEMPLATE_INSTANCE_VAR.INSTANCE}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.LOG4J_ROOT_LOGGER" value="${TEMPLATE_INSTANCE_VAR.LOG4J_ROOT_LOGGER}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.CONTROL_SERVICE_ACTIVATION_STATUS" value="${TEMPLATE_INSTANCE_VAR.CONTROL_SERVICE_ACTIVATION_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_ADMIN}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_ADMIN}" />            	
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_ADMIN}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_ADMIN}" />            	
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_ADMIN}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_STATUS}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_ADMIN}" />
+            	<filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_STATUS}" />
+            	<filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_ADMIN" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_ADMIN}" />            	                	            	            	
+            	<filter token="TEMPLATE_INSTANCE_VAR.HAZELCAST_ADMIN" value="${TEMPLATE_INSTANCE_VAR.HAZELCAST_ADMIN}" />
+            	<filter token="TEMPLATE_INSTANCE_VAR.HAZELCAST_CLUSTER_GROUP_NAME" value="${TEMPLATE_INSTANCE_VAR.HAZELCAST_CLUSTER_GROUP_NAME}" />            	
+            	<filter token="TEMPLATE_INSTANCE_VAR.HAZELCAST_MEMBER_LIST" value="${TEMPLATE_INSTANCE_VAR.HAZELCAST_MEMBER_LIST}" />
+                <filter token="TEMPLATE_INSTANCE_VAR.LOG4J_GRAYLOG_ADDITIONAL_FIELDS" value="${TEMPLATE_INSTANCE_VAR.LOG4J_GRAYLOG_ADDITIONAL_FIELDS}" /> 
+            	<filter token="TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_STATUS" value="${TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_STATUS}" />
+            </filterset>
+            
+        </copy>
+
+    </target>    
+
+    
+    <target name="create-node-conf">
+       
+        <copy toDir="${dest.dir}/mw/mks/conf/mkk/ADS/AS/CLASSPATH/configuration/${node}" overwrite="true" failonerror="false">
+          <fileset dir="${src.dir}/mw/mks/conf/mkk/ADS/AS/CLASSPATH/configuration/node-specific/${TEMPLATE_COMMON_VAR.MKS_DOMAIN}/${node}" />
+        </copy>
+
+    </target>    
+  
+    
+    <target name="generate-config-for-all-environments">
+      <foreach target="generate-config" param="env-file">
+        <fileset dir="properties" casesensitive="yes">
+          <include name="**/*.properties"/>
+        </fileset>
+      </foreach>
+    </target>
+              
+    
+    <target name="generate-config">
+        
+        <property file="${env-file}" />
+        <basename property="env" file="${env-file}" suffix=".properties"/>
+        <property name="dest.dir" value="target/classes/${TEMPLATE_COMMON_VAR.MKS_DOMAIN}" />
+
+        <antcall target="clean" />
+        <antcall target="create-environment-common-conf" />
+
+        <!-- Domain configuration -->
+        <!--
+        <var name="util.function" value="createDomainConfigurations" />
+        <antcall target="utils" />
+        -->
+        
+        <!-- Node configuration -->
+        <var name="util.function" value="createNodeConfigurations" />
+        <antcall target="utils" />
+        
+        <!-- Instance configuration -->
+        <var name="util.function" value="createInstanceConfigurations" />
+        <antcall target="utils" />
+
+    </target>
+
+
+</project>

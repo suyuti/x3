@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa 
+	ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema
+	targetNamespace="http://ksp.mkk.com.tr/common/message/v0_005"
+	xmlns="http://ksp.mkk.com.tr/common/message/v0_005"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:element name="Commons">
+		<xs:annotation>
+			<xs:documentation> Comment describing your root element
+			</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:simpleType name="AccountNumber">
+		<xs:annotation>
+			<xs:documentation> MKK yatırımcı hesap numarası</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="16"/>
+			<xs:pattern value="[A-Z0-9]{1}([A-Z0-9]*)"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AccountPassword">
+		<xs:annotation>
+			<xs:documentation> Hesap Alo MKK Şifresi </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+			<xs:pattern value="[0-9]{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AmountType">
+		<xs:annotation>
+			<xs:documentation> Transfer edilecek unit tanımlamada kullanılacak...</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:decimal">
+			<xs:fractionDigits value="3" fixed="false"/>
+			<xs:totalDigits value="23" fixed="false"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CRIRegisterNumber">
+		<xs:annotation>
+			<xs:documentation> MKK Sicil No</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="8"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DateType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]{8}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EMailType">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvestorBlockageClass">
+		<xs:annotation>
+			<xs:documentation> Blokaj Türü: 1/2/3/4/5</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[1-5]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvestorBlockageType">
+		<xs:annotation>
+			<xs:documentation> Blokaj Tipi: Zorunlu (Blokaj Koyma / Çözme)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[P|L]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InvestorIdentityNumber">
+		<xs:annotation>
+			<xs:documentation> Yatırımcı Kimlik Numarası (MERNIS)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="11"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ISIN">
+		<xs:annotation>
+			<xs:documentation> Kıymetin ISIN kodu: Menkul kıymetin ISIN kodu { Örnek : TRAABANA92H8 } (ISIN=International Securities Identification number)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z0-9]{12}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MemberCode">
+		<xs:annotation>
+			<xs:documentation> Üye kodu, Aracı kurum kodu</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="3"/>
+			<xs:maxLength value="8"/>
+			<xs:pattern value="[A-Z0-9]{3}([A-Z0-9])*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessageId">
+		<xs:annotation>
+			<xs:documentation> MKK tarafından verilen mesaj ıd</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:decimal">
+			<xs:totalDigits value="22"/>
+			<xs:fractionDigits value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MessagePurposeCode">
+		<xs:annotation>
+			<xs:documentation> Mesajın Amacı</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1" fixed="false"/>
+			<xs:maxLength value="50" fixed="false"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MICCode">
+		<xs:annotation>
+			<xs:documentation> MIC=”Market Identifier Code”</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[A-Z]{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RegistryNoPassword">
+		<xs:annotation>
+			<xs:documentation>Sicil şifresi</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="6"/>
+			<xs:pattern value="[0-9]{6}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SecurityType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="SecurityAdditionalDefinitionCode">
+		<xs:annotation>
+			<xs:documentation> Kıymetin ek tanım kodu</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="9"/>
+			<xs:pattern value="[A-Z0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SubAccountCode">
+		<xs:annotation>
+			<xs:documentation> Alt hesap kodu</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="4"/>
+			<xs:pattern value="[A-Z]{4}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TakasbankRegisterNumber">
+		<xs:annotation>
+			<xs:documentation> Takasbank Sicil Numarası</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="8"/>
+			<xs:pattern value="[0-9]*"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransactionTypeCode">
+		<xs:annotation>
+			<xs:documentation>İşlem tip kodu. (Alım satım, şartlı virman, vb.)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="O[0-9]{1}[1-9]{1}"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="YesNo">
+		<xs:annotation>
+			<xs:documentation> Yes No seçimi için kullanılıyor</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[Y|N]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="YesNoUnknown">
+		<xs:annotation>
+			<xs:documentation> Evet, Hayır, Bilinmiyor seçeneği için.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[Y|N|U]"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

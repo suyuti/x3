@@ -1,0 +1,170 @@
+<ebml language="tr" pid="TM104.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM104 Dayanak Varlık Tanımlama G&#xfc;ncelleme Silme GİRİŞ</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                        <p name="tabOrder">14</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEmtiaKodu">
+                    <style>
+                        <p name="bounds">95,105,130,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dayanak Varlık Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEmtiaDesc">
+                    <style>
+                        <p name="bounds">95,143,150,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dayanak Varlık A&#xe7;ıklaması</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppEmtia">
+                    <style>
+                        <p name="bounds">250,105,185,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">20</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_EMTIA</p>
+                        <p name="inputs">Page.ppEmtia~Page.ppEmtia.Page.EMTIA_CODE$</p>
+                        <p name="outputs">Page.ppEmtia.Page.DefaultTable.EMTIA_CODE~Page.ppEmtia$Page.ppEmtia.Page.DefaultTable.EMTIA_DESC~Page.txtEmtiaAciklama$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtEmtiaAciklama">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">250,140,325,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">50</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Clear" type="action">
+                <p id="Page.ppEmtia" m="setText"/>
+                <p id="Page.txtEmtiaAciklama" m="setText"/>
+                <ref>Page_Load</ref>
+            </lC>
+            <lC ref="Delete" type="action">
+                <var id="PROCESS">GS</var>
+                <rC s="MKK_TM104_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.ppEmtia" m="getText" n="EMTIA"/>
+                        <p id="Page.txtEmtiaAciklama" m="getText" n="EMTIA_DESC"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                        <var id="OBJID" n="OBJID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Clear</ref>
+            </lC>
+            <lC ref="Emtia_Action" type="action">
+                <p id="Page.txtEmtiaAciklama" m="setReadOnly">false</p>
+                <rC s="MKK_TM104_GET_EMTIA" status="0">
+                    <inputs>
+                        <p id="Page.ppEmtia" m="getText" n="EMTIA"/>
+                        <p id="Page.txtEmtiaAciklama" m="getText" n="EMTIA_DESC"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HAS_RECORD" n="HAS_RECORD"/>
+                        <var id="OBJID" n="OBJID"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled" rule="!HAS_EMTIA_RECORD">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled" rule="HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled" rule="!HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled" rule="HAS_EMTIA_RECORD">true</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled" rule="!HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled" rule="HAS_EMTIA_RECORD">true</p>
+                <p id="Page.txtEmtiaAciklama" m="setText" rule="!HAS_EMTIA_RECORD"/>
+            </lC>
+            <lC ref="New" type="action">
+                <var id="PROCESS">GR</var>
+                <rC s="MKK_TM104_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.ppEmtia" m="getText" n="EMTIA"/>
+                        <p id="Page.txtEmtiaAciklama" m="getText" n="EMTIA_DESC"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                        <var id="OBJID" n="OBJID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Clear</ref>
+            </lC>
+            <lC ref="Page_Load" type="action">
+                <p id="Page.txtEmtiaAciklama" m="setReadOnly">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled" rule="!HAS_EMTIA_RECORD">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled" rule="HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled" rule="!HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled" rule="HAS_EMTIA_RECORD">true</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled" rule="!HAS_EMTIA_RECORD">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled" rule="HAS_EMTIA_RECORD">true</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC ref="Update" type="action">
+                <var id="PROCESS">GN</var>
+                <rC s="MKK_TM104_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.ppEmtia" m="getText" n="EMTIA"/>
+                        <p id="Page.txtEmtiaAciklama" m="getText" n="EMTIA_DESC"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                        <var id="OBJID" n="OBJID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Clear</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_Load</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>New</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>Update</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>Delete</ref>
+            </lC>
+            <lC id="Page.ppEmtia" n="actionPerformed" type="event">
+                <ref>Emtia_Action</ref>
+            </lC>
+            <lC id="Page.ppEmtia" n="onShowPopup" type="event">
+                <ref>Emtia_Action</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>Clear</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="HAS_RECORD">0</var>
+        <var id="OBJID"/>
+        <var id="PROCESS"/>
+    </data>
+    <ruleset>
+        <rule id="HAS_EMTIA_RECORD" op="EQ" source="var:HAS_RECORD" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

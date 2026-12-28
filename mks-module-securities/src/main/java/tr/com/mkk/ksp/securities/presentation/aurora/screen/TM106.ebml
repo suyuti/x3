@@ -1,0 +1,205 @@
+<ebml language="tr" pid="TM106.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM106 Dayanak Varlık Tanımlama G&#xfc;ncelleme Silme ONAY İPTAL</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.JCSButtonGroup45914">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,30,1000,60</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.JCSButtonGroup45914.rdTanimlamaGiris">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">45,20,145,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Tanimlama Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.JCSButtonGroup45914.rdGuncellemeGiris">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">340,20,195,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">G&#xfc;ncelleme Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.JCSButtonGroup45914.rdSilmeGiris">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">625,20,160,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Silme Giriş</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.JCSTable11970">
+                    <style>
+                        <p name="bounds">5,120,980,515</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EMTIA" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Dayanak Varlık Kodu" type="TEXT_ADAPTER" visible="true" width="420">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EMTIA_DESC" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Dayanak Varlık A&#xe7;ıklaması" type="TEXT_ADAPTER" visible="true" width="490">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Approve" type="action">
+                <var id="PROCESS">ON</var>
+                <rC s="MKK_TM106_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.JCSTable11970" m="getName" n="TABLE"/>
+                        <var id="SELECTION" n="SELECTION"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Clear</ref>
+            </lC>
+            <lC ref="Cancel" type="action">
+                <var id="PROCESS">IP</var>
+                <rC s="MKK_TM106_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.JCSTable11970" m="getName" n="TABLE"/>
+                        <var id="SELECTION" n="SELECTION"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>Clear</ref>
+            </lC>
+            <lC ref="Clear" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>Page_Load</ref>
+            </lC>
+            <lC ref="GN_Seleceted" type="action">
+                <var id="SELECTION">GN</var>
+                <rC s="MKK_TM106_GET_EMTIA_LIST" status="0">
+                    <inputs>
+                        <var id="SELECTION" n="SELECTION"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.JCSTable11970" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GR_selected" type="action">
+                <var id="SELECTION">GR</var>
+                <rC s="MKK_TM106_GET_EMTIA_LIST" status="0">
+                    <inputs>
+                        <var id="SELECTION" n="SELECTION"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.JCSTable11970" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page_Load" type="action">
+                <p id="Page.JCSButtonGroup45914.rdTanimlamaGiris" m="setSelected">true</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <var id="SELECTION">GR</var>
+                <ref>GR_selected</ref>
+            </lC>
+            <lC ref="SG_Selected" type="action">
+                <var id="SELECTION">SG</var>
+                <rC s="MKK_TM106_GET_EMTIA_LIST" status="0">
+                    <inputs>
+                        <var id="SELECTION" n="SELECTION"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.JCSTable11970" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_Load</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>Clear</ref>
+            </lC>
+            <lC id="Page.JCSButtonGroup45914.rdTanimlamaGiris" n="actionPerformed" type="event">
+                <ref>GR_selected</ref>
+            </lC>
+            <lC id="Page.JCSButtonGroup45914.rdGuncellemeGiris" n="actionPerformed" type="event">
+                <ref>GN_Seleceted</ref>
+            </lC>
+            <lC id="Page.JCSButtonGroup45914.rdSilmeGiris" n="actionPerformed" type="event">
+                <ref>SG_Selected</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>Approve</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>Cancel</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="SELECTION"/>
+        <var id="PROCESS"/>
+    </data>
+    <ruleset>
+        <rule id="GR_SELECTED" op="EQ" source="comp:Page.JCSButtonGroup45914.rdTanimlamaGiris" sourceMethod="getSelectionValue" target="const:true"/>
+        <rule id="GN_SELECTED" op="EQ" source="comp:Page.JCSButtonGroup45914.rdGuncellemeGiris" sourceMethod="getSelectionValue" target="const:true"/>
+        <rule id="SG_SELECTED" op="EQ" source="comp:Page.JCSButtonGroup45914.rdSilmeGiris" sourceMethod="getSelectionValue" target="const:true"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

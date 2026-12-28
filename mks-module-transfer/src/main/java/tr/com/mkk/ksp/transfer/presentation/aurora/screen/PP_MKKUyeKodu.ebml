@@ -1,0 +1,90 @@
+<ebml v="@VERSION@" pid="PP_MKKUyeKodu.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">1</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="popup">false</p>
+                    <p name="title">ÜYE SORGULAMA</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,180,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">5,210,391,280</p>
+                        <p name="editable">false</p>
+                        <p name="titleLineCount">1</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="UYE_KODU" width="109" editable="true" visible="true" order="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ÜYE KODU">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="UYE_ADI" width="224" editable="false" visible="true" order="1" foreground="0,0,0" type="TEXT_ADAPTER" title="ÜYE ADI">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.UYE_KODU">
+                    <style>
+                        <p name="bounds">110,40,180,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">20,40,89,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">UYE KODU</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.UYE_ADI">
+                    <style>
+                        <p name="bounds">110,80,273,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeAdi">
+                    <style>
+                        <p name="bounds">20,80,89,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ÜYE ADI</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.DefaultTable_mouseDoubleClicked">
+                <p m="setText" id="Page.UYE_KODU">
+                    <table col="UYE_KODU" id="Page.DefaultTable"/>
+                </p>
+                <p m="setText" id="Page.UYE_ADI">
+                    <table col="UYE_ADI" id="Page.DefaultTable"/>
+                </p>
+            </lC>
+            <lC type="event" n="mouseDoubleClicked" id="Page.DefaultTable">
+                <ref>Page.DefaultTable_mouseDoubleClicked</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

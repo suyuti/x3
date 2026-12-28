@@ -1,0 +1,295 @@
+<ebml v="@VERSION@" pid="PP_ELUS_ISIN_US16.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">ELUS ISIN Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">275,210,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,275,391,191</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="LD_KODU" width="121" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="LD Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="SUBE" width="121" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Şube">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN_KODU" width="121" editable="false" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN_ADI" width="226" editable="false" menuVisible="true" visible="true" order="3" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN A&#xe7;ıklama">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="URUN_CINSI" width="121" editable="false" menuVisible="true" visible="true" order="4" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;r&#xfc;n Cinsi">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="URUN_SINIFI" width="121" editable="false" menuVisible="true" visible="true" order="5" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;r&#xfc;n Sınıfı">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="URUN_GRUBU" width="121" editable="false" menuVisible="true" visible="true" order="6" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;r&#xfc;n Grubu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="URUN_ALT_GRUBU" width="121" editable="false" menuVisible="true" visible="true" order="7" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;r&#xfc;n Alt Grubu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="KIYMET_SINIFI" width="75" editable="true" menuVisible="true" visible="false" order="8" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Col 8">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="KIYMET_TIPI" width="75" editable="true" menuVisible="true" visible="false" order="9" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Col 9">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblisinkodu">
+                    <style>
+                        <p name="bounds">10,5,69,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.ISIN_KODU">
+                    <style>
+                        <p name="bounds">90,5,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">12</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblldkodu">
+                    <style>
+                        <p name="bounds">10,35,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">LD Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtLdKodu">
+                    <style>
+                        <p name="bounds">90,35,140,25</p>
+                        <p name="editable">false</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">275,240,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblKıymetT&#xfc;r&#xfc;">
+                    <style>
+                        <p name="bounds">10,250,80,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Kıymet T&#xfc;r&#xfc;</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.SEC_TYPE">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">90,245,140,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="showText">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.MBR_ID">
+                    <style>
+                        <p name="bounds">270,40,110,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.txtSecClassControlParam">
+                    <style>
+                        <p name="bounds">275,105,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.txtSecClasses">
+                    <style>
+                        <p name="bounds">265,50,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblKıymetSinifi">
+                    <style>
+                        <p name="bounds">10,215,80,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Kıymet Sınıfı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblsubekodu">
+                    <style>
+                        <p name="bounds">10,65,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Şube Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblurunGrubu">
+                    <style>
+                        <p name="bounds">10,155,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;r&#xfc;n Grubu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUrunGrubu">
+                    <style>
+                        <p name="bounds">90,155,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbluruncinsi">
+                    <style>
+                        <p name="bounds">10,95,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;r&#xfc;n Cinsi</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUrunCinsi">
+                    <style>
+                        <p name="bounds">90,95,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUrunSinifi">
+                    <style>
+                        <p name="bounds">10,125,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;r&#xfc;n Sınıfı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUrunSinifi">
+                    <style>
+                        <p name="bounds">90,125,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblurunAltGrubu">
+                    <style>
+                        <p name="bounds">10,185,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;r. Alt Grubu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txturunaltgrubu">
+                    <style>
+                        <p name="bounds">90,185,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.SEC_CLASS">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">90,215,140,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="showText">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtSubeKodu">
+                    <style>
+                        <p name="bounds">90,65,140,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="comment">Şube Kodu girilmeden ISIN se&#xe7;ilemez</p>
+                        <p name="editable">false</p>
+                        <p name="minCharCount">0</p>
+                        <p name="mustEnter">true</p>
+                        <p name="popup">PP_EC_BRANCHES</p>
+                        <p name="readOnly">true</p>
+                        <p name="inputs">Page.txtSubeKodu~Page.txtSubeKodu.Page.txtBranchCode$Page.txtLdKodu~Page.txtSubeKodu.Page.ppLDUye$</p>
+                        <p name="outputs">Page.txtSubeKodu.Page.DefaultTable.BRANCH_CODE~Page.txtSubeKodu$</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnclean_actionPerformed">
+                <p m="clear" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="action" ref="Page_Load">
+                <rC status="0" s="MKK_ELUS_FILL_SEC_CLASSES_COMBO">
+                    <inputs/>
+                    <outputs>
+                        <p m="getSelectedText" n="LIST" id="Page.SEC_CLASS"/>
+                    </outputs>
+                </rC>
+                <rC status="0" s="MKK_ELUS_FILL_SEC_TYPES_COMBO">
+                    <inputs/>
+                    <outputs>
+                        <p m="getSelectedText" n="LIST" id="Page.SEC_TYPE"/>
+                    </outputs>
+                </rC>
+                <rC status="0" s="MKK_ELUS_IS_MBR_ELUS">
+                    <inputs>
+                        <var n="MBR_ID" id="$organization"/>
+                    </inputs>
+                    <outputs>
+                        <var n="ELUS" id="VAR_ELUS"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnclean">
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>Page_Load</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_ELUS"/>
+    </data>
+    <ruleset>
+        <rule source="var:VAR_ELUS" target="const:Y" op="EQ" id="ELUS_YES"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

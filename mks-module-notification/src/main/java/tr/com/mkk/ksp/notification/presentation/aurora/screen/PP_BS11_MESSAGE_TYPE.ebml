@@ -1,0 +1,101 @@
+<ebml v="@VERSION@" pid="PP_MESSAGE_TYPE.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Mesaj Kodu Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,125,391,355</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="OID" width="15" editable="true" menuVisible="true" visible="false" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OBJID">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="CODE" width="92" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Mesaj Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DESC" width="254" editable="true" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Mesaj Kodu A&#xe7;ıklama">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMesajTipi">
+                    <style>
+                        <p name="bounds">5,15,68,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Mesaj Tipi</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblAciklama">
+                    <style>
+                        <p name="bounds">5,45,64,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">A&#xe7;ıklama</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtMesajTipi">
+                    <style>
+                        <p name="bounds">75,15,65,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtAciklama">
+                    <style>
+                        <p name="bounds">75,45,273,25</p>
+                        <p name="exceptions">_</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.temizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">165,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Temizle">
+                <p m="setText" id="Page.txtMesajTipi"/>
+                <p m="setText" id="Page.txtAciklama"/>
+                <p m="cleanup" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.temizle">
+                <ref>Temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

@@ -1,0 +1,95 @@
+<ebml language="tr" pid="RG_TERTIP_IHRAC_LIMITS.ebml" size="560x300" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">240,240,240</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">560,300</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Tertip İhra&#xe7; Limitleri</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.JCSSubLimit">
+                    <style>
+                        <p name="bounds">4,1,545,287</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="minimumRowCount">30</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="REFERENCE" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Tertip İhra&#xe7; Limit Referansı" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_LIMIT_PCS" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Tertip İhra&#xe7; Limiti" type="CURRENCY_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PARENT_LIMIT" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Bağlı Olduğu &#xdc;st Limit" type="POPUP_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">true</p>
+                                        <p name="closable">true</p>
+                                        <p name="dontBindWithButton">false</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="minCharCount">0</p>
+                                        <p name="inputs"/>
+                                        <p name="outputs"/>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJID" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="LOAD" type="action">
+                <rC s="MKK_TM98_LIST_ISSUE_LIMIT_ENTRIES" status="0">
+                    <inputs>
+                        <var id="OBJID" n="OBJID"/>
+                        <var id="$today" n="SHOW_SUB_LIMITS"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.JCSSubLimit" m="getName" n="SUB_LIMITS"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="OBJID"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

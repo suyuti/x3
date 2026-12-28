@@ -1,0 +1,111 @@
+<ebml language="tr" pid="MernisQueue.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Mernis Bekleyen Kimlik Sayıları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlKmlk">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,10,1000,656</p>
+                        <p name="title">Mernis Bekleyen Kimlik Sayıları</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlKmlk.tblMernis">
+                        <style>
+                            <p name="bounds">75,50,226,560</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MBR_ID" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MERNIS_TOTAL" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Kimlik Sayısı" type="TEXT_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="cleanUp" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>onLoad</ref>
+            </lC>
+            <lC ref="getMernisWaiting" type="action">
+                <rC s="ACCOUNT_MERNIS_WAITING" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlKmlk.tblMernis" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="onLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setText">Sorgula</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>onLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>cleanUp</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>getMernisWaiting</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_VALID_REQUEST">FALSE</var>
+        <var id="VAR_TRUE">TRUE</var>
+        <var id="VAR_FALSE">FALSE</var>
+    </data>
+    <ruleset>
+        <message id="MSG_TAX_NO_AND_MERNIS_NULL" messageType="ERROR" title="HATA" type="OK">Vergi No veya Mernis alanlarından birini girmek zorunludur.</message>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

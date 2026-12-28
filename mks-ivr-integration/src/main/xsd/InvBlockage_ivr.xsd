@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/invblokage/message/webservice/v0_001" xmlns="http://ksp.mkk.com.tr/invblokage/message/webservice/v0_001" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="InvBlokage">
+		<xs:annotation>
+			<xs:documentation>Yatırımcının blokaj işlemleri için kullanılır</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="PutOrCancelBlockage">
+								<xs:annotation>
+									<xs:documentation>YB10 Anlık Blokaj Koyma ve Çözme
+
+FUNCTION : GİRİŞ -->SIM_INV_BLOCKAGE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="InvsRegNo" type="cm:CRIRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Sicil Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvsAccNo" type="cm:AccountNumber" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Hesap Numarası: Blokaj Türü 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageClass" type="cm:InvestorBlockageClass">
+											<xs:annotation>
+												<xs:documentation>Blokaj Türü 1:Tüm üye tüm hesap tüm kıymet, 2:Tüm üye tüm hesap tek kıymet, 3:Tek üye tüm hesap tüm kıymet, 4:Tek üye tüm hesap tek kıymet, 5:Tek üye tek hesap tek kıymet</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageType" type="cm:InvestorBlockageType">
+											<xs:annotation>
+												<xs:documentation>Blokaj Tiipi P:Blokaj Koyma, L:Blokaj Çözme</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InstCode" type="cm:MemberCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kurum Kodu, Blokaj türü 3,4,5 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2,4,5 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2,4,5 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2,4,5 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Amount" type="cm:AmountType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj adedi: Blokaj türü 5 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityType" type="cm:SecurityType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kıymet Türü, Blokaj türü 3 için zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="PutAutoBlockage">
+								<xs:annotation>
+									<xs:documentation>YB22 Otomatik Blokaj Talimatının Alınması
+
+FUNCTION : GİRİŞ --> OTO_BLOCKAGE_INSTRUCTION</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="InvsRegNo" type="cm:CRIRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Sicil Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageClass" type="cm:InvestorBlockageClass">
+											<xs:annotation>
+												<xs:documentation>Blokaj Türü 1:Tüm üye tüm hesap tüm kıymet, 2:Tüm üye tüm hesap tek kıymet, 3:Tek üye tüm hesap tüm kıymet, 4:Tek üye tüm hesap tek kıymet, 5:Tek üye tek hesap tek kıymet</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageType" type="cm:InvestorBlockageType">
+											<xs:annotation>
+												<xs:documentation>Blokaj Tipi P:Blokaj Koyma, L:Blokaj Çözme</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InstCode" type="cm:MemberCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kurum Kodu: Blokaj türü 3,4,5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="InvsAccNo" type="cm:AccountNumber" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Hesap Numarası : Blokaj türü 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2, 4, 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2, 4, 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj türü 2,4,5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Amount" type="cm:AmountType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Adet: Blokaj türü 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageStartDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Blokaj Başlangıç Tarihi: Blokaj türü 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageEndDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Blokaj Bitiş Tarihi : Blokaj türü 5 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityType" type="cm:SecurityType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Kıymet Türü: Blokaj türü 3 ise zorunlu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CancelAutoBlockage">
+								<xs:annotation>
+									<xs:documentation>YB26 Otomatik Blokaj Talimatı İptali
+
+FUNCTION : İPTAL -->CANCEL_OTO_BLOCKAGE_INSTRUCTION</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RelatedMsgId" type="cm:MessageId">
+											<xs:annotation>
+												<xs:documentation>İptal edilmek istenen otomatik blokaj talimatı mesaj IDsi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ListAutoBlockageOrders">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının otomatik blokaj talimatlarını listeler</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="InvsRegNo" type="cm:CRIRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcı Sicil Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="BlockageType" type="cm:InvestorBlockageType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Blokaj Tiipi P:Blokaj Koyma, L:Blokaj Çözme</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

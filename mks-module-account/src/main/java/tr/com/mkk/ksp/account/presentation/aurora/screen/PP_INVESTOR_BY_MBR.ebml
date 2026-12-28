@@ -1,0 +1,141 @@
+<ebml language="tr" pid="PP_INVESTOR_BY_MBR.ebml" size="270x500" techVersion="3.0.0" type="1" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">270,500</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">&#xdc;ye Bazında Sicil No</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="bounds">135,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">45,130,173,314</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REGISTRY_NO" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Mkk Sicil No" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REG_NO_OID" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="REG_NO_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMbrId">
+                    <style>
+                        <p name="bounds">37,25,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="bounds">20,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.REG_NO">
+                    <style>
+                        <p name="bounds">115,55,130,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">8</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblRegNo">
+                    <style>
+                        <p name="bounds">37,55,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sicil No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.MBR_ID">
+                    <style>
+                        <p name="bounds">115,26,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">8</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="inputs">Page.MBR_ID~Page.MBR_ID.Page.txtMemberId$</p>
+                        <p name="outputs"/>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="clean" type="action">
+                <p id="Page.MBR_ID" m="setText" rule="IS_MKK"/>
+                <p id="Page.REG_NO" m="setText"/>
+            </lC>
+            <lC ref="errorMessage" rule="EMPTY_ALL_FIELDS_MESSAGE" type="action"/>
+            <lC ref="listAction" type="action">
+                <ref rule="IS_EMPTY_MBR_ID">errorMessage</ref>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.MBR_ID" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.MBR_ID" m="setEditable" rule="!IS_MKK">false</p>
+                <p id="Page.MBR_ID" m="setReadOnly" rule="!IS_MKK">true</p>
+                <p id="Page.MBR_ID" m="setEditable" rule="IS_MKK">true</p>
+                <p id="Page.MBR_ID" m="setReadOnly" rule="IS_MKK">false</p>
+            </lC>
+            <lC id="Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clean</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.DefaultButton" n="actionPerformed" type="event">
+                <ref>listAction</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="MEMBER"/>
+    </data>
+    <ruleset>
+        <message id="EMPTY_ALL_FIELDS_MESSAGE" messageType="WARNING" title="" type="OK">&#xdc;ye Kodu alanı doldurulmalıdır.</message>
+        <rule id="IS_EMPTY_MBR_ID" op="EQ" source="comp:Page.MBR_ID" sourceMethod="getBackground" target="const:"/>
+        <rule id="IS_EMPTY_REG_NO" op="EQ" source="comp:Page.REG_NO" sourceMethod="getText" target="const:"/>
+        <rule id="IS_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+        <rule id="IS_EMPTY_ALL"> IS_EMPTY_MBR_ID AND IS_EMPTY_REG_NO </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

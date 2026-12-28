@@ -1,0 +1,663 @@
+<ebml language="tr" pid="OR16_DETAY.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">OR16 Bekleyen Talimat Listesinin Bakımı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain">
+                    <style>
+                        <p name="bounds">5,10,1000,700</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblDegisecekTalimat">
+                        <style>
+                            <p name="bounds">34,20,128,25</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="text">Değişecek Talimat No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlMain.txtTalimatKoduSorgu">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bigger">true</p>
+                            <p name="bounds">165,20,125,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="editable">false</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="limit">12</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_MKK_OR16</p>
+                            <p name="inputs">Page.pnlMain.txtTalimatSeqNo~Page.pnlMain.txtTalimatKoduSorgu.Page.MKK_OR_TALIMAT_SEQ$Page.pnlMain.txtTalimatKoduSorgu~Page.pnlMain.txtTalimatKoduSorgu.Page.MKK_OR_TALIMAT_ID$</p>
+                            <p name="outputs">Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_KODU~talimatKodu$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_ACIKLAMA~talimatInformation$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_BASLANGIC~talimatBaslangic$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_BITIS~talimatBitis$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_ISIN~isinKodu$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_MIC~micKodu$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_EK~ekTanimKodu$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_OID~talimatOid$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_FROM_MEMBER~fromMember$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_TO_MEMBER~toMember$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OT_TALIMAT_FROM_ACCOUNT~fromAccount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OT_TALIMAT_TO_ACCOUNT~toAccount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OT_TALIMAT_FROM_SUBACCOUNT~fromSubAccount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OT_TALIMAT_TO_SUBACCOUNT~toSubAccount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_TOPLAM~totalAmount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_KALAN~remainingAmount$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_SEQ_NO~seqNo$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_ID~Page.pnlMain.txtTalimatKoduSorgu$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_ONCELIK~Page.pnlMain.pnlTalimat.txtOncelik$Page.pnlMain.txtTalimatKoduSorgu.Page.DefaultTable.MKK_OR_TALIMAT_STATUS~Page.pnlMain.pnlTalimat.cmbTalimatDurumu$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlTalimat">
+                        <style>
+                            <p name="bounds">35,50,476,595</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="title"> Talimat Bilgileri </p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblAliciHesapHavuz">
+                            <style>
+                                <p name="bounds">20,405,91,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Hesap / Havuz</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblAliciAltHesap">
+                            <style>
+                                <p name="bounds">47,435,64,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Alt Hesap</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblGonderenHesapHavuz">
+                            <style>
+                                <p name="bounds">22,285,84,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Hesap / Havuz</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblGonderenAltHesap">
+                            <style>
+                                <p name="bounds">47,315,61,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Alt Hesap</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblISIN">
+                            <style>
+                                <p name="bounds">76,505,29,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">ISIN</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblEkTanim">
+                            <style>
+                                <p name="bounds">48,535,64,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Ek Tanım</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblGerceklesmeTarihi">
+                            <style>
+                                <p name="bounds">15,120,90,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Ge&#xe7;erlilik Tarihi</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtAliciAltHesap">
+                            <style>
+                                <p name="bounds">110,435,147,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">4</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtGonderenAltHesap">
+                            <style>
+                                <p name="bounds">110,315,150,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">4</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtEkTanim">
+                            <style>
+                                <p name="bounds">110,535,150,25</p>
+                                <p name="limit">5</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.pnlMain.pnlTalimat.txtGerceklesmeTarihi">
+                            <style>
+                                <p name="bounds">110,120,110,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="toolTipText">__.__.____</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblValorTarihi">
+                            <style>
+                                <p name="bounds">39,90,69,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Val&#xf6;r Tarihi</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.pnlMain.pnlTalimat.txtValorTarihi">
+                            <style>
+                                <p name="bounds">110,90,110,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="toolTipText">__.__.____</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblKodu">
+                            <style>
+                                <p name="bounds">72,30,37,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Kodu</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtTalimatKodu">
+                            <style>
+                                <p name="bounds">110,30,89,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">12</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtTalimatAciklama">
+                            <style>
+                                <p name="bounds">110,60,349,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">50</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblGonderenUye">
+                            <style>
+                                <p name="bounds">80,255,27,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">&#xdc;ye</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtGonderenUye">
+                            <style>
+                                <p name="bounds">110,255,83,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">8</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblAlanUye">
+                            <style>
+                                <p name="bounds">80,375,28,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">&#xdc;ye</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtAlanUye">
+                            <style>
+                                <p name="bounds">110,375,110,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">8</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblMIC">
+                            <style>
+                                <p name="bounds">80,475,33,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">MIC</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtMIC">
+                            <style>
+                                <p name="bounds">110,475,110,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">4</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.txtAciklama">
+                            <style>
+                                <p name="bounds">41,60,64,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">A&#xe7;ıklaması</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlTalimat.pnlGonderen">
+                            <style>
+                                <p name="bounds">10,225,451,124</p>
+                                <p name="title"> G&#xf6;nderen </p>
+                            </style>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.pnlGonderen.txtGonderenHesapHavuz">
+                                <style>
+                                    <p name="bounds">100,60,150,25</p>
+                                    <p name="font">Arial,12,0,0,0</p>
+                                    <p name="limit">22</p>
+                                    <p name="readOnly">true</p>
+                                    <p name="useTrimmed">false</p>
+                                </style>
+                            </bean>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlTalimat.pnlAlan">
+                            <style>
+                                <p name="bounds">10,355,448,114</p>
+                                <p name="title"> Alan </p>
+                            </style>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.pnlAlan.txtAliciHesapHavuz">
+                                <style>
+                                    <p name="bounds">100,50,147,25</p>
+                                    <p name="font">Arial,12,0,0,0</p>
+                                    <p name="limit">22</p>
+                                    <p name="readOnly">true</p>
+                                    <p name="useTrimmed">false</p>
+                                </style>
+                            </bean>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtISIN">
+                            <style>
+                                <p name="bounds">110,505,111,25</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="limit">12</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblOncelik">
+                            <style>
+                                <p name="bounds">60,150,55,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">&#xd6;ncelik</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTalimat.txtOncelik">
+                            <style>
+                                <p name="bounds">110,150,75,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTalimat.cmbTalimatDurumu">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">110,181,180,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="enabled">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="readOnly">true</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="showText">true</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimat.lblTalimatDurumu">
+                            <style>
+                                <p name="bounds">10,181,120,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Talimat Durumu</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlTalimatDurumu">
+                        <style>
+                            <p name="bounds">550,50,400,595</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="title"> Talimat Durumu </p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimatDurumu.lblToplamAdet">
+                            <style>
+                                <p name="bounds">70,20,76,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Toplam Adet</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimatDurumu.lblGerceklesenAdet">
+                            <style>
+                                <p name="bounds">43,60,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Ger&#xe7;ekleşen Adet</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimatDurumu.lblKalanAdet">
+                            <style>
+                                <p name="bounds">81,100,65,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Kalan Adet</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTalimatDurumu.lblParcaAdetToplami">
+                            <style>
+                                <p name="bounds">32,140,116,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Par&#xe7;a Adet Toplamı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlMain.pnlTalimatDurumu.tblParcalar">
+                            <style>
+                                <p name="bounds">60,200,275,361</p>
+                                <p name="contextMenuEnable">true</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="deletable">false</p>
+                                <p name="excelImportable">false</p>
+                                <p name="focusable">true</p>
+                                <p name="highlightSelectedRow">true</p>
+                                <p name="insertable">false</p>
+                                <p name="maxRowCount">0</p>
+                                <p name="minimumRowCount">15</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="pageSize">0</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="rowHeight">22</p>
+                                <p name="selectAllAllowed">false</p>
+                                <p name="sendColumnWise">true</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MKK_OR_ADET" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Adet" type="CURRENCY_ADAPTER" visible="true" width="142">
+                                            <style>
+                                                <p name="bounds">0,0,110,25</p>
+                                                <p name="buttonVisible">false</p>
+                                                <p name="decimalSeparator">.</p>
+                                                <p name="pattern">18,3</p>
+                                                <p name="text">0.000</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MKK_OR_ONCELIK" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="&#xd6;ncelik" type="CURRENCY_ADAPTER" visible="true" width="103">
+                                            <style>
+                                                <p name="bounds">0,0,110,25</p>
+                                                <p name="buttonVisible">false</p>
+                                                <p name="decimalSeparator">.</p>
+                                                <p name="foreground">183,0,0</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlMain.pnlTalimatDurumu.txtToplamAdet">
+                            <style>
+                                <p name="bounds">150,20,110,25</p>
+                                <p name="buttonVisible">false</p>
+                                <p name="decimalSeparator">.</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="pattern">18,3</p>
+                                <p name="readOnly">true</p>
+                                <p name="text">0.000</p>
+                                <p name="toolTipText">0.000</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlMain.pnlTalimatDurumu.txtGerceklesenAdet">
+                            <style>
+                                <p name="bounds">150,60,110,25</p>
+                                <p name="buttonVisible">false</p>
+                                <p name="decimalSeparator">.</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="pattern">18,3</p>
+                                <p name="readOnly">true</p>
+                                <p name="text">0.000</p>
+                                <p name="toolTipText">0.000</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlMain.pnlTalimatDurumu.txtKalanAdet">
+                            <style>
+                                <p name="bounds">150,100,110,25</p>
+                                <p name="buttonVisible">false</p>
+                                <p name="decimalSeparator">.</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="pattern">18,3</p>
+                                <p name="readOnly">true</p>
+                                <p name="text">0.000</p>
+                                <p name="toolTipText">0.000</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlMain.pnlTalimatDurumu.txtParcaAdetToplami">
+                            <style>
+                                <p name="bounds">150,140,110,25</p>
+                                <p name="buttonVisible">false</p>
+                                <p name="decimalSeparator">.</p>
+                                <p name="font">Arial,12,0,0,0</p>
+                                <p name="pattern">18,3</p>
+                                <p name="readOnly">true</p>
+                                <p name="text">0.000</p>
+                                <p name="toolTipText">0.000</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSMath" id="Page.pnlMain.JFBMath23701">
+                        <style>
+                            <p name="bounds">780,10,50,50</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.lblSeqNo">
+                        <style>
+                            <p name="bounds">315,20,48,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sıra No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.txtTalimatSeqNo">
+                        <style>
+                            <p name="bounds">365,20,110,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="font">Arial,12,0,0,0</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.txtKuralIcin">
+                        <style>
+                            <p name="bounds">550,40,110,25</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlMain.rgButtons">
+                        <style>
+                            <p name="bounds">0,660,1000,40</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="regionName">RG_MKK_BUTTONSET</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ADET_focusLost" type="action">
+                <p id="Page.pnlMain.pnlTalimatDurumu.txtParcaAdetToplami" m="setText">
+                    <comp id="Page.pnlMain.pnlTalimatDurumu.tblParcalar" m="sumColumn">
+                        <value>MKK_OR_ADET</value>
+                    </comp>
+                </p>
+            </lC>
+            <lC ref="Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ONCELIK_focusLost" type="action">
+                <var id="oncelik">
+                    <table col="MKK_OR_ONCELIK" id="Page.pnlMain.pnlTalimatDurumu.tblParcalar"/>
+                </var>
+                <p id="Page.pnlMain.txtKuralIcin" m="setVisible" rule="MAIN_RULE">false</p>
+            </lC>
+            <lC ref="Page.pnlMain.rgButtons.Page.btnGuncelle_actionPerformed" type="action">
+                <rC s="MKK_OR16_SAVE" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlTalimatDurumu.tblParcalar" m="getName" n="MKK_OR_TABLO"/>
+                        <p id="Page.pnlMain.txtTalimatKoduSorgu" m="getText" n="MKK_OR_TALIMAT_ID"/>
+                        <var id="$today" n="MKK_OR_DATE"/>
+                        <p id="Page.pnlMain.txtTalimatSeqNo" n="MKK_OR_TALIMAT_SEQ_NO"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="Page.pnlMain.txtTalimatKoduSorgu_actionPerformed" type="action">
+                <p id="Page.pnlMain.pnlTalimat.txtTalimatKodu" m="setText">
+                    <var id="talimatKodu"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtTalimatAciklama" m="setText">
+                    <var id="talimatInformation"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtValorTarihi" m="setText">
+                    <var id="talimatBaslangic"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtGerceklesmeTarihi" m="setText">
+                    <var id="talimatBitis"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtMIC" m="setText">
+                    <var id="micKodu"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtISIN" m="setText">
+                    <var id="isinKodu"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtEkTanim" m="setText">
+                    <var id="ekTanimKodu"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtGonderenUye" m="setText">
+                    <var id="fromMember"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtAlanUye" m="setText">
+                    <var id="toMember"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.pnlGonderen.txtGonderenHesapHavuz" m="setText">
+                    <var id="fromAccount"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.pnlAlan.txtAliciHesapHavuz" m="setText">
+                    <var id="toAccount"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtGonderenAltHesap" m="setText">
+                    <var id="fromSubAccount"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimat.txtAliciAltHesap" m="setText">
+                    <var id="toSubAccount"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimatDurumu.txtToplamAdet" m="setText">
+                    <var id="totalAmount"/>
+                </p>
+                <p id="Page.pnlMain.pnlTalimatDurumu.txtKalanAdet" m="setText">
+                    <var id="remainingAmount"/>
+                </p>
+                <var id="gerceklesenAmount">
+                    <comp id="Page.pnlMain.JFBMath23701" m="subtract">
+                        <var id="totalAmount"/>
+                        <var id="remainingAmount"/>
+                    </comp>
+                </var>
+                <p id="Page.pnlMain.pnlTalimatDurumu.txtGerceklesenAdet" m="setText">
+                    <var id="gerceklesenAmount"/>
+                </p>
+                <p id="Page.pnlMain.txtTalimatSeqNo" m="setText">
+                    <var id="seqNo"/>
+                </p>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <ref rule="DETAY_GOR">REF_DETAY</ref>
+                <ref rule="TALIMAT_OID_DOLU">REF_DETAY</ref>
+                <p id="Page.pnlMain.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.pnlMain.rgButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.pnlMain.rgButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.pnlMain.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.pnlMain.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC ref="REF_DETAY" type="action">
+                <rC s="MKK_OR16_SHOW_TALIMAT_INFO" status="0">
+                    <inputs>
+                        <var id="talimatOid" n="MKK_OR_TALIMAT_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMain.pnlTalimat.txtTalimatKodu" m="getText" n="MKK_OR_TALIMAT_KODU"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtValorTarihi" m="getText" n="MKK_OR_VALOR_TARIHI"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtGerceklesmeTarihi" m="getText" n="MKK_OR_END_TARIHI"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtTalimatAciklama" m="getText" n="MKK_OR_TALIMAT_ACIKLAMA"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtGonderenUye" m="getText" n="MKK_OR_SENDER"/>
+                        <p id="Page.pnlMain.pnlTalimat.pnlGonderen.txtGonderenHesapHavuz" m="getText" n="MKK_OR_SENDER_ACCOUNT"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtGonderenAltHesap" m="getText" n="MKK_OR_SENDER_SUB_ACCOUNT"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtAlanUye" m="getText" n="MKK_OR_RECEIVER"/>
+                        <p id="Page.pnlMain.pnlTalimat.pnlAlan.txtAliciHesapHavuz" m="getText" n="MKK_OR_RECEIVER_ACCOUNT"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtAliciAltHesap" m="getText" n="MKK_OR_RECEIVER_SUB_ACCOUNT"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtMIC" m="getText" n="MKK_OR_MIC"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtISIN" m="getText" n="MKK_OR_ISIN"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtEkTanim" m="getText" n="MKK_OR_EKTANIM"/>
+                        <p id="Page.pnlMain.pnlTalimatDurumu.txtToplamAdet" m="getText" n="MKK_OR_TOTAL"/>
+                        <p id="Page.pnlMain.pnlTalimatDurumu.txtKalanAdet" m="getText" n="MKK_OR_REMAIN"/>
+                        <p id="Page.pnlMain.pnlTalimatDurumu.txtGerceklesenAdet" m="getText" n="MKK_OR_EXEC"/>
+                        <var id="talimatId" n="MKK_OR_TALIMAT_ID"/>
+                        <p id="Page.pnlMain.txtTalimatSeqNo" m="getText" n="MKK_OR_TALIMAT_SEQ"/>
+                        <var id="seqNo" n="MKK_OR_TALIMAT_SEQ"/>
+                        <var id="oncelik" n="MKK_OR_TALIMAT_ONCELIK"/>
+                        <p id="Page.pnlMain.pnlTalimat.txtOncelik" m="getText" n="MKK_OR_TALIMAT_ONCELIK"/>
+                        <p id="Page.pnlMain.pnlTalimat.cmbTalimatDurumu" m="getSelectedText" n="MKK_OR_TALIMAT_STATUS"/>
+                        <var id="MKK_TALIMAT_STATUS" n="MKK_OR_TALIMAT_STATUS"/>
+                    </outputs>
+                </rC>
+                <p id="Page.pnlMain.txtTalimatKoduSorgu" m="setText">
+                    <var id="talimatId"/>
+                </p>
+                <p id="Page.pnlMain.txtTalimatKoduSorgu" m="setReadOnly">true</p>
+                <p id="Page.pnlMain.pnlTalimat.cmbTalimatDurumu" m="setReadOnly" rule="MKK_TALIMAT_STATUS_IS_OK">true</p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlMain.txtTalimatKoduSorgu" n="actionPerformed" type="event">
+                <ref>Page.pnlMain.txtTalimatKoduSorgu_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlMain.rgButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>Page.pnlMain.rgButtons.Page.btnGuncelle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ADET" n="focusLost" type="event">
+                <ref>Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ADET_focusLost</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ONCELIK" n="focusLost" type="event">
+                <ref>Page.pnlMain.pnlTalimatDurumu.tblParcalar.MKK_OR_ONCELIK_focusLost</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ekTanimKodu"/>
+        <var id="fromAccount"/>
+        <var id="fromMember"/>
+        <var id="fromPage"/>
+        <var id="fromSubAccount"/>
+        <var id="gerceklesenAmount">0</var>
+        <var id="isinKodu"/>
+        <var id="micKodu"/>
+        <var id="MKK_TALIMAT_STATUS"/>
+        <var id="oncelik"/>
+        <var id="pieceAmount"/>
+        <var id="remainingAmount">0</var>
+        <var id="seqNo"/>
+        <var id="talimatBaslangic"/>
+        <var id="talimatBitis"/>
+        <var id="talimatId"/>
+        <var id="talimatInformation"/>
+        <var id="talimatKodu"/>
+        <var id="talimatOid"/>
+        <var id="toAccount"/>
+        <var id="toMember"/>
+        <var id="toSubAccount"/>
+        <var id="totalAmount">0</var>
+        <d id="Page.pnlMain.pnlTalimat.cmbTalimatDurumu">
+            <data n="GO">ON GIRIS</data>
+            <data n="GI">ILK GIRIS</data>
+            <data n="IK">KALAN IPTAL</data>
+            <data n="IT">TUMU IPTAL</data>
+            <data n="OK">GERCEKLESTI</data>
+            <data n="BK">BEKLEYEN</data>
+            <data n="AN">ANLIK</data>
+            <data n="GK">ANLIK BAKIYE KADAR</data>
+            <data n="BH">BAKIYE HAZIR</data>
+            <data n="BB">BAKIYE BEKLEYEN</data>
+            <data n="TP">TALIMAT PASIF</data>
+            <data n="TB">TALIMAT BLOKE</data>
+            <data n="SB">SARTLI BLOKE</data>
+            <data n="ST">SARTLI TAKAS</data>
+            <data n="IB">IPTAL BEKLEYEN</data>
+            <data n="IF">IF OPSTAT IFLAS</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="ONCELIK" messageType="ERROR" title="UYARI" type="OK">&#xd6;ncelik 10,99 veya ikisi arasında olmalıdır.</message>
+        <rule id="DETAY_GOR" op="EQ" source="var:fromPage" target="const:AS24"/>
+        <rule id="ONCELIK_RULE" op="LT" source="var:oncelik" target="const:10"/>
+        <rule id="ONCELIK_RULE_DIGER" op="GT" source="var:oncelik" target="const:99"/>
+        <rule id="TALIMAT_OID_DOLU" op="NE" source="var:talimatOid" target="const:"/>
+        <rule id="MKK_TALIMAT_STATUS_IS_OK" op="EQ" source="var:MKK_TALIMAT_STATUS" target="const:OK"/>
+        <rule id="MAIN_RULE"> ( ONCELIK_RULE OR ONCELIK_RULE_DIGER ) AND ONCELIK </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

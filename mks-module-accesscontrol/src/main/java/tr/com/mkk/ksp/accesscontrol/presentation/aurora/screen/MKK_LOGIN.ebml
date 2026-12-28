@@ -1,0 +1,242 @@
+<ebml language="tr" pid="MKK_LOGIN.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">MKS-Merkezi Kaydi Sistem</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlLogin">
+                    <style>
+                        <p name="bounds">340,240,340,160</p>
+                        <p name="title"> Giriş </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlLogin.lblUsername">
+                        <style>
+                            <p name="bounds">55,30,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Kullanıcı Adı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlLogin.lblPassword">
+                        <style>
+                            <p name="bounds">55,60,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Şifre</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlLogin.txtUsername">
+                        <style>
+                            <p name="bounds">138,30,145,25</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">10</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPasswordField" id="Page.pnlLogin.txtPassword">
+                        <style>
+                            <p name="bounds">138,60,145,25</p>
+                            <p name="limit">10</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlLogin.btnCancelCaptca">
+                        <style>
+                            <p name="bounds">175,215,108,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Vazge&#xe7;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlLogin.btnLoginCaptca">
+                        <style>
+                            <p name="bounds">55,215,108,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlLogin.btnLogin">
+                        <style>
+                            <p name="bounds">55,110,108,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlLogin.btnCancel">
+                        <style>
+                            <p name="bounds">175,110,108,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Vazge&#xe7;</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgLoginMessage">
+                    <style>
+                        <p name="bounds">245,40,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_LOGIN_MESSAGE</p>
+                        <p name="title">Giriş Mesajı</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgLoginMessageII">
+                    <style>
+                        <p name="bounds">255,50,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_LOGIN_MESSAGE_II</p>
+                        <p name="title">Giriş Mesajı</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="AFTER_PASSWORD_CHANGE" type="action">
+                <ref>GET_AUTH_MBR_LIST</ref>
+                <page newFrame="0" popup="0" rule="!KULLANICI_TEK_UYEDE_YETKILI">
+                    <value>USER_FOR_MEMBER.ebml</value>
+                </page>
+                <page newFrame="0" popup="0">
+                    <value>MENU.ebml</value>
+                </page>
+            </lC>
+            <lC ref="CALL_LOGIN_PAGE" type="action">
+                <page newFrame="0" popup="0">
+                    <value>MKK_LOGIN.ebml</value>
+                </page>
+            </lC>
+            <lC ref="CLOSE_POPUP" type="action">
+                <p id="Page.rgLoginMessage" m="closePopup"/>
+            </lC>
+            <lC ref="FAILED_LOGIN_COUNT_MESSAGE_ACTION" rule="FAILED_LOGIN_COUNT_MESSAGE" type="action"/>
+            <lC ref="GET_AUTH_MBR_LIST" type="action">
+                <rC s="MKK_MKKSESSION_GET_AUTH_MBRS" status="0">
+                    <inputs>
+                        <p id="Page.pnlLogin.txtUsername" m="getText" n="USER_CODE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="AUTH_SINGLE_MEM" n="SINGLE"/>
+                        <var id="MEMBER_CODE" n="MEMBER_CODE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="LOGIN" type="action">
+                <var id="IS_LONG_TEXT">0</var>
+                <rC s="AUTHENTICATE" status="0">
+                    <inputs>
+                        <p id="Page.pnlLogin.txtUsername" m="getText" n="CORE_USERNAME"/>
+                        <p id="Page.pnlLogin.txtPassword" m="getText" n="CORE_PASSWORD"/>
+                        <var id="DOMAIN" n="CORE_DOMAIN"/>
+                    </inputs>
+                    <outputs>
+                        <var id="MESSAGE" n="MKK_MESSAGE"/>
+                        <p id="Page.rgLoginMessage.Page.text" m="getText" n="MKK_MESSAGE"/>
+                        <var id="PSWD_CHANGE" n="PSWD_CHANGE"/>
+                        <var id="IS_LONG_TEXT" n="IS_LONG_TEXT"/>
+                        <p id="Page.rgLoginMessageII.Page.text" m="getText" n="MKK_MESSAGE"/>
+                    </outputs>
+                </rC>
+                <rC s="MKK_FAILED_LOGIN_COUNT_MESSAGE" status="0">
+                    <inputs>
+                        <var id="$useroid" n="USER_OID"/>
+                    </inputs>
+                    <outputs>
+                        <var id="FAILED_LOGIN_COUNT_MESSAGE" n="FAILED_LOGIN_COUNT_MESSAGE"/>
+                    </outputs>
+                </rC>
+                <ref rule="!IS_EMPTY_FAILED_LOGIN_MESSAGE">FAILED_LOGIN_COUNT_MESSAGE_ACTION</ref>
+                <p id="Page.rgLoginMessage" m="showPopup" rule="USE_SMALL_REGION"/>
+                <p id="Page.rgLoginMessageII" m="showPopup" rule="USE_BIG_REGION"/>
+                <page newFrame="0" popup="0" rule="CHANGE_PASSWORD" runPageLoad="CALL_LOGIN_PAGE">
+                    <value>YT24.ebml</value>
+                    <p name="LOGIN_PAGE">MKK_LOGIN</p>
+                </page>
+                <ref>GET_AUTH_MBR_LIST</ref>
+                <page newFrame="0" popup="0" rule="KULLANICI_BIRDEN_FAZLA_UYEDE_YETKILI">
+                    <value>USER_FOR_MEMBER.ebml</value>
+                </page>
+                <rC rule="KULLANICI_TEK_UYEDE_YETKILI" s="MKK_SESSION_SELECT_MEMBER" status="0">
+                    <inputs>
+                        <var id="MEMBER_CODE" n="MEMBERKOD"/>
+                        <p id="Page.pnlLogin.txtUsername" m="getText" n="USERKOD"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <page newFrame="0" popup="0">
+                    <value>MENU.ebml</value>
+                </page>
+            </lC>
+            <lC ref="Page.pnlLogin.btnCancel_actionPerformed" type="action">
+                <p id="Page" m="exit"/>
+            </lC>
+            <lC ref="Page.pnlLogin.txtPassword_actionPerformed" type="action">
+                <ref>LOGIN</ref>
+            </lC>
+            <lC ref="Page.pnlLogin.txtUsername_actionPerformed" type="action">
+                <ref>LOGIN</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page" m="setFocusable">
+                    <comp id="Page.pnlLogin.txtUsername" m="isFocusable"/>
+                </p>
+            </lC>
+            <lC id="Page.pnlLogin.btnLoginCaptca" n="actionPerformed" type="event">
+                <ref>LOGIN</ref>
+            </lC>
+            <lC id="Page.pnlLogin.btnCancelCaptca" n="actionPerformed" type="event">
+                <ref>Page.pnlLogin.btnCancel_actionPerformed</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlLogin.txtPassword" n="actionPerformed" type="event">
+                <ref>Page.pnlLogin.txtPassword_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlLogin.txtUsername" n="actionPerformed" type="event">
+                <ref>Page.pnlLogin.txtUsername_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgLoginMessage.Page.button" n="actionPerformed" type="event">
+                <ref>CLOSE_POPUP</ref>
+            </lC>
+            <lC id="Page.pnlLogin.btnLogin" n="actionPerformed" type="event">
+                <ref>LOGIN</ref>
+            </lC>
+            <lC id="Page.pnlLogin.btnCancel" n="actionPerformed" type="event">
+                <ref>Page.pnlLogin.btnCancel_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="AUTH_SINGLE_MEM"/>
+        <var id="DOMAIN">MKK</var>
+        <var id="FAILED_LOGIN_COUNT_MESSAGE"/>
+        <var id="IS_LONG_TEXT"/>
+        <var id="MEMBER_CODE"/>
+        <var id="MESSAGE"/>
+        <var id="PSWD_CHANGE"/>
+    </data>
+    <ruleset>
+        <rule id="CHANGE_PASSWORD" op="EQ" source="var:$pswd_change" target="const:YES"/>
+        <message id="FAILED_LOGIN_COUNT_MESSAGE" messageType="WARNING" title="" type="OK">
+            <var id="FAILED_LOGIN_COUNT_MESSAGE"/>
+        </message>
+        <rule id="IS_EMPTY_FAILED_LOGIN_MESSAGE" op="ISEMPTY" source="var:FAILED_LOGIN_COUNT_MESSAGE"/>
+        <rule id="IS_LONG_TEXT" op="EQ" source="var:IS_LONG_TEXT" target="const:1"/>
+        <rule id="KULLANICI_BIRDEN_FAZLA_UYEDE_YETKILI" op="EQ" source="var:AUTH_SINGLE_MEM" target="const:N"/>
+        <rule id="KULLANICI_TEK_UYEDE_YETKILI" op="EQ" source="var:AUTH_SINGLE_MEM" target="const:Y"/>
+        <rule id="NO_MESSAGE" op="ISEMPTY" source="var:MESSAGE"/>
+        <rule id="USE_BIG_REGION"> ! NO_MESSAGE AND IS_LONG_TEXT </rule>
+        <rule id="USE_SMALL_REGION"> ! NO_MESSAGE AND ! IS_LONG_TEXT </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

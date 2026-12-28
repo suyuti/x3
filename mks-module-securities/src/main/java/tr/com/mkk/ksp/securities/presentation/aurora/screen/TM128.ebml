@@ -1,0 +1,638 @@
+<ebml language="tr" pid="TM128.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM128 Bor&#xe7;lanma Ara&#xe7;ları Bilgi Onay/İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblGunc">
+                    <style>
+                        <p name="bounds">5,40,1000,280</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECTION" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OP_TYPE" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="İşlem" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="105">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="STRIP_ISIN" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Strip &#xdc;st ISIN" type="TEXT_ADAPTER" visible="true" width="105">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_TIPI" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Kıymet T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="false" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ODEME_TURU" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="&#xd6;deme T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOVIZ_KODU" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="D&#xf6;viz Kodu" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="referenceDataName">PRM_MKK_PARA_BIRIMI</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="showText">true</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SATIS_SEKLI" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Satış Şekli" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FAIZ_ORANI" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Faiz/Dağıtım Oranı" type="TEXT_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="FAIZ_ORANI_TURU" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="FOT" type="COMBO_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KUPON_SAYISI" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Kupon Sayısı" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BORSA_ISLEM_DURUMU" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Borsa İşlem Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="text">BORSA_ISLEM_SIRASI</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IHRACCI_UYE" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="İhra&#xe7;&#xe7;ı &#xdc;ye" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_NEVI" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Kıymet Nevi" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ITFA_HAK_SAHIPLIGI_TARIHI" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="İtfa Hak Sahipliği Tarihi" type="DATE_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACIKLAMA" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN_OID" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENTRY_MESSAGE_OID" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="ENTRY_MESSAGE_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                        <p name="visible">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DURUM_KODU" importable="true" menuVisible="true" order="19" searchFilter="false" sortState="0" title="DURUM_KODU" type="TEXT_ADAPTER" visible="false" width="25">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRAC_GERCEKLESEN_ULKE" importable="true" menuVisible="true" order="20" searchFilter="false" sortState="0" title="İhra&#xe7; Ger&#xe7;ekleşen &#xdc;lke" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MERKEZI_SAKLAMACI" importable="true" menuVisible="true" order="21" searchFilter="false" sortState="0" title="Merkezi Saklamacı" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_ODEME_TARIHI" importable="false" menuVisible="true" order="22" searchFilter="false" sortState="0" title="İtfa &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblCpGunc">
+                    <style>
+                        <p name="bounds">5,490,475,125</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FAIZ_ODEME_TARIHI" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Kupon/Getiri &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="160">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PRIM_ORANI" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Kupon/Getiri Oranı(%)" type="CURRENCY_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,150,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="pattern">9,5</p>
+                                        <p name="text">0.00000</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CP_OBJID" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="HAK_SAHIPLIGI_TARIHI" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Hak Sahipliği Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbl2">
+                    <style>
+                        <p name="bounds">5,18,215,20</p>
+                        <p name="text">Kıymet bilgileri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblGirilen">
+                    <style>
+                        <p name="bounds">5,355,1000,80</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="minimumRowCount">2</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OP_TYPE" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Eski/Yeni" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="105">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="STRIP_ISIN" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Strip &#xdc;st ISIN" type="TEXT_ADAPTER" visible="true" width="105">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ODEME_TURU" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="&#xd6;deme T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOVIZ_KODU" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="D&#xf6;viz Kodu" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="referenceDataName">PRM_MKK_PARA_BIRIMI</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="showText">true</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SATIS_SEKLI" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Satış Şekli" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FAIZ_ORANI" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Faiz/Dağıtım Oranı" type="TEXT_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FAIZ_ORANI_TURU" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="FOT" type="COMBO_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KUPON_SAYISI" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Kupon Sayısı" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="BORSA_ISLEM_DURUMU" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Borsa İşlem Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRACCI_UYE" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="İhra&#xe7;&#xe7;ı &#xdc;ye" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KIYMET_NEVI" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kıymet Nevi" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_HAK_SAHIPLIGI_TARIHI" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="İtfa Hak Sahipliği Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ACIKLAMA" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="400">
+                                    <style>
+                                        <p name="bounds">0,0,400,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN_OID" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Col 25" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENTRY_MESSAGE_OID" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Col 26" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DURUM_KODU" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="Durum Kodu" type="TEXT_ADAPTER" visible="false" width="25">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRAC_GERCEKLESEN_ULKE" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="İhra&#xe7; Ger&#xe7;ekleşen &#xdc;lke" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MERKEZI_SAKLAMACI" importable="true" menuVisible="true" order="19" searchFilter="false" sortState="0" title="Merkezi Saklamacı" type="TEXT_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FON_UNVANI" importable="true" menuVisible="true" order="20" searchFilter="false" sortState="0" title="Fon &#xdc;nvanı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbl3">
+                    <style>
+                        <p name="bounds">5,460,215,20</p>
+                        <p name="text">G&#xfc;ncellenen kupon bilgileri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnInquiry">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">250,450,200,30</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Eski Kupon Bilgileri Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.CopyOflbl2">
+                    <style>
+                        <p name="bounds">5,333,215,20</p>
+                        <p name="text">Eski/Yeni karşılaştırmalı bilgiler </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgEskiKupon">
+                    <style>
+                        <p name="bounds">505,475,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_EURO_KUPON_DETAY</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgEskiTaksitliItfa">
+                    <style>
+                        <p name="bounds">505,20,200,100</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_TAKSITLI_ITFA_DETAY</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSorgu">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">260,5,200,30</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="IPTAL" type="action">
+                <var id="PROCESS_TYPE">CANCEL</var>
+                <var id="KIYMET_SINIFI">DBA</var>
+                <rC s="DBA_TM128_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblGunc" m="getName" n="GUNC_LIST"/>
+                        <p id="Page.tblCpGunc" m="getName" n="COUPON_LIST"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="LOAD" type="action">
+                <var id="KIYMET_SINIFI">DBA</var>
+                <var id="PROCESS_TYPE">LOAD</var>
+                <rC s="DBA_TM128_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblGunc" m="getName" n="GUNC_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="ONAY" type="action">
+                <var id="PROCESS_TYPE">APPROVE</var>
+                <var id="KIYMET_SINIFI">DBA</var>
+                <rC s="DBA_TM128_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblGunc" m="getName" n="GUNC_LIST"/>
+                        <p id="Page.tblCpGunc" m="getName" n="COUPON_LIST"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgButtons" m="setEnableAll">false</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnTemizle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnGeri" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setText">Onay</p>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="RG_KAPAT" type="action">
+                <p id="Page.rgEskiKupon" m="closePopup"/>
+            </lC>
+            <lC ref="RG_TAKSITLI_KAPAT" type="action">
+                <p id="Page.rgEskiTaksitliItfa" m="closePopup"/>
+            </lC>
+            <lC ref="ROW_SELECTED_LOAD_CP" type="action">
+                <var id="PROCESS_TYPE">LOAD_CP</var>
+                <var id="TYPE">
+                    <table col="OP_TYPE" id="Page.tblGunc"/>
+                </var>
+                <var id="KIYMET_SINIFI">DBA</var>
+                <var id="ISIN_OID">
+                    <table col="ISIN_OID" id="Page.tblGunc"/>
+                </var>
+                <var id="ISIN">
+                    <table col="ISIN" id="Page.tblGunc"/>
+                </var>
+                <var id="ENTRY_MSG_OID">
+                    <table col="ENTRY_MESSAGE_OID" id="Page.tblGunc"/>
+                </var>
+                <rC s="DBA_TM128_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="ISIN_OID" n="ISIN_OID"/>
+                        <var id="ENTRY_MSG_OID" n="ENTRY_MESSAGE_OID"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblCpGunc" m="getName" n="COUPON_LIST"/>
+                    </outputs>
+                </rC>
+                <var id="KIYMET_TURU">
+                    <table col="KIYMET_TIPI" id="Page.tblGunc"/>
+                </var>
+                <rC s="DBA_TM128_GET_ISIN_DIFF" status="0">
+                    <inputs>
+                        <var id="ISIN" n="ISIN"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                        <var id="TYPE" n="PROCESS_TYPE"/>
+                        <var id="KIYMET_TURU" n="KIYMET_TURU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblGirilen" m="getName" n="DIFF_TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="SorgulaAction" type="action">
+                <var id="PROCESS_TYPE">KUPON_SORGULA</var>
+                <var id="ISIN_OID">
+                    <table col="ISIN_OID" id="Page.tblGunc"/>
+                </var>
+                <rC s="DBA_TM128_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="KIYMET_SINIFI" n="KIYMET_SINIFI"/>
+                        <var id="ISIN_OID" n="ISIN_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgEskiKupon.Page.tblCpGunc" m="getName" n="COUPON_LIST"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgEskiKupon" m="showPopup"/>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page.tblGunc" m="cleanup"/>
+                <p id="Page.tblCpGunc" m="cleanup"/>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.tblGunc" n="rowSelected" type="event">
+                <ref>ROW_SELECTED_LOAD_CP</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ONAY</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>IPTAL</ref>
+            </lC>
+            <lC id="Page.btnInquiry" n="actionPerformed" type="event">
+                <ref>SorgulaAction</ref>
+            </lC>
+            <lC id="Page.rgEskiTaksitliItfa.Page.btnKapat" n="actionPerformed" type="event">
+                <ref>RG_TAKSITLI_KAPAT</ref>
+            </lC>
+            <lC id="Page.btnSorgu" n="actionPerformed" type="event">
+                <ref>LOAD</ref>
+            </lC>
+            <lC id="Page.rgEskiKupon.Page.btnKapat" n="actionPerformed" type="event">
+                <ref>RG_KAPAT</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ENTRY_MSG_OID"/>
+        <var id="ISIN"/>
+        <var id="ISIN_OID"/>
+        <var id="KIYMET_SINIFI"/>
+        <var id="KIYMET_TURU"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="TYPE"/>
+        <var id="VAR_AMOUNT">0</var>
+        <var id="VAR_AMOUNT_COLUMN_IDENTIFIER">TAKSITLI_ITFA_ODEME_MIKTARI</var>
+        <var id="VAR_RATE">0</var>
+        <var id="VAR_RATE_COLUMN_IDENTIFIER">TAKSITLI_ITFA_ODEME_ORANI</var>
+        <var id="VAR_SELECTED_ROW_INDEX"/>
+        <d id="Page.tblGunc">
+            <d id="FAIZ_ORANI_TURU">
+                <data n="S">Sabit Faiz/Getiri </data>
+                <data n="D">Değişken Faiz Getiri</data>
+            </d>
+        </d>
+        <d id="Page.tblGirilen">
+            <d id="FAIZ_ORANI_TURU">
+                <data n="S">Sabit Faiz/Getiri </data>
+                <data n="D">Değişken Faiz Getiri</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="Is_Member_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

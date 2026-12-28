@@ -1,0 +1,940 @@
+<serviceList>
+    <service name="AURORA_CMS_CACHE_REFRESH">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_CORE_CONNECTIVITY_SEND_EMAIL">
+        <i>
+            <p type="String" mandatory="true" n="CORE_BCC"/>
+            <p type="String" mandatory="true" n="CORE_CONTENT"/>
+            <p type="String" mandatory="true" n="CORE_TO"/>
+            <p type="String" mandatory="true" n="CORE_FROM"/>
+            <p type="String" mandatory="false" n="CORE_FILE"/>
+            <p type="String" mandatory="false" n="CORE_ATTACH"/>
+            <p type="String" mandatory="false" n="CORE_SUBJECT"/>
+            <p type="String" mandatory="true" n="CORE_CC"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_CC"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_BATCH_SERVICE_LIST_FOR_COMBO">
+        <i>
+            <p type="int" mandatory="true" n="CORE_RESULT_ROWSIZE"/>
+            <p type="int" mandatory="true" n="CORE_RESULT_COLSIZE"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CACHE_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CACHE_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CACHE_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CACHE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_LIST_FOR_COMBO">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_LIST_FOR_TREE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="Table" mandatory="true" n="CORE_TREE">
+                <p type="String" mandatory="true" n="CORE_OID"/>
+                <p type="String" mandatory="true" n="CORE_NAME"/>
+                <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+                <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            </p>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="Table" mandatory="true" n="CORE_TREE">
+                <p type="String" mandatory="true" n="CORE_OID"/>
+                <p type="String" mandatory="true" n="CORE_NAME"/>
+                <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+                <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            </p>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_SERVICENAME"/>
+            <p type="boolean" mandatory="true" n="CORE_BATCH"/>
+            <p type="String" mandatory="true" n="CORE_BATCHTYPE"/>
+            <p type="String" mandatory="true" n="CORE_BATCHTABLE"/>
+            <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_LIST_FOR_COMBO">
+        <i>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_PARAMETER_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_DOMAINOID"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTGROUPOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+            <p type="String" mandatory="true" n="CORE_METHODOID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_DATATYPE"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_DOMAINOID"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTGROUPOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+            <p type="String" mandatory="true" n="CORE_METHODOID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_DATATYPE"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_PARAMETER_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_PARAMETER_LIST_FOR_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_PARAMETER_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_METHOD_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_SERVICENAME"/>
+            <p type="boolean" mandatory="true" n="CORE_BATCH"/>
+            <p type="String" mandatory="true" n="CORE_BATCHTYPE"/>
+            <p type="String" mandatory="true" n="CORE_BATCHTABLE"/>
+            <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+            <p type="String" mandatory="true" n="CORE_CLASSOID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_CLASS_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTGROUPOID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_FIND_BY_OID">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_GET_OWNER">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_LIST_FOR_COMBO">
+        <i>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+        </i>
+        <o>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+            <p type="List" mandatory="true" n="CORE_LIST_NAME"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_GROUP_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_LIST_FOR_COMBO">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTGROUPOID"/>
+        </i>
+        <o>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+            <p type="List" mandatory="true" n="CORE_LIST_NAME"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_SERVICE_LIST_FOR_COMBO">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+            <p type="List" mandatory="true" n="CORE_LIST_NAME"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_SERVICE_LIST_FOR_TREE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o>
+            <p type="Table" mandatory="true" n="CORE_TABLE">
+                <p type="String" mandatory="true" n="CORE_OID"/>
+                <p type="String" mandatory="true" n="CORE_NAME"/>
+                <p type="String" mandatory="true" n="CORE_DESCRIPTION"/>
+            </p>
+        </o>
+    </service>
+    <service name="AURORA_DICT_COMPONENT_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTGROUPOID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DEPENDENCY_DEPENDENT_ITEM_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DEPENDENCY_ITEM_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DEPENDENCY_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_INFO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_PARAMETER_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_PARAMETER_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_PARAMETER_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_PARAMETER_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_DOMAIN_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_LIST_FOR_EDS">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_TEXT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_TEXT_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_LANGUAGE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_COLOR_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_FONT_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MENU_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MESSAGE_CREATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_TYPE"/>
+            <p type="String" mandatory="true" n="CORE_MESSAGETEXT"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_MESSAGE_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_MESSAGE_LIST_FOR_TREE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o>
+            <p type="Table" mandatory="true" n="CORE_TABLE">
+                <p type="String" mandatory="true" n="CORE_NAME"/>
+                <p type="String" mandatory="true" n="CORE_MESSAGETEXT"/>
+                <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+                <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+                <p type="String" mandatory="true" n="CORE_TYPE"/>
+                <p type="int" mandatory="true" n="CORE_VALUE"/>
+                <p type="String" mandatory="true" n="CORE_OID"/>
+            </p>
+        </o>
+    </service>
+    <service name="AURORA_DICT_MESSAGE_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_TYPE"/>
+            <p type="String" mandatory="true" n="CORE_MESSAGETEXT"/>
+            <p type="String" mandatory="true" n="CORE_PROJECTOID"/>
+            <p type="String" mandatory="true" n="CORE_COMPONENTOID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUP_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUP_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUP_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUP_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUPS_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUPS_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_GROUP_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORGANIZATION_USER_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORG_DETAIL_LIST_FOR_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ORG_DETAIL_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_PROJECT_COMPONENTS_LIST_FOR_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_PROJECT_CREATE">
+        <i>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMAX"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_BAGKEYPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMAX"/>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMIN"/>
+            <p type="String" mandatory="true" n="CORE_MESSAGEPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMIN"/>
+            <p type="String" mandatory="true" n="CORE_PACKAGEPREFIX"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_PROJECT_DELETE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_PROJECT_FIND_BY_OID">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+        </i>
+        <o>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_PACKAGEPREFIX"/>
+            <p type="String" mandatory="true" n="CORE_BAGKEYPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMIN"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMAX"/>
+            <p type="String" mandatory="true" n="CORE_MESSAGEPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMIN"/>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMAX"/>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_PROJECT_LIST_FOR_COMBO">
+        <i/>
+        <o>
+            <p type="List" mandatory="true" n="CORE_LIST_NAME"/>
+            <p type="List" mandatory="true" n="CORE_LIST"/>
+        </o>
+    </service>
+    <service name="AURORA_DICT_PROJECT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_PROJECT_UPDATE">
+        <i>
+            <p type="String" mandatory="true" n="CORE_OWNEROID"/>
+            <p type="String" mandatory="true" n="CORE_OID"/>
+            <p type="String" mandatory="true" n="CORE_NAME"/>
+            <p type="String" mandatory="true" n="CORE_PACKAGEPREFIX"/>
+            <p type="String" mandatory="true" n="CORE_BAGKEYPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMIN"/>
+            <p type="int" mandatory="true" n="CORE_BAGKEYMAX"/>
+            <p type="String" mandatory="true" n="CORE_MESSAGEPREFIX"/>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMIN"/>
+            <p type="int" mandatory="true" n="CORE_MESSAGEMAX"/>
+        </i>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_FOR_CMS">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_ITEM_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_ITEM_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_ITEM_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_ITEM_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_REFERENCE_DATA_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_ROLE_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_ROLE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_GROUP_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_MENU_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_MENU_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_ROLE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_SELECTION_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_SERVICE_INFO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_SERVICE_LIST_FOR_CMS">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_SERVICE_LIST_FOR_EDS">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_TITLE_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_TITLE_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_TITLE_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_TITLE_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_TITLE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_CONTACT_INFO_SELECT">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_CONTACT_INFO_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_GROUP_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_GROUP_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_GROUP_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_GROUP_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_GROUP_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_ALL_ROLE_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_GROUP_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_GROUP_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_ROLE_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_ROLE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_SELECT">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_INFO_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_LIST_FOR_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_USER_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_VISUAL_COMPONENT_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_VISUAL_COMPONENT_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_VISUAL_COMPONENT_LIST_FOR_COMBO">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_VISUAL_COMPONENT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DICT_VISUAL_COMPONENT_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_DOMAIN_USER_LIST">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_OUTPUT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_ROLE_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_ROLE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_SERVICE_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_SERVICE_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_SERVICE_INPUT_LIST_FOR_TREE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_SERVICE_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_TEST_DATA_LIST_FOR_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_TEST_DATA_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_TIME_CREATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_TIME_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_TIME_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_PROC_PROCESS_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AURORA_UTILITY_CACHE_REFRESH">
+        <i/>
+        <o/>
+    </service>
+    <service name="AUTHENTICATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="AUTHORIZE">
+        <i/>
+        <o/>
+    </service>
+    <service name="EXECUTE_PROCESS">
+        <i/>
+        <o/>
+    </service>
+    <service name="PROJECTS_ADD">
+        <i/>
+        <o/>
+    </service>
+    <service name="PROJECTS_DELETE">
+        <i/>
+        <o/>
+    </service>
+    <service name="PROJECTS_DELETE_PROJECTS_WITH_CONFIGURATION">
+        <i/>
+        <o/>
+    </service>
+    <service name="PROJECTS_GET_PROJECTS_WITH_CONFIGURATION">
+        <i/>
+        <o/>
+    </service>
+    <service name="PROJECTS_UPDATE">
+        <i/>
+        <o/>
+    </service>
+    <service name="REPORT_MUSTERI_BILGILERI">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_DELETE_URUN">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_INSERT_URUN">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_LIST_BAYI">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_LIST_BOLGE">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_LIST_DAGITIM">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_LIST_URUN">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_UPDATE_DAGITIM">
+        <i/>
+        <o/>
+    </service>
+    <service name="SAMPLE_UPDATE_URUN">
+        <i/>
+        <o/>
+    </service>
+    <service name="TEMP_TEST_SERVICE">
+        <i/>
+        <o/>
+    </service>
+    <service name="TEST_ADD_TWO_NUMBER">
+        <i/>
+        <o/>
+    </service>
+    <service name="TEST_CHANGE_COLUMNS">
+        <i/>
+        <o/>
+    </service>
+    <service name="TEST_CREATE_NEW_TABLE">
+        <i/>
+        <o/>
+    </service>
+    <service name="USERLIST">
+        <i/>
+        <o/>
+    </service>
+</serviceList>
+

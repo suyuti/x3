@@ -1,0 +1,94 @@
+<ebml v="@VERSION@" pid="PP_ALOMKK.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Emtia Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,130,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">10,160,381,321</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="EMTIA_CODE" width="130" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Emtia Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="EMTIA_DESC" width="197" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Emtia A&#xe7;ıklaması">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.EMTIA_CODE">
+                    <style>
+                        <p name="bounds">135,40,132,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblAloMkk">
+                    <style>
+                        <p name="bounds">20,40,77,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Emtia Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.EMTIA_DESC">
+                    <style>
+                        <p name="bounds">135,80,133,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">20,80,103,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Emtia A&#xe7;ıklama</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btClear">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">160,130,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Temizle">
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.EMTIA_CODE"/>
+                <p m="setText" id="Page.EMTIA_DESC"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btClear">
+                <ref>Temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

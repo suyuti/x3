@@ -1,0 +1,104 @@
+<ebml language="tr" pid="CSV.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">CSV Dosya İşleme</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgCSV">
+                    <style>
+                        <p name="borderVisible">false</p>
+                        <p name="bounds">5,25,1000,637</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_CSV</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="alertFileNotSelected" type="action"/>
+            <lC ref="clean" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="enableLoadBtn" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled" rule="rgCSV_R_ENABLE_LOAD_BTN">true</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled" rule="!rgCSV_R_ENABLE_LOAD_BTN">false</p>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setText">Y&#xfc;kle</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+            </lC>
+            <lC ref="uploadCSV" type="action">
+                <p id="Page.rgCSV.Page.pnlMain.txpCSV" m="setText">
+                    <comp id="Page.rgCSV.Page.pnlMain.fpCSVFile" m="getContent"/>
+                </p>
+                <var id="rgCSV_FileName">
+                    <comp id="Page.rgCSV.Page.pnlMain.fpCSVFile" m="getFileNameWithoutExtension"/>
+                </var>
+                <p id="Page.rgCSV.Page.pnlMain.fpCSVFile" m="setBinary" rule="rgCSV_R_FILE_COMPRESSED">true</p>
+                <rC rule="R_TH104_PDF_CREATE_SELECTED" s="RPT_MKK_COMMON_UPLOAD_CSV" status="0">
+                    <inputs>
+                        <p id="Page.rgCSV.Page.pnlMain.txpCSV" m="getText" n="CSV_TEXT"/>
+                        <p id="Page.rgCSV.Page.pnlMain.cmMsgFunction" m="getSelectedText" n="MSG_FUNCTION_OID"/>
+                        <var id="rgCSV_FileName" n="FILE_NAME"/>
+                        <var id="rgCSV_VAR_FILE_IS_COMPRESSED" n="ZIP_FILE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgCSV.Page.pnlMain.txpError" m="getText" n="ERROR"/>
+                    </outputs>
+                </rC>
+                <rC rule="!R_TH104_PDF_CREATE_SELECTED" s="MKK_COMMON_UPLOAD_CSV" status="0">
+                    <inputs>
+                        <p id="Page.rgCSV.Page.pnlMain.txpCSV" m="getText" n="CSV_TEXT"/>
+                        <p id="Page.rgCSV.Page.pnlMain.cmMsgFunction" m="getSelectedText" n="MSG_FUNCTION_OID"/>
+                        <var id="rgCSV_FileName" n="FILE_NAME"/>
+                        <var id="rgCSV_VAR_FILE_IS_COMPRESSED" n="ZIP_FILE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgCSV.Page.pnlMain.txpError" m="getText" n="ERROR"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgCSV.Page.pnlMain.txpCSV" m="setText"/>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clean</ref>
+            </lC>
+            <lC id="Page.rgCSV.Page.pnlMain.fpCSVFile" n="fileSelected" type="event">
+                <ref>enableLoadBtn</ref>
+            </lC>
+            <lC id="Page.rgCSV.Page.pnlMain.cmMsgFunction" n="actionPerformed" type="event">
+                <ref>enableLoadBtn</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>uploadCSV</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset>
+        <rule id="R_TH104_PDF_CREATE_SELECTED" op="EQ" source="comp:Page.rgCSV.Page.pnlMain.cmMsgFunction" sourceMethod="getSelectedValue" target="const:TH104- PDF Dosyası Oluşturma Csv"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

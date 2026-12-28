@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+
+  <section>
+    <entry key="server" value="$weblogic.Name$"/>
+  </section>
+
+  <!--  
+       =========================================================
+       Konfigurasyon dosyalarinin yuklenmesini saglayan Jfig kutuphanesi,
+       JVM'e gecilen parametrelerin konfigurasyon dosyasinda kullanilmasina izin veriyor.
+       Bu ozellik kullanilarak Weblogic instance acilislarinda uygulamaya gecilen DOMAIN_NAME ve SERVER_NAME
+       degerlerine karsilik gelen ifadeler ksp_config.xml dosyasinda kullanilmistir.
+       $domain$ = DOMAIN_NAME
+       $weblogic.Name$ = SERVER_NAME veya INSTANCE_NAME
+       
+       GENERAL PARAMETERS
+       serverName :  can get engine definition according to server name
+       instanceId : used by session parameter which called CORE_INSTANCE_ID and CORE_ENVIRONMENT
+       mernisQueryEnvironment : refers ENVIRONMENT column of MERNIS_INQUIRIES
+       queueConnectionFactories, topicConnectionFactories : factory definitions
+       webServiceTestUrl : test for XML, IVR, MOM channels it refers server base URL 
+       buttonSetColorRGB : used by session parameter which called CORE_BUTTONSET_COLOR
+       tempFileDir : when create temporary file  it refers directory
+       hibernateDataSources: which datasources hibernate will generate while starting application 
+       ========================================================= 
+  --> 
+  <section name="general">
+    <entry key="serverName" value="$weblogic.Name$"/> 
+    <entry key="instanceId" value="@TEMPLATE_COMMON_VAR.MKS_INSTANCE_NAME@"/>
+    <entry key="mernisQueryEnvironment" value="@TEMPLATE_COMMON_VAR.MKS_DOMAIN@"/>
+    <entry key="hibernateDataSources" value="@TEMPLATE_COMMON_VAR.HIBERNATE_DATASOURCES@"/>
+	<entry key="generalParamKey" value="bWtrU2VjcmV0OTAwMDAwMA=="/>
+	<entry key="environmentDesc" value=@TEMPLATE_COMMON_VAR.ENVIRONMENT_DESC@/>
+ 
+	<!-- JMS Begin -->
+    <entry key="queueConnectionFactories"    value="@TEMPLATE_COMMON_VAR.QUEUE_CONN_FACTORIES@"/>
+    <entry key="topicConnectionFactories"    value="@TEMPLATE_COMMON_VAR.TOPIC_CONN_FACTORIES@"/>
+    <entry key="WL_JMS_XA_CONN_FACT"         value="@TEMPLATE_COMMON_VAR.WL_CONN_FACTORY_QUEUES@"/>
+    <entry key="TVS_JMS_CONN_FACT"      	 value="@TEMPLATE_COMMON_VAR.TVS_CONN_FACTORY_QUEUES@"/>   
+    <entry key="BISTECH_JMS_CONN_FACT"   	 value="@TEMPLATE_COMMON_VAR.BISTECH_CONN_FACTORY_QUEUES@"/>    
+    <entry key="WL_FOREIGN_JMS_XA_CONN_FACT" value="@TEMPLATE_COMMON_VAR.WL_CONN_FACTORY_TOPICS@"/>
+    
+    <!-- ReconnectBlockingMillis (Default Value : 60000) -->
+    <entry key="WL_RECONNECT_BLOCKING" 		   value="60000"/>
+    <entry key="BISTECH_RECONNECT_BLOCKING" 	   value="60000"/>
+    <entry key="TVS_RECONNECT_BLOCKING" 	   value="60000"/>
+    
+    <!-- TotalReconnectPeriodMillis (Default Value : -1) -->
+    <entry key="WL_TOTAL_RECONNECT_PERIOD"     value="-1"/>
+    <entry key="BISTECH_TOTAL_RECONNECT_PERIOD" value="-1"/>
+    <entry key="TVS_TOTAL_RECONNECT_PERIOD"    value="-1"/>
+    
+    <!-- JMS End -->
+     
+    <entry key="webServiceTestUrl" value="@TEMPLATE_COMMON_VAR.WEBSERVICE_TEST_URL@"/>
+    <entry key="buttonSetColorRGB" value="@TEMPLATE_COMMON_VAR.BUTTON_SET_COLOR_RGB@"/>
+    <entry key="tempFileDir" value="@TEMPLATE_COMMON_VAR.TEMP_FILE_DIR@"/>
+    <entry key="ftpPoolSize" value="@TEMPLATE_COMMON_VAR.FTP_POOL_SIZE@"/>
+    <entry key="missingClassStopServerParam" value="@TEMPLATE_COMMON_VAR.MISSING_CLASS_STOP_SERVER_PARAM@"/>
+  </section>
+  
+  <!-- 
+       =========================================================
+       SMTP used by MailUtil for SMTP Authentication
+       ========================================================= 
+  -->
+  
+  <section name="smtp">
+    <entry key="host" value="ulaksmtp.mkk.com.tr"/>
+    <entry key="auth" value="true"/>
+    <entry key="userName" value="@TEMPLATE_COMMON_VAR.SMTP_USERNAME@"/>
+    <entry key="password" value="@TEMPLATE_COMMON_VAR.SMTP_PASSWORD@"/>
+    <entry key="fromAddress" value="@TEMPLATE_COMMON_VAR.SMTP_FROM_ADDRESS@"/>
+    <entry key="sendFlag" value="@TEMPLATE_COMMON_VAR.SMTP_SEND_FLAG@"/>
+  </section>
+  
+  <!--  
+       =========================================================
+       REPORT PARAMETERS
+       directoryName : when copy file to SFTP it refers remote file name or used by reports for directory name
+       reportUrl : when get file from URL it refers URL name
+       jrxmlRootPath : used by jasper sp converter, it refers jrxml root path
+       ========================================================= 
+  -->
+  
+  <section name="report">
+    <entry key="jrxmlRootPath" value="@TEMPLATE_COMMON_VAR.JRXML_ROOT_PATH@"/>
+    <entry key="jasperCompileTempPath" value="@TEMPLATE_COMMON_VAR.JASPER_COMPILE_TEMP_PATH@"/>
+  </section>
+  
+    <!-- 
+      =========================================================
+      QUARTZ DEPENDENCIES
+      ========================================================= 
+  -->  
+  <section name="quartz-batch">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="BATCH"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_BATCH_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>      
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  </section>
+  
+  -->  
+  <section name="quartz-batch-tvs">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_BATCH_TVS_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="BATCH_TVS"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_BATCH_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ6_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>      
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  </section>      
+  
+  <section name="quartz-engine">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.scheduler.batchTriggerAcquisitionMaxCount" value="@TEMPLATE_COMMON_VAR.QRTZ_BATCH_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ2_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  </section>
+  
+  
+    <section name="quartz-engine-critical">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_CRITICAL_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE_CRITICAL"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_CRITICAL_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.scheduler.batchTriggerAcquisitionMaxCount" value="@TEMPLATE_COMMON_VAR.QRTZ_BATCH_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ3_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  	</section>
+  	
+  	 <section name="quartz-engine-oi">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_OI_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE_OI"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_OI_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ4_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  	</section>
+  	
+  	<section name="quartz-engine-tvs">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TVS_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE_TVS"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TVS_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ5_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  	</section>
+  	
+  	<section name="quartz-engine-edistress">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_EDISTRESS_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE_EDISTRESS"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_EDISTRESS_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ7_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  	</section>
+  	
+  	 <section name="quartz-engine-turib">
+      <entry key="status" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_STATUS@"/>
+      <entry key="admin" value="@TEMPLATE_INSTANCE_VAR.QRTZ_ENGINE_TURIB_ADMIN@"/>
+      <entry key="org.quartz.scheduler.instanceName" value="ENGINE_TURIB"/>
+      <entry key="org.quartz.scheduler.instanceId" value="instance_$weblogic.Name$"/>
+      <entry key="org.quartz.threadPool.class" value="org.quartz.simpl.SimpleThreadPool"/>
+      <entry key="org.quartz.threadPool.threadCount" value="@TEMPLATE_COMMON_VAR.QRTZ_ENGINE_TURIB_THREADPOOL_THREAD_COUNT@"/>
+      <entry key="org.quartz.threadPool.threadPriority" value="5"/>
+      <entry key="org.quartz.jobStore.misfireThreshold" value="60000"/>
+      <entry key="org.quartz.jobStore.clusterCheckinInterval" value="300000"/>
+      <entry key="org.quartz.jobStore.class" value="org.quartz.impl.jdbcjobstore.JobStoreCMT"/>
+      <entry key="org.quartz.jobStore.driverDelegateClass" value="org.quartz.impl.jdbcjobstore.oracle.weblogic.WebLogicOracleDelegate"/>
+      <entry key="org.quartz.jobStore.nonManagedTXDataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.useProperties" value="false"/>
+      <entry key="org.quartz.jobStore.dataSource" value="quartzDS"/>
+      <entry key="org.quartz.jobStore.tablePrefix" value="MKS3_QRTZ8_"/>
+      <entry key="org.quartz.jobStore.isClustered" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.jndiURL" value="QuartzDS"/>
+      <entry key="org.quartz.scheduler.skipUpdateCheck" value="true"/>
+      <entry key="org.quartz.dataSource.quartzDS.validationQuery" value="select 1 from dual"/>
+  	</section>
+  
+  <section name="log">
+    <entry key="showHibernateSql" value="0"/>    
+  </section>  
+  
+    <!-- 
+  	=========================================================
+       Hazelcast Cache Configs
+  	========================================================= 
+  -->
+  <section name="hazelcast">
+   	<!-- enabled / disabled -->
+	<entry key="status" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_STATUS@"/>
+    <entry key="instanceName" value="$weblogic.Name$"/>
+    <entry key="clusterMemberList" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_MEMBER_LIST@"/>
+    <entry key="port" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_PORT@"/>
+    <entry key="clusterGroupName" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_CLUSTER_GROUP_NAME@"/>
+    <!-- true / false -->
+    <entry key="isAdmin" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_ADMIN@"/>
+    <entry key="maxNoHeartbeatParam" value="120"/>
+    <entry key="hazelcastGroupNames" value="@TEMPLATE_INSTANCE_VAR.HAZELCAST_GROUP_NAMES@"/>
+  </section>
+
+</configuration>

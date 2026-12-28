@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FindBugsFilter>
+
+	<Match>
+		<Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2,NM_SAME_SIMPLE_NAME_AS_SUPERCLASS,REC_CATCH_EXCEPTION,SE_BAD_FIELD,SQL_PREPARED_STATEMENT_GENERATED_FROM_NONCONSTANT_STRING" />
+	</Match>
+	
+	<Match>
+		<Class name="~tr.com.mkk.ksp.*.orm.*" />
+		<Bug pattern="NM_CLASS_NOT_EXCEPTION" />
+	</Match>
+
+	<Match>
+		<Class name="tr.com.mkk.ksp.unknownshare.BP12" />
+		<Method name="totalAmountControl"/>
+		<Bug pattern="RV_RETURN_VALUE_IGNORED,UC_USELESS_OBJECT" />
+	</Match>
+	<Match>
+		<Class name="tr.com.mkk.ksp.unknownshare.BP12CSV" />
+		<Method name="processMessage_NEW_REGISTRATION_CSV"/>
+		<Bug pattern="RV_RETURN_VALUE_IGNORED,UC_USELESS_OBJECT" />
+	</Match>
+	<Match>
+		<Class name="tr.com.mkk.ksp.unknownshare.presentation.aurora.BP12AU" />
+		<Method name="save"/>
+		<Bug pattern="RV_RETURN_VALUE_IGNORED" />
+	</Match>
+	<Match>
+		<Class name="tr.com.mkk.ksp.unknownshare.tvs.BP12WS" />
+		<Method name="processMesssage"/>
+		<Bug pattern="RV_RETURN_VALUE_IGNORED" />
+	</Match>
+	
+	<Match>
+		<Class name="tr.com.mkk.ksp.rightusing.presentation.aurora.HK63AU" />
+		<Bug pattern="NM_METHOD_NAMING_CONVENTION" />
+	</Match>
+
+	<Match>
+		<Class name="~.*\.*Test" />
+	</Match>
+
+	<Match>
+		<Class name="java.sql.Clob" />
+		<Bug pattern="SE_BAD_FIELD" />
+	</Match>
+
+	<Match>
+		<Class name="java.sql.Blob" />
+		<Bug pattern="SE_BAD_FIELD" />
+	</Match>
+
+</FindBugsFilter>

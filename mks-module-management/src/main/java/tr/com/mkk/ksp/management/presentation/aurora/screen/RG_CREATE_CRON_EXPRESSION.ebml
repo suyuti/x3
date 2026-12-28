@@ -1,0 +1,730 @@
+<ebml v="@VERSION@" pid="RG_CREATE_CRON_EXPRESSION.ebml" size="500x400" type="2" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="rgCreateCron">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">0</p>
+                    <p name="pageSize">500,400</p>
+                    <p name="popup">true</p>
+                    <p name="title">Cron Expression Oluştur</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbDayOfWeek">
+                    <style>
+                        <p name="bounds">25,205,100,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Haftanın G&#xfc;nleri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.CopyOflbMinute">
+                    <style>
+                        <p name="bounds">25,60,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dakika</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbHour">
+                    <style>
+                        <p name="bounds">25,110,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Saat</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbDayOfMonth">
+                    <style>
+                        <p name="bounds">25,155,100,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Ay G&#xfc;n&#xfc;</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbMonth">
+                    <style>
+                        <p name="bounds">25,255,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Ay</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbYear">
+                    <style>
+                        <p name="bounds">25,305,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Yıl</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="rgCreateCron.txtCron">
+                    <style>
+                        <p name="bounds">105,360,225,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbCron">
+                    <style>
+                        <p name="bounds">25,360,50,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Cron</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="rgCreateCron.btnCreateCron">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">345,310,115,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Cron Oluştur</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="rgCreateCron.btnTestCron">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">345,335,115,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Test Et</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listDaysOfWeek">
+                    <style>
+                        <p name="bounds">150,210,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listMonths">
+                    <style>
+                        <p name="bounds">150,260,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listDaysOfMonth">
+                    <style>
+                        <p name="bounds">150,160,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listHours">
+                    <style>
+                        <p name="bounds">150,110,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSDateUtility" id="rgCreateCron.duYears">
+                    <style>
+                        <p name="bounds">385,25,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listYears">
+                    <style>
+                        <p name="bounds">150,310,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="rgCreateCron.rgTest">
+                    <style>
+                        <p name="bounds">230,335,35,40</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_SCHEDULED_JOBS</p>
+                        <p name="title">&#xc7;alışma Zamanları</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listMinutes">
+                    <style>
+                        <p name="bounds">150,60,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSMath" id="rgCreateCron.mathCounter">
+                    <style>
+                        <p name="bounds">405,90,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="rgCreateCron.listSeconds">
+                    <style>
+                        <p name="bounds">150,10,180,50</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,10,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lblSecond">
+                    <style>
+                        <p name="bounds">25,20,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Saniye</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="rgCreateCron.btnTransferCron">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">345,360,115,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Ekrana Aktar</p>
+                        <p name="toolTipText">Oluşturulan Cron Expression ekrana aktarılır</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="rgCreateCron.lbTempCron">
+                    <style>
+                        <p name="bounds">420,160,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="CREATE_CRON">
+                <rC status="0" s="MKK_BATCH_CREATE_CRON_EXPRESSION">
+                    <inputs>
+                        <p m="getSelectedText" n="DAYS_OF_WEEK" id="rgCreateCron.listDaysOfWeek"/>
+                        <p m="getSelectedText" n="YEARS" id="rgCreateCron.listYears"/>
+                        <p m="getSelectedText" n="HOURS" id="rgCreateCron.listHours"/>
+                        <p m="getSelectedText" n="DAYS_OF_MONTH" id="rgCreateCron.listDaysOfMonth"/>
+                        <p m="getSelectedText" n="MONTHS" id="rgCreateCron.listMonths"/>
+                        <p m="getSelectedText" n="MINUTES" id="rgCreateCron.listMinutes"/>
+                        <p m="getSelectedText" n="SECONDS" id="rgCreateCron.listSeconds"/>
+                    </inputs>
+                    <outputs>
+                        <p m="getText" n="CRON_EXPRESSION" id="rgCreateCron.txtCron"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC type="action" ref="DOUBLE_CLICK_MONTH_DAYS">
+                <p m="cleanup" id="rgCreateCron.listDaysOfMonth"/>
+            </lC>
+            <lC type="action" ref="DOUBLE_CLICK_WEEK_DAYS">
+                <p m="cleanup" id="rgCreateCron.listDaysOfWeek"/>
+            </lC>
+            <lC type="action" ref="INCREASE_ONE">
+                <var id="COUNTER">
+                    <comp m="add" id="rgCreateCron.mathCounter">
+                        <var id="COUNTER"/>
+                        <value>1</value>
+                    </comp>
+                </var>
+            </lC>
+            <lC type="action" ref="LOAD_DAYS">
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>*</value>
+                    <value>HER G&#xdc;N</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>2-6</value>
+                    <value>HAFTA İ&#xc7;İ HER G&#xdc;N</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>2</value>
+                    <value>PAZARTESİ</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>3</value>
+                    <value>SALI</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>4</value>
+                    <value>&#xc7;ARŞAMBA</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>5</value>
+                    <value>PERŞEMBE</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>6</value>
+                    <value>CUMA</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>7</value>
+                    <value>CUMARTESİ</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfWeek">
+                    <value>1</value>
+                    <value>PAZAR</value>
+                </p>
+            </lC>
+            <lC type="action" ref="LOAD_HOURS">
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>*</value>
+                    <value>HER SAAT</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>00</value>
+                    <value>00</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>01</value>
+                    <value>01</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>02</value>
+                    <value>02</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>03</value>
+                    <value>03</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>04</value>
+                    <value>04</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>05</value>
+                    <value>05</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>06</value>
+                    <value>06</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>07</value>
+                    <value>07</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>08</value>
+                    <value>08</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>09</value>
+                    <value>09</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>10</value>
+                    <value>10</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>11</value>
+                    <value>11</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>12</value>
+                    <value>12</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>13</value>
+                    <value>13</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>14</value>
+                    <value>14</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>15</value>
+                    <value>15</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>16</value>
+                    <value>16</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>17</value>
+                    <value>17</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>18</value>
+                    <value>18</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>19</value>
+                    <value>19</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>20</value>
+                    <value>20</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>21</value>
+                    <value>21</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>22</value>
+                    <value>22</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listHours">
+                    <value>23</value>
+                    <value>23</value>
+                </p>
+            </lC>
+            <lC type="action" ref="LOAD_MINUTES">
+                <var rule="IS_COUNTER_MAX" id="COUNTER">0</var>
+                <p m="addItem" id="rgCreateCron.listMinutes">
+                    <var id="COUNTER"/>
+                    <var id="COUNTER"/>
+                </p>
+                <ref rule="!IS_COUNTER_MAX">INCREASE_ONE</ref>
+                <ref rule="!IS_COUNTER_MAX">LOAD_MINUTES</ref>
+            </lC>
+            <lC type="action" ref="LOAD_MONTH_DAYS">
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>*</value>
+                    <value>HER G&#xdc;N</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>L</value>
+                    <value>AYIN SON G&#xdc;N&#xdc;</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>LW</value>
+                    <value>AYIN SON HAFTAİ&#xc7;İ G&#xdc;N&#xdc;</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>1</value>
+                    <value>1</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>2</value>
+                    <value>2</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>3</value>
+                    <value>3</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>4</value>
+                    <value>4</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>5</value>
+                    <value>5</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>6</value>
+                    <value>6</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>7</value>
+                    <value>7</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>8</value>
+                    <value>8</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>9</value>
+                    <value>9</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>10</value>
+                    <value>10</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>11</value>
+                    <value>11</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>12</value>
+                    <value>12</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>13</value>
+                    <value>13</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>14</value>
+                    <value>14</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>15</value>
+                    <value>15</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>16</value>
+                    <value>16</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>17</value>
+                    <value>17</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>18</value>
+                    <value>18</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>19</value>
+                    <value>19</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>20</value>
+                    <value>20</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>21</value>
+                    <value>21</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>22</value>
+                    <value>22</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>23</value>
+                    <value>23</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>24</value>
+                    <value>24</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>25</value>
+                    <value>25</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>26</value>
+                    <value>26</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>27</value>
+                    <value>27</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>28</value>
+                    <value>28</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>29</value>
+                    <value>29</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>30</value>
+                    <value>30</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listDaysOfMonth">
+                    <value>31</value>
+                    <value>31</value>
+                </p>
+            </lC>
+            <lC type="action" ref="LOAD_MONTHS">
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>*</value>
+                    <value>HER AY</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>1</value>
+                    <value>OCAK</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>2</value>
+                    <value>ŞUBAT</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>3</value>
+                    <value>MART</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>4</value>
+                    <value>NİSAN</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>5</value>
+                    <value>MAYIS</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>6</value>
+                    <value>HAZİRAN</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>7</value>
+                    <value>TEMMUZ</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>8</value>
+                    <value>AĞUSTOS</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>9</value>
+                    <value>EYL&#xdc;L</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>10</value>
+                    <value>EKİM</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>11</value>
+                    <value>KASIM</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listMonths">
+                    <value>12</value>
+                    <value>ARALIK</value>
+                </p>
+            </lC>
+            <lC type="action" ref="LOAD_SECONDS">
+                <var rule="IS_COUNTER_MAX" id="COUNTER">0</var>
+                <p m="addItem" id="rgCreateCron.listSeconds">
+                    <var id="COUNTER"/>
+                    <var id="COUNTER"/>
+                </p>
+                <ref rule="!IS_COUNTER_MAX">INCREASE_ONE</ref>
+                <ref rule="!IS_COUNTER_MAX">LOAD_SECONDS</ref>
+            </lC>
+            <lC type="action" ref="LOAD_YEARS">
+                <var id="YEAR1">
+                    <comp m="addYear" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>1</value>
+                    </comp>
+                </var>
+                <var id="YEAR2">
+                    <comp m="addYear" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>2</value>
+                    </comp>
+                </var>
+                <var id="YEAR3">
+                    <comp m="addYear" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>3</value>
+                    </comp>
+                </var>
+                <var id="YEAR4">
+                    <comp m="addYear" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>4</value>
+                    </comp>
+                </var>
+                <var id="YEAR5">
+                    <comp m="addYear" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>5</value>
+                    </comp>
+                </var>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <value>*</value>
+                    <value>T&#xdc;M YILLAR</value>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="$today"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR1"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR1"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR2"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR2"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR3"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR3"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR4"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR4"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+                <p m="addItem" id="rgCreateCron.listYears">
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR5"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                    <comp m="formatDate" id="rgCreateCron.duYears">
+                        <var id="YEAR5"/>
+                        <value>yyyyMMdd</value>
+                        <value>yyyy</value>
+                    </comp>
+                </p>
+            </lC>
+            <lC type="action" ref="OPEN_TEST_POPUP">
+                <p m="setText" id="rgCreateCron.rgTest.rgScheduledTimes.txtCronExpression">
+                    <comp m="getText" id="rgCreateCron.txtCron"/>
+                </p>
+                <p m="showPopup" id="rgCreateCron.rgTest"/>
+            </lC>
+            <lC type="action" ref="PAGE_LOAD">
+                <p m="clear" id="rgCreateCron.listSeconds"/>
+                <p m="clear" id="rgCreateCron.listDaysOfWeek"/>
+                <p m="clear" id="rgCreateCron.listMonths"/>
+                <p m="clear" id="rgCreateCron.listDaysOfMonth"/>
+                <p m="clear" id="rgCreateCron.listHours"/>
+                <p m="clear" id="rgCreateCron.listYears"/>
+                <p m="clear" id="rgCreateCron.listMinutes"/>
+                <p m="setText" id="rgCreateCron.lbTempCron"/>
+                <p m="setText" id="rgCreateCron.txtCron"/>
+                <ref>LOAD_MONTHS</ref>
+                <ref>LOAD_MONTH_DAYS</ref>
+                <ref>LOAD_HOURS</ref>
+                <ref>LOAD_YEARS</ref>
+                <ref>LOAD_DAYS</ref>
+                <ref>LOAD_MINUTES</ref>
+                <ref>LOAD_SECONDS</ref>
+            </lC>
+            <lC type="action" ref="TRANSFER_CRON">
+                <p m="setText" id="rgCreateCron.lbTempCron">
+                    <comp m="getText" id="rgCreateCron.txtCron"/>
+                </p>
+            </lC>
+            <lC type="event" n="actionPerformed" id="rgCreateCron.btnCreateCron">
+                <ref>CREATE_CRON</ref>
+            </lC>
+            <lC type="event" n="pageLoad" id="rgCreateCron">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC type="event" n="mouseDoubleClicked" id="rgCreateCron.listDaysOfMonth">
+                <ref>DOUBLE_CLICK_MONTH_DAYS</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="rgCreateCron.btnTestCron">
+                <ref>OPEN_TEST_POPUP</ref>
+            </lC>
+            <lC type="event" n="mouseDoubleClicked" id="rgCreateCron.listDaysOfWeek">
+                <ref>DOUBLE_CLICK_WEEK_DAYS</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="rgCreateCron.btnTransferCron">
+                <ref>TRANSFER_CRON</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="COUNTER">0</var>
+        <var id="SECOND_MINUTE_MAX">60</var>
+        <var id="YEAR1"/>
+        <var id="YEAR2"/>
+        <var id="YEAR3"/>
+        <var id="YEAR4"/>
+        <var id="YEAR5"/>
+    </data>
+    <ruleset>
+        <rule source="var:COUNTER" target="var:SECOND_MINUTE_MAX" op="EQ" id="IS_COUNTER_MAX"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

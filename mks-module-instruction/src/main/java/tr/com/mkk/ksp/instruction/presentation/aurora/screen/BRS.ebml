@@ -1,0 +1,981 @@
+<ebml language="tr" pid="BRS.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Bakiye Sorgulama Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlBalanceReq">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,10,1000,229</p>
+                        <p name="title">Bakiye Sorgulama</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlBalanceReq.lblSecCode">
+                        <style>
+                            <p name="bounds">20,20,77,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">* Kurum Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlBalanceReq.PPSecCode">
+                        <style>
+                            <p name="bounds">110,20,120,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">8</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYELER</p>
+                            <p name="inputs">Page.pnlBalanceReq.PPSecCode~Page.pnlBalanceReq.PPSecCode.Page.txtMemberId$</p>
+                            <p name="outputs">Page.pnlBalanceReq.PPSecCode.Page.DefaultTable.MEMBER_ID~Page.pnlBalanceReq.PPSecCode$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlBalanceReq.lblAccNo">
+                        <style>
+                            <p name="bounds">20,50,68,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">* Hesap No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlBalanceReq.PPAccountNo">
+                        <style>
+                            <p name="bounds">110,50,120,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">16</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_UYE_HESAP_NEW</p>
+                            <p name="inputs">Page.pnlBalanceReq.PPSecCode~Page.pnlBalanceReq.PPAccountNo.Page.UYE_KODU$Page.pnlBalanceReq.PPAccountNo~Page.pnlBalanceReq.PPAccountNo.Page.HESAP_NO$</p>
+                            <p name="outputs">Page.pnlBalanceReq.PPAccountNo.Page.DefaultTable.ACC_NO~Page.pnlBalanceReq.PPAccountNo$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlBalanceReq.lblSubAccNo">
+                        <style>
+                            <p name="bounds">20,80,89,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">* Alt Hesap No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlBalanceReq.lblMic">
+                        <style>
+                            <p name="bounds">20,110,32,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">MIC</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlBalanceReq.PPMic">
+                        <style>
+                            <p name="bounds">110,110,120,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">4</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_MIC</p>
+                            <p name="inputs">Page.pnlBalanceReq.PPMic~Page.pnlBalanceReq.PPMic.Page.MIC_KODU$</p>
+                            <p name="outputs">Page.pnlBalanceReq.PPMic.Page.DefaultTable.MIC_KODU~Page.pnlBalanceReq.PPMic$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlBalanceReq.lblIsin">
+                        <style>
+                            <p name="bounds">20,140,29,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlBalanceReq.PPIsin">
+                        <style>
+                            <p name="bounds">110,140,120,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="contentType">AlphaNumeric</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">12</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_ISIN_MIC</p>
+                            <p name="inputs">Page.pnlBalanceReq.PPMic~Page.pnlBalanceReq.PPIsin.Page.txtmickod$Page.pnlBalanceReq.PPIsin~Page.pnlBalanceReq.PPIsin.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlBalanceReq.PPIsin.Page.DefaultTable.ISIN_KODU~Page.pnlBalanceReq.PPIsin$Page.pnlBalanceReq.PPIsin.Page.DefaultTable.MIC_KODU~Page.pnlBalanceReq.PPMic$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlBalanceReq.btnSorgula">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">120,170,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sorgula</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlBalanceReq.tblSearchResult">
+                        <style>
+                            <p name="bounds">320,20,670,199</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIC" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="MIC" type="TEXT_ADAPTER" visible="true" width="130">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="180">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADD_DEF" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="140">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACCOUNT" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Bakiye" type="CURRENCY_ADAPTER" visible="true" width="175">
+                                        <style>
+                                            <p name="bounds">0,0,73,25</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">23,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlBalanceReq.cmbSubAccNo">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">110,80,200,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_ALT_HESAP</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlBalanceReq.rgnTranx">
+                        <style>
+                            <p name="bounds">10,160,500,120</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_BRS_TRANSACTION</p>
+                            <p name="title">Talimat Hareket Kaydı</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlBalanceReq.hdntxttrue">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">250,140,35,20</p>
+                            <p name="editable">false</p>
+                            <p name="readOnly">true</p>
+                            <p name="text">true</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlIncomings">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,235,1000,220</p>
+                        <p name="title">GELECEKLER</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIncomings.rdbBekleyen">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">10,15,80,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="selected">true</p>
+                            <p name="text">Bekleyen</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIncomings.rdbGerceklesen">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">110,15,99,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Ger&#xe7;ekleşen</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIncomings.rdbIptal">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">230,15,69,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">İptal</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlIncomings.rdbHepsi">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">300,15,80,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hepsi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlIncomings.tblIncomings">
+                        <style>
+                            <p name="bounds">10,40,980,169</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_ID" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Talimat Id" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_ORDER" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Talimat Sıra" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_STATU" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Talimat Durum" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_CODE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Talimat Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MEMBER" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="&#xdc;ye(Nereden)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BALANCE" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Hesap(Nereden)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_BALANCE" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Alt Hesap(Nereden)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIC" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="MIC" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADD_DEF" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AMOUNT" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Adet" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">23,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AMOUNT_END" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kalan Adet" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">23,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_STRT_DATE" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Tarih(Başlangı&#xe7;)" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_STRT_HOUR" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Saat(Başlangı&#xe7;)" type="TIME_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_FNSH_DATE" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Tarih(Bitiş)" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_FNSH_HOUR" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Saat(Bitiş)" type="TIME_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PARCALI" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Par&#xe7;alı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ONCELIK" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="&#xd6;ncelik" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJ_ID" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="OBJ_ID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlIncomings.txtHdnRadValInc">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">370,14,110,25</p>
+                            <p name="editable">false</p>
+                            <p name="text">BK</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlOutgoings">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,455,1000,220</p>
+                        <p name="title">GİDECEKLER</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlOutgoings.rdbBekleyen">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">10,14,84,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="selected">true</p>
+                            <p name="text">Bekleyen</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlOutgoings.rdbGerceklesen">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">110,13,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Ger&#xe7;ekleşen</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlOutgoings.rdbIptal">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">230,14,62,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">İptal</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlOutgoings.rdbHepsi">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">300,14,68,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hepsi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlOutgoings.tblOutgoings">
+                        <style>
+                            <p name="bounds">10,40,980,168</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_ID" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Talimat Id" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_ORDER" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Talimat Sıra" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_STATU" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Talimat Durum" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTRUCTION_CODE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Talimat Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MEMBER" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="&#xdc;ye(Nereye)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BALANCE" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Hesap(Nereye)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SUB_BALANCE" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Alt Hesap(Nereye)" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIC" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="MIC" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADD_DEF" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AMOUNT" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Adet" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">23,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AMOUNT_ENDED" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kalan Adet" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">23,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_STRT_DATE" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Tarih(Başlangı&#xe7;)" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_STRT_HOUR" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Saati(Başlangı&#xe7;)" type="TIME_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_END_DATE" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Tarih(Bitiş)" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INST_END_HOUR" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Saati(Bitiş)" type="TIME_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="horizontalAlignment">0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PARCALI" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Par&#xe7;alı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ONCELIK" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="&#xd6;ncelik" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJ_ID" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="OBJ_ID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlOutgoings.txtHdnRadValOut">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">370,13,110,25</p>
+                            <p name="editable">false</p>
+                            <p name="text">BK</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ButtonState" type="action">
+                <p id="Page.rgnButons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButons.Page.btnSorgula" m="setEnabled">false</p>
+            </lC>
+            <lC ref="fromInstList" type="action">
+                <rC s="MKK_BRS_FROM_INSTRUCTION_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlIncomings.txtHdnRadValInc" m="getText" n="OUT_RADIO"/>
+                        <p id="Page.pnlBalanceReq.PPSecCode" m="getText" n="SEC_CODE"/>
+                        <p id="Page.pnlBalanceReq.PPAccountNo" m="getText" n="ACC_NO"/>
+                        <p id="Page.pnlBalanceReq.cmbSubAccNo" m="getSelectedText" n="SUB_ACC_NO"/>
+                        <var id="MICID" n="MIC_ID"/>
+                        <var id="ISINID" n="ISIN_ID"/>
+                        <var id="ADEFCO" n="ADD_DEF"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlIncomings.tblIncomings" m="getName" n="OUTABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="getBalanceValue" type="action">
+                <rC s="MKK_BRS_BALANCE_FOR_TABLE" status="0">
+                    <inputs>
+                        <p id="Page.pnlBalanceReq.PPSecCode" m="getText" n="SEC_CODE"/>
+                        <p id="Page.pnlBalanceReq.PPAccountNo" m="getText" n="ACC_NO"/>
+                        <p id="Page.pnlBalanceReq.cmbSubAccNo" m="getSelectedText" n="SUB_ACC_NO"/>
+                        <p id="Page.pnlBalanceReq.PPMic" m="getText" n="MIC_ID"/>
+                        <p id="Page.pnlBalanceReq.PPIsin" m="getText" n="ISIN_ID"/>
+                        <var id="VAR_LOG_MESSAGE_PURPOSE" n="LOG_MESSAGE_PURPOSE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlBalanceReq.tblSearchResult" m="getName" n="OTABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="moveInstList" type="action">
+                <rC s="MKK_BRS_INSTRUCTION_MOVE_LIST" status="0">
+                    <inputs>
+                        <var id="INSTCODE" n="INST_ID"/>
+                        <var id="INSTID" n="INST_IDN"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlBalanceReq.rgnTranx.Page.tblInsTrnRec" m="getName" n="TTABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page.pnlBalanceReq.btnSorgula_actionPerformed" type="action">
+                <var id="ADEFCO"/>
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>getBalanceValue</ref>
+                <ref>toInstList</ref>
+                <ref>fromInstList</ref>
+            </lC>
+            <lC ref="Page.pnlBalanceReq.tblSearchResult_rowSelected" type="action">
+                <var id="ADEFCO">
+                    <table col="ADD_DEF" id="Page.pnlBalanceReq.tblSearchResult"/>
+                </var>
+                <var id="ISINID">
+                    <table col="ISIN" id="Page.pnlBalanceReq.tblSearchResult"/>
+                </var>
+                <var id="MICID">
+                    <table col="MIC" id="Page.pnlBalanceReq.tblSearchResult"/>
+                </var>
+                <ref>fromInstList</ref>
+                <ref>toInstList</ref>
+            </lC>
+            <lC ref="Page.pnlIncomings.rdbBekleyen_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectInWait</ref>
+                <ref>fromInstList</ref>
+            </lC>
+            <lC ref="Page.pnlIncomings.rdbGerceklesen_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectInOcc</ref>
+                <ref>fromInstList</ref>
+            </lC>
+            <lC ref="Page.pnlIncomings.rdbHepsi_itemStateSelected" type="action">
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <ref>SelectInAll</ref>
+                <ref>fromInstList</ref>
+            </lC>
+            <lC ref="Page.pnlIncomings.rdbIptal_itemStateSelected" type="action">
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <ref>SelectInCancel</ref>
+                <ref>fromInstList</ref>
+            </lC>
+            <lC ref="Page.pnlIncomings.tblIncomings_rowSelected" type="action">
+                <var id="INSTCODE">
+                    <table col="OBJ_ID" id="Page.pnlIncomings.tblIncomings"/>
+                </var>
+                <var id="INSTID">
+                    <table col="INSTRUCTION_ID" id="Page.pnlIncomings.tblIncomings"/>
+                </var>
+                <ref>moveInstList</ref>
+                <p id="Page.pnlBalanceReq.rgnTranx" m="showPopup"/>
+            </lC>
+            <lC ref="Page.pnlOutgoings.rdbBekleyen_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectOutWait</ref>
+                <ref>toInstList</ref>
+            </lC>
+            <lC ref="Page.pnlOutgoings.rdbGerceklesen_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectOutOcc</ref>
+                <ref>toInstList</ref>
+            </lC>
+            <lC ref="Page.pnlOutgoings.rdbHepsi_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectOutAll</ref>
+                <ref>toInstList</ref>
+            </lC>
+            <lC ref="Page.pnlOutgoings.rdbIptal_itemStateSelected" type="action">
+                <var id="MICID">
+                    <comp id="Page.pnlBalanceReq.PPMic" m="getText"/>
+                </var>
+                <var id="ISINID">
+                    <comp id="Page.pnlBalanceReq.PPIsin" m="getText"/>
+                </var>
+                <ref>SelectOutCancel</ref>
+                <ref>toInstList</ref>
+            </lC>
+            <lC ref="Page.pnlOutgoings.tblOutgoings_rowSelected" type="action">
+                <var id="INSTCODE">
+                    <table col="OBJ_ID" id="Page.pnlOutgoings.tblOutgoings"/>
+                </var>
+                <var id="INSTID">
+                    <table col="INSTRUCTION_ID" id="Page.pnlOutgoings.tblOutgoings"/>
+                </var>
+                <ref>moveInstList</ref>
+                <p id="Page.pnlBalanceReq.rgnTranx" m="showPopup"/>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <ref>ButtonState</ref>
+                <p id="Page.pnlBalanceReq.PPSecCode" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.pnlBalanceReq.PPSecCode" m="setReadOnly" rule="!IS_MKK">true</p>
+                <p id="Page.pnlBalanceReq.PPAccountNo.Page.UYE_KODU" m="setReadOnly" rule="!IS_MKK">true</p>
+                <var id="USER_CODE">
+                    <var id="$username"/>
+                </var>
+                <var id="MBR_ID">
+                    <var id="$organization"/>
+                </var>
+                <ref>privilege</ref>
+                <p id="Page.pnlBalanceReq.btnSorgula" m="setEnabled" rule="!ENOUGH_PRIVILEGE">false</p>
+                <p id="Page.pnlBalanceReq.cmbSubAccNo" m="setSelectedText">SERB</p>
+            </lC>
+            <lC ref="privilege" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="USER_CODE" n="USER_CODE"/>
+                        <var id="MBR_ID" n="MBR_ID"/>
+                        <var id="MSG_FNC" n="MSG_TYPE_0"/>
+                        <var id="PURPOSE" n="PURPOSE_0"/>
+                    </inputs>
+                    <outputs>
+                        <var id="HAS_PRIVILEGE" n="HAS_PRIVILAGE_0"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="SelectInAll" type="action">
+                <p id="Page.pnlIncomings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.txtHdnRadValInc" m="setText">A</p>
+            </lC>
+            <lC ref="SelectInCancel" type="action">
+                <p id="Page.pnlIncomings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.txtHdnRadValInc" m="setText">IT</p>
+            </lC>
+            <lC ref="SelectInOcc" type="action">
+                <p id="Page.pnlIncomings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.txtHdnRadValInc" m="setText">OK</p>
+            </lC>
+            <lC ref="SelectInWait" type="action">
+                <p id="Page.pnlIncomings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlIncomings.txtHdnRadValInc" m="setText">BK</p>
+            </lC>
+            <lC ref="SelectOutAll" type="action">
+                <p id="Page.pnlOutgoings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.txtHdnRadValOut" m="setText">A</p>
+            </lC>
+            <lC ref="SelectOutCancel" type="action">
+                <p id="Page.pnlOutgoings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.txtHdnRadValOut" m="setText">IT</p>
+            </lC>
+            <lC ref="SelectOutOcc" type="action">
+                <p id="Page.pnlOutgoings.rdbBekleyen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.txtHdnRadValOut" m="setText">OK</p>
+            </lC>
+            <lC ref="SelectOutWait" type="action">
+                <p id="Page.pnlOutgoings.rdbGerceklesen" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbIptal" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.rdbHepsi" m="setSelected">false</p>
+                <p id="Page.pnlOutgoings.txtHdnRadValOut" m="setText">BK</p>
+            </lC>
+            <lC ref="temizler" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="toInstList" type="action">
+                <rC s="MKK_BRS_TO_INSTRUCTION_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlOutgoings.txtHdnRadValOut" m="getText" n="IN_RADIO"/>
+                        <p id="Page.pnlBalanceReq.PPSecCode" m="getText" n="SEC_CODE"/>
+                        <p id="Page.pnlBalanceReq.PPAccountNo" m="getText" n="ACC_NO"/>
+                        <p id="Page.pnlBalanceReq.cmbSubAccNo" m="getSelectedText" n="SUB_ACC_NO"/>
+                        <var id="MICID" n="MIC_ID"/>
+                        <var id="ISINID" n="ISIN_ID"/>
+                        <var id="ADEFCO" n="ADD_DEF"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlOutgoings.tblOutgoings" m="getName" n="ITABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlIncomings.rdbBekleyen" n="itemStateSelected" type="event">
+                <ref>Page.pnlIncomings.rdbBekleyen_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlOutgoings.rdbBekleyen" n="itemStateSelected" type="event">
+                <ref>Page.pnlOutgoings.rdbBekleyen_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlIncomings.rdbGerceklesen" n="itemStateSelected" type="event">
+                <ref>Page.pnlIncomings.rdbGerceklesen_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlOutgoings.rdbGerceklesen" n="itemStateSelected" type="event">
+                <ref>Page.pnlOutgoings.rdbGerceklesen_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlIncomings.rdbIptal" n="itemStateSelected" type="event">
+                <ref>Page.pnlIncomings.rdbIptal_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlOutgoings.rdbIptal" n="itemStateSelected" type="event">
+                <ref>Page.pnlOutgoings.rdbIptal_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlIncomings.rdbHepsi" n="itemStateSelected" type="event">
+                <ref>Page.pnlIncomings.rdbHepsi_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlOutgoings.rdbHepsi" n="itemStateSelected" type="event">
+                <ref>Page.pnlOutgoings.rdbHepsi_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlBalanceReq.btnSorgula" n="actionPerformed" type="event">
+                <ref>Page.pnlBalanceReq.btnSorgula_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlBalanceReq.tblSearchResult" n="mousePressed" type="event">
+                <ref>Page.pnlBalanceReq.tblSearchResult_rowSelected</ref>
+            </lC>
+            <lC id="Page.pnlIncomings.tblIncomings" n="mouseDoubleClicked" type="event">
+                <ref>Page.pnlIncomings.tblIncomings_rowSelected</ref>
+            </lC>
+            <lC id="Page.pnlOutgoings.tblOutgoings" n="mouseDoubleClicked" type="event">
+                <ref>Page.pnlOutgoings.tblOutgoings_rowSelected</ref>
+            </lC>
+            <lC id="Page.pnlBalanceReq.tblSearchResult" n="rowSelected" type="event">
+                <ref>Page.pnlBalanceReq.tblSearchResult_rowSelected</ref>
+            </lC>
+            <lC id="Page.rgnButons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>temizler</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ADEFCO"/>
+        <var id="HAS_PRIVILEGE"/>
+        <var id="INSTCODE"/>
+        <var id="INSTID"/>
+        <var id="ISINID"/>
+        <var id="MBR_ID"/>
+        <var id="MEMBERCODE"/>
+        <var id="MICID"/>
+        <var id="MSG_FNC">BRS</var>
+        <var id="PURPOSE">REQUEST_BALANCE</var>
+        <var id="USER_CODE"/>
+        <var id="VAR_LOG_MESSAGE_PURPOSE">REQUEST_BALANCE</var>
+    </data>
+    <ruleset>
+        <rule id="IS_IN_WAIT_CHKD" op="EQ" source="comp:Page.pnlIncomings.rdbBekleyen" sourceMethod="isSelected" target="const:false"/>
+        <rule id="IS_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+        <rule id="ENOUGH_PRIVILEGE" op="EQ" source="var:HAS_PRIVILEGE" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

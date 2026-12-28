@@ -1,0 +1,331 @@
+package tr.com.mkk.ksp.trade;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.query.Query;
+
+import tr.com.mkk.dao.util.HibernateUtil;
+import tr.com.mkk.ksp.common.base.KSPException;
+import tr.com.mkk.ksp.common.base.SP;
+import tr.com.mkk.ksp.common.date.MKKDateTime;
+import tr.com.mkk.ksp.common.intface.ErrorConstants;
+import tr.com.mkk.ksp.common.intface.KSPConstants;
+import tr.com.mkk.ksp.core.annotations.Component;
+import tr.com.mkk.ksp.core.annotations.MksService;
+import tr.com.mkk.ksp.core.cache.CacheUtil;
+import tr.com.mkk.ksp.core.constants.MksComponent;
+import tr.com.mkk.ksp.core.constants.MksServiceEnum;
+import tr.com.mkk.ksp.core.executer.ServiceExecuter;
+import tr.com.mkk.ksp.core.handler.ExceptionHandler;
+import tr.com.mkk.ksp.securities.orm.IsinsMic;
+import tr.com.mkk.ksp.securities.orm.SecAdditionalDef;
+import tr.com.mkk.ksp.trade.internal.TradeConstants;
+import tr.com.mkk.ksp.trade.internal.TradeUtil;
+import tr.com.mkk.ksp.trade.orm.BorcKapamaRepo;
+
+@Component(name = MksComponent.Transfer)
+public class OI10 {
+
+
+	@MksService(serviceName = MksServiceEnum.OI10_PROCESS)
+	public static SP process(SP spIn) throws KSPException {
+		Session session = null;
+		SP spout = new SP();
+		try {
+			session = HibernateUtil.getSession();
+			if (spIn.existsKey("FON_KODU") && StringUtils.isEmpty(spIn.getAsString("FON_KODU"))) {
+				spIn.remove("FON_KODU");
+			}
+			String sdrMbrId = spIn.getAsString("GON_UYE");
+			String sdrAccNo = spIn.getAsString("GON_HESAP");
+			String sdrSubAccCode = spIn.getAsString("GON_ALT_HESAP");
+			String sdrMbrIdOid = "";
+
+			String rcvMbrId = spIn.getAsString("ALAN_UYE");
+			String rcvAccNo = spIn.getAsString("ALAN_HESAP");
+			String rcvSubAccCode = spIn.getAsString("ALAN_ALT_HESAP");
+
+			String addDefCode = spIn.getAsString("EK_TANIM");
+			String isin = spIn.getAsString("ISIN");
+			String mic = spIn.existsKey("MIC") ? spIn.getAsString("MIC") : null;
+
+			BigDecimal amount = spIn.get("ADET").toBigDecimal();
+			String fundCode = spIn.existsKey("FON_KODU") ? spIn.getAsString("FON_KODU") : null;
+			String opType = spIn.existsKey("ISLEM_TIPI") ? spIn.getAsString("ISLEM_TIPI") : "";
+			boolean isFromWS = (spIn.existsKey("FROM_OI10WS") && spIn.get("FROM_OI10WS").toBoolean());
+
+			String isinMicOid = TradeUtil.getIsinMicOid(isin, mic);
+			TradeUtil.validateIsinMic(isinMicOid, spIn.getAsString("SENDER_TYPE"),
+					spIn.getAsString("TYPE"), spIn.getAsString("PURPOSE"));
+			IsinsMic im = session.get(IsinsMic.class, isinMicOid);
+
+			sdrMbrIdOid = TradeUtil.validateMember(sdrMbrId, spIn.getAsString("SENDER_TYPE"),
+					spIn.getAsString("TYPE"), spIn.getAsString("PURPOSE"), "S");
+
+			String sdrAccOid = "";
+			try {
+				sdrAccOid = TradeUtil.call_ACCOUNT_GET_ACCOUNT_ByMbrIdAccNo(sdrMbrId, sdrAccNo).getAsString("ACC_OID");
+			}
+			catch (Exception ex) {
+				throw new KSPException(ErrorConstants.Y001_errorCode, "");
+			}
+
+			validateSecClassCode(isin, opType);
+			if (!StringUtils.isEmpty(fundCode) && !isFromWS) {// WS kısmında bu kontrol yok
+
+				String accClass = TradeUtil.getAccClass("TVS", fundCode);
+				if (StringUtils.isEmpty(accClass) || (!StringUtils.equals("3", accClass) && !StringUtils.equals("10", accClass))) {
+					throw new KSPException(ErrorConstants.TM839_errorCode,
+							"Fon Kodu bilgisi TVS üyesinde tanımlı 3 veya 10 sınıflı hesaplardan biri olmalıdır. (Fon kodu girildi ise) ");
+				}
+			}
+			if (!(isFromWS)) {
+				TradeUtil.validateAccount(spIn.getAsString("GON_HESAP"), spIn.getAsString("GON_UYE"), spIn.getAsString("SENDER_TYPE"),
+				        spIn.getAsString("TYPE"), spIn.getAsString("PURPOSE"), "S", spIn.getAsString("MIC"), new MKKDateTime(true).toDateString());
+
+				TradeUtil.validateSecAddDefCode(spIn.getAsString("EK_TANIM"), spIn.getAsString("GON_UYE"), spIn.getAsString("SENDER_TYPE"),
+				        spIn.getAsString("TYPE"), spIn.getAsString("PURPOSE"), "S");
+			}
+
+			BigDecimal balance = getBalance(spIn);
+			if (spIn.get("ADET").toBigDecimal().compareTo(balance) > 0 || balance.compareTo(new BigDecimal("0")) == 0) {
+				throw new KSPException(ErrorConstants.OI11_errorCode, "Adet mevcut bakiyeden küçük eşit ve sıfırdan büyük olmalıdır.");
+			}
+
+			if (spIn.existsAndNotBlank("FON_KODU") && !opType.equals(TradeConstants.ISLEM_REPO)) {
+				throw new KSPException(ErrorConstants.OI08_errorCode,
+						"İşlem tipi repo ise fon kodu girişi yapılabilir,borç kapama veya pay tercihli repo ise boş olmalıdır.");
+			}
+
+			if ((opType.equals(TradeConstants.ISLEM_REPO) && !spIn.getAsString("ALAN_HESAP").equals("TRBLH")) ||
+			        (opType.equals(TradeConstants.ISLEM_BORC_KAPAMA) && !spIn.getAsString("ALAN_HESAP").equals(TradeConstants.HESAP_NO_OTH)
+			                && !spIn.getAsString("ALAN_HESAP").equals(TradeConstants.HESAP_NO_OTHNC))) {
+				throw new KSPException(ErrorConstants.OI09_errorCode,
+						"İşlem Tipi repo ise alan hesap TRBLH, borç kapama veya pay tercihli repo ise OTH olmalıdır.");
+			}
+
+			BorcKapamaRepo bkr = new BorcKapamaRepo();
+			bkr.setSdrMbrIdOid(sdrMbrIdOid);
+			bkr.setSdrAccIdOid(sdrAccOid);
+			bkr.setSdrSubAccOid(TradeUtil.getSubAccOid(sdrSubAccCode));
+			bkr.setRcvMbrIdOid(TradeUtil.getMemberOid(rcvMbrId));
+			bkr.setRcvAccIdOid(TradeUtil.call_ACCOUNT_GET_ACCOUNT_ByMbrIdAccNo(rcvMbrId, rcvAccNo).getAsString("ACC_OID"));
+			bkr.setRcvSubAccOid(TradeUtil.getSubAccOid(rcvSubAccCode));
+			String addDefCodeOid = TradeUtil.getAddDefOid(addDefCode);
+			bkr.setAddDefCodeOid(addDefCodeOid);
+			bkr.setIsinOid(im.getIsin().getObjid());
+			bkr.setMicOid(im.getMic().getObjid());
+			bkr.setFundCode(fundCode);
+			bkr.setAmount(amount);
+
+			bkr.setOpStat("ON");
+			bkr.setOpType(opType);
+			bkr.setMsgIdOid(spIn.getAsString("MESSAGE_OID"));
+			session.save(bkr);
+			session.flush();
+
+			String instCode = TradeUtil.getInstructionCode(opType);
+
+			String orderIndex = spIn.existsKey("ORDER_INDEX") ? spIn.getAsString("ORDER_INDEX") : "1";
+			String instID = TradeUtil.createInstruction(
+			        new MKKDateTime(true).toDateString(),
+			        bkr.getSdrMbrIdOid(),
+			        bkr.getRcvMbrIdOid(),
+			        bkr.getSdrAccIdOid(),
+			        bkr.getRcvAccIdOid(),
+			        bkr.getSdrSubAccOid(),
+			        bkr.getRcvSubAccOid(),
+			        isinMicOid,
+			        bkr.getAddDefCodeOid(),
+			        bkr.getAmount(),
+			        instCode,
+			        spIn.getAsString("MESSAGE_OID"),
+			        orderIndex,
+			        KSPConstants.ANLIK,
+			        new BigDecimal(50),
+			        KSPConstants.HAYIR).getAsString("MKK_INST_ID");
+
+			spIn.put("MKK_INST_ID", instID);
+			if (!spIn.existsKey("ALAN_ALT_HESAP")) {
+				spIn.put("ALAN_ALT_HESAP", TradeUtil.getSubAccCode(bkr.getRcvSubAccOid()));
+			}
+			if (!spIn.existsKey("GON_ALT_HESAP")) {
+				spIn.put("GON_ALT_HESAP", TradeUtil.getSubAccCode(bkr.getSdrSubAccOid()));
+			}
+
+			if (TradeConstants.ISLEM_HISSE_TERCIHLI_REPO_WS.equals(opType)) {// HISSE_TERCIHLI_REPO // HD
+				ServiceExecuter.execute(new SP().putAll(spIn).setServiceName(MksServiceEnum.DECREASE_IISETTLEMENTDC_AMOUNT));
+			}
+			SP notifSP = new SP();
+			notifSP.putAll(spIn);
+			notifSP.remove("MSG_FUNCTION_OID");
+			notifSP.remove("PURPOSE");
+			notifSP.put("PURPOSE", TradeConstants.PURPOSE_OI_DEBT_DISTRIBUTION_REFUND_REPO);
+			TradeUtil.makeNotification(notifSP, orderIndex, ErrorConstants._0000_errorCode, KSPConstants.NOTIFY_SUCCESS_MESSAGE);
+		}
+		catch (Exception e) {
+			ExceptionHandler.throwException(e);
+		}
+		return spout;
+	}
+
+	private static void validateSecClassCode(String isin, String opType) throws KSPException {
+
+		String[] expSecClasses = CacheUtil.getGeneralParamByKeyCode("OI10_SEC_CLASS_PARAM", "").getKeyValue().split(",");
+		String sc = TradeUtil.getSecClassCodeByIsin(isin);
+
+		if (sc.equals(KSPConstants.SECURITY_CLASS_CODE_HS)) {
+			if (opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO) || opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO_WS)
+			        || opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO_HI_WS))
+				return;
+		}
+
+		for (int i = 0; i < expSecClasses.length; i++) {
+			if (expSecClasses[i].equals(sc)) {
+				if (!(opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO) || opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO_WS)
+				        || opType.equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO_HI_WS)))
+					return;
+			}
+		}
+		throw new KSPException(ErrorConstants.TM838_errorCode, "",
+				new String[] { CacheUtil.getGeneralParamByKeyCode("OI10_SEC_CLASS_PARAM", "").getKeyValue() });
+	}
+
+
+	/**
+	 * OI10_GET_BALANCES_SEC_OST
+	 * 
+	 * @param spIn{UYE,HESAP,ALT_HESAP,ISIN}
+	 * @return SP
+	 * @throws KSPException
+	 */
+	@MksService(serviceName = MksServiceEnum.OI10_GET_BALANCES_SEC_OST)
+	public SP girisListele(SP spIn) throws KSPException {
+		Session session = null;
+		String accCsdOid, subAccOid, isin;
+		SP tmp, spOut = new SP();
+
+		isin = (spIn.existsKey("ISIN")) ? spIn.getAsString("ISIN") : "";
+
+		try {
+			session = HibernateUtil.getSession();
+			tmp = new SP();
+			tmp.setServiceName(MksServiceEnum.ACCOUNT_GET_ACCOUNT);
+			tmp.put("MEMBER_ID", spIn.get("UYE"));
+			tmp.put("ACC_NO", spIn.get("HESAP"));
+			tmp = ServiceExecuter.execute(tmp);
+
+			if (!tmp.existsKey("ACC_OID"))
+				return new SP();
+
+			accCsdOid = tmp.getAsString("ACC_OID");
+
+			tmp = new SP();
+			tmp.setServiceName(MksServiceEnum.GET_SUBACCOUNT_FROM_CODE);
+			tmp.put("subAccCode", spIn.get("ALT_HESAP"));
+			tmp = ServiceExecuter.execute(tmp);
+			subAccOid = tmp.getAsString("subAccOid");
+
+			Query q = session.createQuery("select im.objid, im.isin.isin, im.mic.mic from IsinsMic im, SecType st, SecClasses sc" +
+					" where im.isin.detClassCode = st.secTypeCode and st.secClassCodeOid = sc.objid " +
+					" and sc.secClassCode in( :secClassCode ) and ( :isinCode is null or  im.isin.isin=:isinCode ) ");
+
+			String[] secClass = CacheUtil.getGeneralParamByKeyCode("OI10_SEC_CLASS_PARAM", "").getKeyValue().split(",");
+
+			if (spIn.existsAndNotBlank("ISLEM_TIPI") && spIn.getAsString("ISLEM_TIPI").equals(TradeConstants.ISLEM_HISSE_TERCIHLI_REPO))
+				secClass = new String[] { KSPConstants.SECURITY_CLASS_CODE_HS };
+
+			List secClassL = new ArrayList(Arrays.asList(secClass));
+			q.setParameterList("secClassCode", secClassL);
+			q.setParameter("isinCode", isin);
+
+			List rl = q.list();
+			int index = 0;
+			int rowCount = 0;
+			String addDefCodeOid = TradeUtil.getAddDefOid(KSPConstants.EK_TANIM_ACIK);
+			for (rowCount = 0; rowCount < rl.size(); rowCount++) {
+
+				Object[] row = (Object[]) rl.get(rowCount);
+
+				String imObj = (String) row[0];
+				String imIsin = (String) row[1];
+				String imMic = (String) row[2];
+
+				tmp = new SP();
+				tmp.setServiceName(MksServiceEnum.INSTRUCTION_GET_BALANCE);
+				tmp.put("ACCOUNT_OID", accCsdOid);
+				tmp.put("SUBACCOUNT_OID", subAccOid);
+				tmp.put("ISIN_MIC_OID", imObj);
+				tmp.put("ADD_DEF_CODE_OID", addDefCodeOid);
+				tmp = ServiceExecuter.execute(tmp);
+
+				// kayit yok
+				if (!tmp.existsKey("BALANCE") || tmp.get("BALANCE").toBigDecimal().signum() <= 0)
+					continue;
+
+				SecAdditionalDef addDef = session.get(SecAdditionalDef.class, tmp.getAsString("ADD_DEF_CODE_OID"));
+
+				spOut.put("TABLE", index, "UYE", spIn.get("UYE"));
+				spOut.put("TABLE", index, "HESAP", spIn.get("HESAP"));
+				spOut.put("TABLE", index, "ALT_HESAP", spIn.get("ALT_HESAP"));
+				spOut.put("TABLE", index, "ISIN", imIsin);
+				spOut.put("TABLE", index, "MIC", imMic);
+				spOut.put("TABLE", index, "BAKIYE", tmp.get("BALANCE"));
+				spOut.put("TABLE", index, "EK_TANIM", addDef.getAddDefCode());
+				index++;
+			}
+			spOut.put("ROW_COUNT", rowCount);
+
+		}
+		catch (Exception e) {
+			ExceptionHandler.throwException(e);
+		}
+
+		return spOut;
+	}
+
+	private static BigDecimal getBalance(SP bag) throws KSPException {
+		SP tmp = new SP();
+		tmp.setServiceName(MksServiceEnum.OI10_GET_BALANCES_SEC_OST);
+		tmp.put("HESAP", bag.getAsString("GON_HESAP"));
+		tmp.put("ISIN", bag.getAsString("ISIN"));
+		tmp.put("UYE", bag.getAsString("GON_UYE"));
+		tmp.put("ALT_HESAP", bag.getAsString("GON_ALT_HESAP"));
+		tmp.put("ISLEM_TIPI", bag.getAsString("ISLEM_TIPI"));
+
+		tmp = ServiceExecuter.execute(tmp);
+
+		return tmp.existsKey("TABLE", 0, "BAKIYE") ? tmp.get("TABLE", 0, "BAKIYE").toBigDecimal() : new BigDecimal("0");
+	}
+
+	/**
+	 * OI10_COLLECT_NOTIF_INFORMATION
+	 * 
+	 * @param spIn
+	 * @return spOut
+	 * @throws KSPException
+	 */
+	@MksService(serviceName = MksServiceEnum.OI10_COLLECT_NOTIF_INFORMATION)
+	public SP collectNotifInformation(SP spIn) throws KSPException {
+		SP spOut = new SP();
+		try {
+
+			String mkkInsCode = spIn.getAsString("MKK_INST_CODE");
+
+			if (mkkInsCode.equals(KSPConstants.OZEL_SEKTOR_BORC_KAPAMA_TALIMATI))
+				spOut.put("TEMPLATE_ACC", TradeConstants.HESAP_NO_OSTH);
+			else if (mkkInsCode.equals(KSPConstants.OZEL_SEKTOR_BORC_KAPAMA_TALIMATI_OTHNC))
+				spOut.put("TEMPLATE_ACC", TradeConstants.HESAP_NO_OSTHNC);
+
+		}
+		catch (Exception e) {
+			ExceptionHandler.throwException(e);
+		}
+		return spOut;
+	}
+}

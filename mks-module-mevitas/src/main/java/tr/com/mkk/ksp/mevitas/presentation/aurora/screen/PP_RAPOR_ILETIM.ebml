@@ -1,0 +1,94 @@
+<ebml v="@VERSION@" pid="PP_RAPOR_ILETIM.ebml" size="450x550" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">450,550</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,160,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">28,206,387,280</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="NO" width="150" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="İletim No">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="KONU" width="250" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Rapor Konusu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">35,40,65,25</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUye">
+                    <style>
+                        <p name="bounds">150,40,135,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="readOnly">true</p>
+                        <p name="inputs"/>
+                        <p name="outputs"/>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSLabel54419">
+                    <style>
+                        <p name="bounds">34,85,110,20</p>
+                        <p name="text">Rapor İletim No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.rpIletim">
+                    <style>
+                        <p name="bounds">150,80,135,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.JCSButton38752">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">300,160,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Temizle</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="TEMIZLE">
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.rpIletim"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.JCSButton38752">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

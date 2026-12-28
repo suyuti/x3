@@ -1,0 +1,922 @@
+<ebml language="tr" pid="GS16.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">GS16 GMS Kıymet Detay Bilgi Onay/İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">25,45,35,25</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.hbIsin">
+                    <style>
+                        <p name="bounds">90,45,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_GMS_ISIN</p>
+                        <p name="inputs">Page.hbIsin~Page.hbIsin.Page.txtIsinCode$Page.hbProje~Page.hbIsin.Page.lblProjectCode$Page.txtProjeAdi~Page.hbIsin.Page.txtProjeAdi$GET_ALL_ISINS~Page.hbIsin.Page.txtGetAll$</p>
+                        <p name="outputs">Page.hbIsin.Page.DefaultTable.ISIN_KODU~Page.hbIsin$Page.hbIsin.Page.DefaultTable.ISIN_ACIKLAMA~Page.txtKıymetAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtKıymetAdi">
+                    <style>
+                        <p name="bounds">225,45,470,25</p>
+                        <p name="horizontalAlignment">2</p>
+                        <p name="limit">100</p>
+                        <p name="readOnly">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.Listele">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">730,30,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="text">Listele</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblGuncellenenKıymetBilgileri">
+                    <style>
+                        <p name="bounds">25,100,950,235</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECTION" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OP_TYPE" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="İşlem" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="95">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PROJE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Proje" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_SINIFI" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Kıymet Sınıfı" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_TIPI" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Kıymet T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ODEME_TURU" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="&#xd6;deme T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOVIZ_KODU" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="D&#xf6;viz Kodu" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="referenceDataName">PRM_MKK_PARA_BIRIMI</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IHRAC_TARIHI" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="İhra&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KUPON_SAYISI" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Kupon Sayısı" type="CURRENCY_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BORSA_ISLEM_SIRASI" importable="false" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Borsa İşlem Sırası" type="COMBO_ADAPTER" visible="true" width="135">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_NEVI" importable="false" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kıymet Nevi" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TE_ODEME_TARIHI" importable="false" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Tali Edim &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="145">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AE_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Aslı Edim Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AE_BITIS_TARIHI" importable="false" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Asli Edim Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SATIS_VAADI_SURESI" importable="false" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Satış Vaadi S&#xfc;resi" type="TEXT_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACIKLAMA" importable="false" menuVisible="true" order="16" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IHRACCI_UYE" importable="false" menuVisible="true" order="17" searchFilter="false" sortState="0" title="İhra&#xe7;cı &#xdc;ye" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KURUL_KAYIT_TARIHI" importable="false" menuVisible="true" order="18" searchFilter="false" sortState="0" title="Kurul Karar Toplantı Tarihi" type="DATE_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TOPLAM_IHRAC_NOMINALI" importable="false" menuVisible="true" order="19" searchFilter="false" sortState="0" title="Toplam İhra&#xe7; Nominali" type="CURRENCY_ADAPTER" visible="true" width="145">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IFA_KURU" importable="false" menuVisible="true" order="20" searchFilter="false" sortState="0" title="İfa Kuru" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SATIS_SEKLI" importable="false" menuVisible="true" order="21" searchFilter="false" sortState="0" title="Satış Şekli" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="VADE_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="22" searchFilter="false" sortState="0" title="Vade Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AE_VAZGECME_SON_TARIHI" importable="false" menuVisible="true" order="23" searchFilter="false" sortState="0" title="Asli Edim Vazge&#xe7;me Son Tarihi" type="DATE_ADAPTER" visible="true" width="175">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AE_IFA_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="24" searchFilter="false" sortState="0" title="Asli Edim İfa Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="165">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AE_IFA_BITIS_TARIHI" importable="false" menuVisible="true" order="25" searchFilter="false" sortState="0" title="Asli Edim İfa Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TE_IFA_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="26" searchFilter="false" sortState="0" title="Tali Edim İfa Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="165">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TE_IFA_BITIS_TARIHI" importable="false" menuVisible="true" order="27" searchFilter="false" sortState="0" title="Tali Edim İfa Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJID" importable="false" menuVisible="true" order="28" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN_OID" importable="false" menuVisible="true" order="29" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DURUM_KODU" importable="false" menuVisible="true" order="30" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ENTRY_MESSAGE_OID" importable="false" menuVisible="true" order="31" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PROJE_KODU" importable="false" menuVisible="true" order="32" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_ODM_KATSAYI" importable="false" menuVisible="true" order="33" searchFilter="false" sortState="0" title="İtfa &#xd6;deme Katsayısı" type="TEXT_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbl2">
+                    <style>
+                        <p name="bounds">25,78,215,20</p>
+                        <p name="text">G&#xfc;ncellenen kıymet bilgileri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblProje">
+                    <style>
+                        <p name="bounds">25,20,110,20</p>
+                        <p name="text">Proje Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.hbProje">
+                    <style>
+                        <p name="bounds">90,20,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_GMS_PROJECTS_DISABLE_MBR</p>
+                        <p name="inputs">Page.hbProje~Page.hbProje.Page.txtProjeKodu$MEMBER_ID~Page.hbProje.Page.ppIhracciUye$</p>
+                        <p name="outputs">Page.hbProje.Page.DefaultTable.PROJE_KODU~Page.hbProje$Page.hbProje.Page.DefaultTable.PROJE_ADI~Page.txtProjeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblEskiYeni">
+                    <style>
+                        <p name="bounds">25,343,215,20</p>
+                        <p name="text">Eski/Yeni karşılaştırmalı bilgiler </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblKarsilastirmali">
+                    <style>
+                        <p name="bounds">25,365,950,80</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="minimumRowCount">2</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OP_TYPE" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Eski/Yeni" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PROJE" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Proje" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KIYMET_SINIFI" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Kıymet Sınıfı" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KIYMET_TIPI" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Kıymet T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ODEME_TURU" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="&#xd6;deme T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DOVIZ_KODU" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="D&#xf6;viz Kodu" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="referenceDataName">PRM_MKK_PARA_BIRIMI</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRAC_TARIHI" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="İhra&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KUPON_SAYISI" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Kupon Sayısı" type="CURRENCY_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="BORSA_ISLEM_SIRASI" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Borsa İşlem Sırası" type="COMBO_ADAPTER" visible="true" width="135">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KIYMET_NEVI" importable="false" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Kıymet Nevi" type="COMBO_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TE_ODEME_TARIHI" importable="false" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Tali Edim &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="145">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AE_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Aslı Edim Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AE_BITIS_TARIHI" importable="false" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Asli Edim Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SATIS_VAADI_SURESI" importable="false" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Satış Vaadi S&#xfc;resi" type="TEXT_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ACIKLAMA" importable="false" menuVisible="true" order="15" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRACCI_UYE" importable="false" menuVisible="true" order="16" searchFilter="false" sortState="0" title="İhra&#xe7;cı &#xdc;ye" type="TEXT_ADAPTER" visible="true" width="80">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KURUL_KAYIT_TARIHI" importable="false" menuVisible="true" order="17" searchFilter="false" sortState="0" title="Kurul Karar Toplantı Tarihi" type="DATE_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TOPLAM_IHRAC_NOMINALI" importable="false" menuVisible="true" order="18" searchFilter="false" sortState="0" title="Toplam İhra&#xe7; Nominali" type="CURRENCY_ADAPTER" visible="true" width="145">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IFA_KURU" importable="false" menuVisible="true" order="19" searchFilter="false" sortState="0" title="İfa Kuru" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SATIS_SEKLI" importable="false" menuVisible="true" order="20" searchFilter="false" sortState="0" title="Satış Şekli" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="VADE_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="21" searchFilter="false" sortState="0" title="Vade Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AE_VAZGECME_SON_TARIHI" importable="false" menuVisible="true" order="22" searchFilter="false" sortState="0" title="Asli Edim Vazge&#xe7;me Son Tarihi" type="DATE_ADAPTER" visible="true" width="175">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AE_IFA_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="23" searchFilter="false" sortState="0" title="Asli Edim İfa Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="165">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="AE_IFA_BITIS_TARIHI" importable="false" menuVisible="true" order="24" searchFilter="false" sortState="0" title="Asli Edim İfa Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TE_IFA_BASLANGIC_TARIHI" importable="false" menuVisible="true" order="25" searchFilter="false" sortState="0" title="Tali Edim İfa Başlangı&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="165">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TE_IFA_BITIS_TARIHI" importable="false" menuVisible="true" order="26" searchFilter="false" sortState="0" title="Tali Edim İfa Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_ODM_KATSAYI" importable="false" menuVisible="true" order="27" searchFilter="false" sortState="0" title="ITFA &#xd6;deme Katsayısı" type="TEXT_ADAPTER" visible="true" width="140">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblKuponGetiriOdemeBilgileri">
+                    <style>
+                        <p name="bounds">25,455,190,10</p>
+                        <p name="text">Kupon/Getiri &#xd6;deme Bilgileri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblDet">
+                    <style>
+                        <p name="bounds">25,475,415,140</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="FAIZ_ODEME_TARIHI" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Faiz/Dağıtım &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PRIM_ORANI" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Kupon/Getiri Oranı(%)" type="CURRENCY_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="pattern">9,5</p>
+                                        <p name="text">0.00000</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IFA_KURU" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="İfa Kuru" type="CURRENCY_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CP_OBJID" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EK_ODEME_TARIH" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Ek &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EK_ODEME_ORAN" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Ek &#xd6;deme Oranı(%)" type="CURRENCY_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblTaksitliTaliIfaOdemeBilgileri">
+                    <style>
+                        <p name="bounds">475,455,190,10</p>
+                        <p name="text">Taksitli Tali İfa &#xd6;deme Bilgileri</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblTaksitliIfa">
+                    <style>
+                        <p name="bounds">475,475,415,140</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TAKSITLI_IFA_ODEME_TARIHI" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Taksitli İfa &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ODEME_ORANI" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Taksitli İfa &#xd6;deme Oranı(%)" type="CURRENCY_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IFA_KURU" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Taksitli İfa &#xd6;deme Kuru" type="CURRENCY_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CP_OBJID" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="IFA_ODEME_MIKTARI" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Taksitli İfa &#xd6;deme Miktarı" type="CURRENCY_ADAPTER" visible="true" width="150">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtProjeAdi">
+                    <style>
+                        <p name="bounds">225,20,470,25</p>
+                        <p name="horizontalAlignment">2</p>
+                        <p name="limit">100</p>
+                        <p name="readOnly">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GET_ALL_SEC_CLASSES" type="action">
+                <rC s="MKK_GET_ALL_SEC_CLASSES" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.tblGuncellenenKıymetBilgileri.KIYMET_SINIFI" n="LIST"/>
+                        <p id="Page.tblKarsilastirmali.KIYMET_SINIFI" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GET_ALL_SEC_TYPES" type="action">
+                <rC s="MKK_SECURITIES_FILL_SEC_TYPES_COMBO" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.tblGuncellenenKıymetBilgileri.KIYMET_TIPI" n="LIST"/>
+                        <p id="Page.tblKarsilastirmali.KIYMET_TIPI" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="IPTAL" type="action">
+                <var id="PROCESS_TYPE">CANCEL</var>
+                <rC s="GMS_GS16_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblGuncellenenKıymetBilgileri" m="getName" n="GUNC_LIST"/>
+                        <p id="Page.tblDet" m="getName" n="ODEME_BILGILERI_LIST"/>
+                        <p id="Page.tblTaksitliIfa" m="getName" n="TAKSITLI_ODEME_BILGILERI_LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="LOAD" type="action">
+                <var id="PROCESS_TYPE">LOAD</var>
+                <rC s="GMS_GS16_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.hbIsin" m="getText" n="ISIN"/>
+                        <p id="Page.hbProje" m="getText" n="PROJE_ADI"/>
+                        <p id="Page.lblProje" m="getText" n="PROJE_KODU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblGuncellenenKıymetBilgileri" m="getName" n="GUNC_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="ONAY" type="action">
+                <var id="PROCESS_TYPE">APPROVE</var>
+                <rC s="GMS_GS16_PROCESS" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblGuncellenenKıymetBilgileri" m="getName" n="GUNC_LIST"/>
+                        <p id="Page.tblDet" m="getName" n="ODEME_BILGILERI_LIST"/>
+                        <p id="Page.tblTaksitliIfa" m="getName" n="TAKSITLI_ODEME_BILGILERI_LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgButtons" m="setEnableAll">false</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnOnay" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnTemizle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnGeri" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setText">Onay</p>
+                <ref>GET_ALL_SEC_CLASSES</ref>
+                <ref>GET_ALL_SEC_TYPES</ref>
+                <var id="MEMBER_ID" rule="!Is_Member_MKK">
+                    <var id="$organization"/>
+                </var>
+                <var id="MEMBER_ID" rule="Is_Member_MKK"/>
+            </lC>
+            <lC ref="ROW_SELECTED_LOAD_CP" type="action">
+                <var id="PROCESS_TYPE">LOAD_CP</var>
+                <var id="TYPE">
+                    <table col="OP_TYPE" id="Page.tblGuncellenenKıymetBilgileri"/>
+                </var>
+                <var id="ISIN_OID">
+                    <table col="ISIN_OID" id="Page.tblGuncellenenKıymetBilgileri"/>
+                </var>
+                <var id="ISIN">
+                    <table col="ISIN" id="Page.tblGuncellenenKıymetBilgileri"/>
+                </var>
+                <var id="PROJE_ADI">
+                    <table col="PROJE" id="Page.tblGuncellenenKıymetBilgileri"/>
+                </var>
+                <var id="PROJE_KODU">
+                    <table col="PROJE_KODU" id="Page.tblGuncellenenKıymetBilgileri"/>
+                </var>
+                <rC s="GMS_GS16_PROCESS" status="0">
+                    <inputs>
+                        <var id="ISIN_OID" n="ISIN_OID"/>
+                        <var id="ISIN" n="ISIN"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="PROJE_ADI" n="PROJE_ADI"/>
+                        <var id="PROJE_KODU" n="PROJE_KODU"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblDet" m="getName" n="ODEME_BILGILERI_LIST"/>
+                        <p id="Page.tblTaksitliIfa" m="getName" n="TAKSITLI_ODEME_BILGILERI_LIST"/>
+                    </outputs>
+                </rC>
+                <rC s="GMS_GS16_GET_DIFF_LIST" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="ISIN" n="ISIN"/>
+                        <var id="PROJE_ADI" n="PROJE_ADI"/>
+                        <var id="PROJE_KODU" n="PROJE_KODU"/>
+                        <var id="TYPE" n="TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblKarsilastirmali" m="getName" n="DIFF_TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page.tblGuncellenenKıymetBilgileri" m="cleanup"/>
+            </lC>
+            <lC id="Page.Listele" n="actionPerformed" type="event">
+                <ref>LOAD</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.tblGuncellenenKıymetBilgileri" n="rowSelected" type="event">
+                <ref>ROW_SELECTED_LOAD_CP</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ONAY</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>IPTAL</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ENTRY_MSG_OID"/>
+        <var id="GET_ALL_ISINS">1</var>
+        <var id="ISIN"/>
+        <var id="ISIN_OID"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="PROJE_ADI"/>
+        <var id="PROJE_KODU"/>
+        <var id="TYPE"/>
+        <var id="MEMBER_ID"/>
+        <d id="Page.tblGuncellenenKıymetBilgileri">
+            <d id="ODEME_TURU">
+                <data n="DO">D&#xd6;VİZ &#xd6;DEMELİ</data>
+                <data n="TL">TL &#xd6;DEMELİ</data>
+                <data n="DE">D&#xd6;VİZE ENDEKSLİ</data>
+            </d>
+        </d>
+        <d id="Page.tblGuncellenenKıymetBilgileri">
+            <d id="BORSA_ISLEM_SIRASI">
+                <data n="A">İŞLEM SIRASI A&#xc7;IK</data>
+                <data n="K">İŞLEM SIRASI KAPALI</data>
+            </d>
+        </d>
+        <d id="Page.tblGuncellenenKıymetBilgileri">
+            <d id="KIYMET_NEVI">
+                <data n="ANP">ANAPARA</data>
+                <data n="TUM">T&#xdc;M KIYMET</data>
+                <data n="KPN">KUPON/GETİRİ</data>
+            </d>
+        </d>
+        <d id="Page.tblGuncellenenKıymetBilgileri">
+            <d id="SATIS_SEKLI">
+                <data n="E">Tahsisli Satış</data>
+                <data n="H">Halka Arz</data>
+                <data n="N">Nitelikli Yatırımcılara Satış</data>
+                <data n="Y">Yurtdışı Satış</data>
+            </d>
+        </d>
+        <d id="Page.tblKarsilastirmali">
+            <d id="ODEME_TURU">
+                <data n="DO">D&#xd6;VİZ &#xd6;DEMELİ</data>
+                <data n="TL">TL &#xd6;DEMELİ</data>
+                <data n="DE">D&#xd6;VİZE ENDEKSLİ</data>
+            </d>
+        </d>
+        <d id="Page.tblKarsilastirmali">
+            <d id="BORSA_ISLEM_SIRASI">
+                <data n="A">İŞLEM SIRASI A&#xc7;IK</data>
+                <data n="K">İŞLEM SIRASI KAPALI</data>
+            </d>
+        </d>
+        <d id="Page.tblKarsilastirmali">
+            <d id="KIYMET_NEVI">
+                <data n="ANP">ANAPARA</data>
+                <data n="TUM">T&#xdc;M KIYMET</data>
+                <data n="KPN">KUPON/GETİRİ</data>
+            </d>
+        </d>
+        <d id="Page.tblKarsilastirmali">
+            <d id="SATIS_SEKLI">
+                <data n="E">Tahsisli Satış</data>
+                <data n="H">Halka Arz</data>
+                <data n="N">Nitelikli Yatırımcılara Satış</data>
+                <data n="Y">Yurtdışı Satış</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="Is_Member_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

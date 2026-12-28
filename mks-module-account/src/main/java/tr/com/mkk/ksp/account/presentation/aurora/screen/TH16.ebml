@@ -1,0 +1,963 @@
+<ebml language="tr" pid="TH16.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TH16 Kimlik Bildirim Onay/İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">20,20,78,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblHspNo">
+                    <style>
+                        <p name="bounds">20,100,68,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hesap No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppHspNo">
+                    <style>
+                        <p name="bounds">90,100,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYE_HESAP_NEW</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppHspNo.Page.UYE_KODU$Page.ppHspNo~Page.ppHspNo.Page.HESAP_NO$Page.txtUyeAdi~Page.ppHspNo.Page.txtUyeAdi$</p>
+                        <p name="outputs">Page.ppHspNo.Page.DefaultTable.MBR_ID~Page.ppUyeKodu$Page.ppHspNo.Page.DefaultTable.ACC_NO~Page.ppHspNo$Page.ppHspNo.Page.DefaultTable.TITLE~Page.txtUyeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUyeKodu">
+                    <style>
+                        <p name="bounds">90,20,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppUyeKodu.Page.txtMemberId$</p>
+                        <p name="outputs">Page.ppUyeKodu.Page.DefaultTable.MEMBER_ID~Page.ppUyeKodu$Page.ppUyeKodu.Page.DefaultTable.MEMBER_TITLE~Page.txtUyeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUyeAdi">
+                    <style>
+                        <p name="bounds">90,60,402,25</p>
+                        <p name="readOnly">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlUyeHsp">
+                    <style>
+                        <p name="bounds">8,150,1000,481</p>
+                        <p name="title"> &#xdc;ye Hesap Kimlik Bilgileri </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlUyeHsp.tblHesap">
+                        <style>
+                            <p name="bounds">10,40,980,390</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="rowHeaderVisible">false</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ONAY_IPTAL" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="28">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MEMBER_ID" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="40">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACC_NO" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Hesap No" type="TEXT_ADAPTER" visible="true" width="91">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MALIYE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Maliye" type="COMBO_ADAPTER" visible="true" width="76">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">287,0,75,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MERNIS" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Mernis" type="COMBO_ADAPTER" visible="true" width="77">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">210,0,76,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ONLINE_CHECK" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Online" type="COMBO_ADAPTER" visible="true" width="58">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MERNIS_STAT_REASON" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Hata Nedeni" type="TEXT_ADAPTER" visible="true" width="128">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="font">Dialog,12,1,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIMLIK_TIPI" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Kimlik Tipi" type="COMBO_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">432,0,74,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADI" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Adı" type="TEXT_ADAPTER" visible="true" width="115">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SOYADI" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Soyadı" type="TEXT_ADAPTER" visible="true" width="115">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="UNVANI" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="&#xdc;nvanı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="limit">100</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MKK_SICIL_NO" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Mkk Sicil No" type="TEXT_ADAPTER" visible="true" width="86">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="contentType">Numeric</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TC_KIMLIK_NO" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="T.C Kimlik No" type="TEXT_ADAPTER" visible="true" width="85">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="contentType">Numeric</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="VERGI_KIMLIK_NO" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Vergi Kimlik No" type="TEXT_ADAPTER" visible="true" width="90">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="contentType">Numeric</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="VERGI_DAIRESI" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Vergi Daire" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOGUM_TARIHI" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Doğum Tarihi" type="DATE_ADAPTER" visible="true" width="81">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOGUM_YERI" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Doğum Yeri" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BABA_ADI" importable="true" menuVisible="true" order="17" searchFilter="false" sortState="0" title="Baba Adı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ANNE_ADI" importable="true" menuVisible="true" order="18" searchFilter="false" sortState="0" title="Anne Adı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="UYRUK" importable="true" menuVisible="true" order="19" searchFilter="false" sortState="0" title="Uyruk" type="COMBO_ADAPTER" visible="true" width="69">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">363,0,68,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ULKE" importable="true" menuVisible="true" order="20" searchFilter="false" sortState="0" title="&#xdc;lke" type="COMBO_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">1550,0,74,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_COUNTRIES</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MUKELLEF_TURU" importable="true" menuVisible="true" order="21" searchFilter="false" sortState="0" title="M&#xfc;kellef T&#xfc;r&#xfc; " type="COMBO_ADAPTER" visible="true" width="93">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">832,0,92,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_TAXPAYER_TYPE</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ORTAKLIK_ORANI" importable="true" menuVisible="true" order="22" searchFilter="false" sortState="0" title="Ortaklik Orani" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="contentType">Numeric</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CINSIYETI" importable="true" menuVisible="true" order="23" searchFilter="false" sortState="0" title="Cinsiyeti " type="COMBO_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">1325,0,74,19</p>
+                                            <p name="directNavigation">false</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="referenceDataName">PRM_MKK_GENDER</p>
+                                            <p name="reverseNavigation">false</p>
+                                            <p name="searchKeyDelay">700</p>
+                                            <p name="useCommonSeparator">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SEKTOR" importable="true" menuVisible="true" order="24" searchFilter="false" sortState="0" title="Sekt&#xf6;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ALT_SEKTOR" importable="true" menuVisible="true" order="25" searchFilter="false" sortState="0" title="Alt Sekt&#xf6;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SWIFT_KODU" importable="true" menuVisible="true" order="26" searchFilter="false" sortState="0" title="LEI" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIMLIK_SERI_NO" importable="true" menuVisible="true" order="27" searchFilter="false" sortState="0" title="Kimlik Seri No" type="TEXT_ADAPTER" visible="true" width="102">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OID" importable="true" menuVisible="true" order="28" searchFilter="false" sortState="0" title="INV OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MK_FLAG" importable="true" menuVisible="true" order="29" searchFilter="false" sortState="0" title="Mavi Kart" type="CHECKBOX_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCheckBox" id="Page.pnlUyeHsp.chkAll">
+                        <style>
+                            <p name="bounds">6,16,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hepsini Se&#xe7;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlUyeHsp.btnAddress">
+                        <style>
+                            <p name="bounds">831,444,135,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Adres Bilgileri</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlUyeHsp.btnChangeOpStat">
+                        <style>
+                            <p name="bounds">676,444,135,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Red</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSorgula">
+                    <style>
+                        <p name="bounds">380,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnGrpIslem">
+                    <style>
+                        <p name="bounds">531,10,163,131</p>
+                        <p name="title"> İşlem Listesi </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpIslem.btnOnaylanacak">
+                        <style>
+                            <p name="bounds">20,30,116,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Onaylanacak</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpIslem.btnOnaylanmis">
+                        <style>
+                            <p name="bounds">20,60,131,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Onaylı (Sorulacak)</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpIslem.btnHatali">
+                        <style>
+                            <p name="bounds">20,90,124,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hatalı (Red)</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnGrpDurum">
+                    <style>
+                        <p name="bounds">736,10,150,129</p>
+                        <p name="title"> Durum </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpDurum.rbtnGiris">
+                        <style>
+                            <p name="bounds">20,30,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpDurum.rbtnDuzelt">
+                        <style>
+                            <p name="bounds">20,60,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">D&#xfc;zeltilmiş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGrpDurum.rbtnHepsi">
+                        <style>
+                            <p name="bounds">20,90,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Hepsi</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeAd">
+                    <style>
+                        <p name="bounds">20,60,68,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnMaliyeOnay">
+                    <style>
+                        <p name="bounds">735,100,148,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Maliye Onay</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRuleMKK">
+                    <style>
+                        <p name="bounds">307,23,55,20</p>
+                        <p name="text">false</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgAddress">
+                    <style>
+                        <p name="bounds">300,15,140,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="popup">true</p>
+                        <p name="regionName">RG_ADDRESS</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnMaliyeIptal">
+                    <style>
+                        <p name="bounds">735,100,148,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Maliye İptal</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnPrev">
+                    <style>
+                        <p name="bounds">655,641,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&lt;&lt; &#xd6;nceki</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtPageIndex">
+                    <style>
+                        <p name="bounds">782,641,70,25</p>
+                        <p name="editable">false</p>
+                        <p name="horizontalAlignment">0</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnNext">
+                    <style>
+                        <p name="bounds">870,641,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sonraki &gt;&gt;</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSMath" id="Page.MathUtil">
+                    <style>
+                        <p name="bounds">440,590,30,30</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="CHANGE_OP_STAT_YETKI_KONTROL" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="VAR_PURPOSE_CHANGE_OP_STAT" n="PURPOSE_0"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_CHANGE_OP_STAT_YETKI" n="HAS_PRIVILAGE_0"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="changeOpStat" type="action">
+                <rC s="ACCOUNT_TH16_CHANGE_OP_STAT" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="HESAP_LISTELE" type="action">
+                <rC s="MKK_TM32_GET_TEMP_ACCMBR" status="0">
+                    <inputs>
+                        <p id="Page.ppHspNo" m="getText" n="ACC_NO"/>
+                        <p id="Page.ppUyeKodu" m="getText" n="MEMBER_ID"/>
+                        <var id="VAR_ISLEM" n="PROCESS_TYPE"/>
+                        <var id="VAR_PAGE_INDEX" n="PAGE_INDEX"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                        <var id="VAR_HAS_NEXT_PAGE" n="HAS_NEXT_PAGE"/>
+                    </outputs>
+                </rC>
+                <ref>organizePageIndex</ref>
+            </lC>
+            <lC ref="nextPage" type="action">
+                <var id="VAR_PAGE_INDEX">
+                    <comp id="Page.MathUtil" m="add">
+                        <var id="VAR_PAGE_INDEX"/>
+                        <value>1</value>
+                    </comp>
+                </var>
+                <p id="Page.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="OPEN_ADDRESS_REGION" type="action">
+                <rC s="MKK_TM32_GET_TEMP_ADDRESS" status="0">
+                    <inputs>
+                        <var id="VAR_INV_OID" n="TEMP_INV_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.rgAddress.Page.cmbAdresTur" m="getSelectedText" n="ADRES_IRTIBAT_ADRES_TURU"/>
+                        <p id="Page.rgAddress.Page.cmbAdresUlke" m="getSelectedText" n="ADRES_IRTIBAT_ULKE"/>
+                        <p id="Page.rgAddress.Page.txtAdres1" m="getText" n="ADRES_IRTIBAT_ADRES1"/>
+                        <p id="Page.rgAddress.Page.txtAdres2" m="getText" n="ADRES_IRTIBAT_ADRES2"/>
+                        <p id="Page.rgAddress.Page.txtAdres3" m="getText" n="ADRES_IRTIBAT_ADRES3"/>
+                        <p id="Page.rgAddress.Page.txtMahalle" m="getText" n="ADRES_IRTIBAT_MAHALLE"/>
+                        <p id="Page.rgAddress.Page.txtSemt" m="getText" n="ADRES_IRTIBAT_SEMT"/>
+                        <p id="Page.rgAddress.Page.txtAdresPostaKodu" m="getText" n="ADRES_IRTIBAT_POSTA_KODU"/>
+                        <p id="Page.rgAddress.Page.cmbAdresIl" m="getSelectedText" n="ADRES_IRTIBAT_IL"/>
+                        <p id="Page.rgAddress.Page.cmbAdresIlce" m="getSelectedText" n="ADRES_IRTIBAT_ILCE"/>
+                        <p id="Page.rgAddress.Page.txtYabanciIl" m="getText" n="ADRES_IRTIBAT_YABANCI_IL"/>
+                        <p id="Page.rgAddress.Page.txtEmail1" m="getText" n="ADRES_IRTIBAT_EMAIL1"/>
+                        <p id="Page.rgAddress.Page.txtCepNo" m="getText" n="ADRES_IRTIBAT_CEP_N0"/>
+                        <p id="Page.rgAddress.Page.txtEmail2" m="getText" n="ADRES_IRTIBAT_EMAIL2"/>
+                        <p id="Page.rgAddress.Page.txtEmail3" m="getText" n="ADRES_IRTIBAT_EMAIL3"/>
+                        <p id="Page.rgAddress.Page.txtYabanciBolge" m="getText" n="ADRES_IRTIBAT_YABANCI_BOLGE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.rgAddress" m="showPopup"/>
+            </lC>
+            <lC ref="organizePageIndex" type="action">
+                <p id="Page.btnPrev" m="setEnabled">
+                    <rule id="R_HAS_PREV_PAGE"/>
+                </p>
+                <p id="Page.btnNext" m="setEnabled">
+                    <rule id="R_HAS_NEXT_PAGE"/>
+                </p>
+            </lC>
+            <lC ref="Page.btnGrpDurum.rbtnDuzelt_itemStateSelected" type="action">
+                <var id="VAR_ISLEM">DUZELT</var>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page.btnGrpDurum.rbtnGiris_itemStateSelected" type="action">
+                <var id="VAR_ISLEM">GIRIS</var>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page.btnGrpDurum.rbtnHepsi_itemStateSelected" type="action">
+                <var id="VAR_ISLEM">HEPSI</var>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page.btnGrpIslem.btnHatali_itemStateSelected" type="action">
+                <var id="VAR_ISLEM">HATALI</var>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <ref>resetPageIndex</ref>
+                <ref>HESAP_LISTELE</ref>
+                <p id="Page.btnGrpDurum" m="setVisible">false</p>
+                <p id="Page.btnMaliyeOnay" m="setVisible">true</p>
+                <p id="Page.btnMaliyeIptal" m="setVisible">false</p>
+            </lC>
+            <lC ref="Page.btnGrpIslem.btnOnaylanacak_itemStateSelected" type="action">
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.btnGrpDurum" m="setVisible">true</p>
+                <p id="Page.btnGrpDurum" m="setSelected">rbtnHepsi</p>
+                <var id="VAR_ISLEM">HEPSI</var>
+                <ref>resetPageIndex</ref>
+                <ref>HESAP_LISTELE</ref>
+                <p id="Page.btnMaliyeOnay" m="setVisible">false</p>
+                <p id="Page.btnMaliyeIptal" m="setVisible">false</p>
+            </lC>
+            <lC ref="Page.btnGrpIslem.btnOnaylanmis_itemStateSelected" type="action">
+                <var id="VAR_ISLEM">ONAYLI</var>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <ref>resetPageIndex</ref>
+                <ref>HESAP_LISTELE</ref>
+                <p id="Page.btnGrpDurum" m="setVisible">false</p>
+                <p id="Page.btnMaliyeOnay" m="setVisible">false</p>
+                <p id="Page.btnMaliyeIptal" m="setVisible">true</p>
+            </lC>
+            <lC ref="Page.btnMaliyeIptal_actionPerformed" type="action">
+                <page newFrame="0" popup="0">
+                    <value>TH22.ebml</value>
+                    <p name="PAR_MBR_ID">
+                        <var id="VAR_MBR_ID"/>
+                    </p>
+                    <p name="PAR_MBR_TITLE">
+                        <comp id="Page.txtUyeAdi" m="getText"/>
+                    </p>
+                    <p name="PAR_ACC_NO">
+                        <var id="VAR_ACC_NO"/>
+                    </p>
+                    <p name="PAR_PAGE_CALL">true</p>
+                    <p name="PAR_OP_TYPE">TH23</p>
+                </page>
+            </lC>
+            <lC ref="Page.btnMaliyeOnay_actionPerformed" type="action">
+                <page newFrame="0" popup="0">
+                    <value>TH22.ebml</value>
+                    <p name="PAR_MBR_ID">
+                        <var id="VAR_MBR_ID"/>
+                    </p>
+                    <p name="PAR_MBR_TITLE">
+                        <comp id="Page.txtUyeAdi" m="getText"/>
+                    </p>
+                    <p name="PAR_ACC_NO">
+                        <var id="VAR_ACC_NO"/>
+                    </p>
+                    <p name="PAR_PAGE_CALL">true</p>
+                    <p name="PAR_OP_TYPE">TH22</p>
+                </page>
+            </lC>
+            <lC ref="Page.btnSorgula_actionPerformed" type="action">
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page.pnlUyeHsp.chkAll_itemStateSelected" type="action">
+                <rC s="MKK_TM_CHECK_ALL" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page.pnlUyeHsp.chkAll_itemStateUnSelected" type="action">
+                <rC s="MKK_TM_UNCHECK_ALL" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page.ppHspNo_onShowPopup" type="action">
+                <p id="Page.ppHspNo.Page.UYE_KODU" m="setReadOnly">
+                    <rule id="!R_MKK"/>
+                </p>
+            </lC>
+            <lC ref="Page.rgnButtons.Page.btnIptal_actionPerformed" type="action">
+                <rC rule="!R_ONAY_IPTAL" s="MKK_TM32_MATCHING_CANCEL" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <rC rule="R_ONAY_IPTAL" s="MKK_TM34_MATCHING_CONFIRM_CANCEL" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page.rgnButtons.Page.btnOnay_actionPerformed" type="action">
+                <rC s="MKK_TM32_MATCHING_CONFIRM" status="0">
+                    <inputs>
+                        <p id="Page.pnlUyeHsp.tblHesap" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.txtUyeAdi" m="setText">
+                    <var id="$organizationTitle"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="setReadOnly">
+                    <rule id="!R_MKK"/>
+                </p>
+                <p id="Page.pnlUyeHsp.btnAddress" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setVisible">true</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setVisible">true</p>
+                <p id="Page.btnGrpIslem" m="setSelected">btnOnaylanacak</p>
+                <p id="Page.txtRuleMKK" m="setText">
+                    <rule id="R_MKK"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setText">Onay</p>
+                <p id="Page.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>organizePageIndex</ref>
+                <ref>CHANGE_OP_STAT_YETKI_KONTROL</ref>
+                <p id="Page.pnlUyeHsp.btnChangeOpStat" m="setVisible">
+                    <rule id="R_CHANGE_OP_STAT"/>
+                </p>
+                <p id="Page.pnlUyeHsp.btnChangeOpStat" m="setEnabled">false</p>
+                <p id="Page.rgAddress.Page.txtEmail2" m="setVisible">false</p>
+                <p id="Page.rgAddress.Page.txtEmail3" m="setVisible">false</p>
+            </lC>
+            <lC ref="prevPage" type="action">
+                <var id="VAR_PAGE_INDEX">
+                    <comp id="Page.MathUtil" m="subtract">
+                        <var id="VAR_PAGE_INDEX"/>
+                        <value>1</value>
+                    </comp>
+                </var>
+                <p id="Page.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>HESAP_LISTELE</ref>
+            </lC>
+            <lC ref="resetPageIndex" type="action">
+                <var id="VAR_PAGE_INDEX">1</var>
+                <var id="VAR_HAS_NEXT_PAGE">0</var>
+                <p id="Page.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>organizePageIndex</ref>
+            </lC>
+            <lC ref="ROW_SELECTED" type="action">
+                <var id="VAR_INV_OID">
+                    <comp id="Page.pnlUyeHsp.tblHesap" m="getValueAt">
+                        <comp id="Page.pnlUyeHsp.tblHesap" m="getSelectedRow"/>
+                        <value>OID</value>
+                    </comp>
+                </var>
+                <p id="Page.pnlUyeHsp.btnAddress" m="setEnabled">
+                    <rule id="R_INV_OID_DOLU"/>
+                </p>
+                <var id="VAR_MBR_ID">
+                    <comp id="Page.pnlUyeHsp.tblHesap" m="getValueAt">
+                        <comp id="Page.pnlUyeHsp.tblHesap" m="getSelectedRow"/>
+                        <value>MEMBER_ID</value>
+                    </comp>
+                </var>
+                <var id="VAR_ACC_NO">
+                    <comp id="Page.pnlUyeHsp.tblHesap" m="getValueAt">
+                        <comp id="Page.pnlUyeHsp.tblHesap" m="getSelectedRow"/>
+                        <value>ACC_NO</value>
+                    </comp>
+                </var>
+                <p id="Page.btnMaliyeOnay" m="setEnabled">
+                    <rule id="R_MALIYE_ONAY_ENABLE"/>
+                </p>
+                <p id="Page.btnMaliyeIptal" m="setEnabled">
+                    <rule id="R_MALIYE_ONAY_ENABLE"/>
+                </p>
+                <p id="Page.pnlUyeHsp.btnChangeOpStat" m="setEnabled">
+                    <rule id="R_ENABLE_CHANGE_OP_STAT"/>
+                </p>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.ppHspNo" n="onShowPopup" type="event">
+                <ref>Page.ppHspNo_onShowPopup</ref>
+            </lC>
+            <lC id="Page.btnSorgula" n="actionPerformed" type="event">
+                <ref>Page.btnSorgula_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>Page.rgnButtons.Page.btnOnay_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>Page.rgnButtons.Page.btnIptal_actionPerformed</ref>
+            </lC>
+            <lC id="Page.btnGrpIslem.btnOnaylanacak" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpIslem.btnOnaylanacak_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.btnGrpIslem.btnOnaylanmis" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpIslem.btnOnaylanmis_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.btnGrpIslem.btnHatali" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpIslem.btnHatali_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlUyeHsp.chkAll" n="itemStateSelected" type="event">
+                <ref>Page.pnlUyeHsp.chkAll_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.pnlUyeHsp.chkAll" n="itemStateUnSelected" type="event">
+                <ref>Page.pnlUyeHsp.chkAll_itemStateUnSelected</ref>
+            </lC>
+            <lC id="Page.btnGrpDurum.rbtnGiris" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpDurum.rbtnGiris_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.btnGrpDurum.rbtnDuzelt" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpDurum.rbtnDuzelt_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.btnGrpDurum.rbtnHepsi" n="itemStateSelected" type="event">
+                <ref>Page.btnGrpDurum.rbtnHepsi_itemStateSelected</ref>
+            </lC>
+            <lC id="Page.btnMaliyeOnay" n="actionPerformed" type="event">
+                <ref>Page.btnMaliyeOnay_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.pnlUyeHsp.btnAddress" n="actionPerformed" type="event">
+                <ref>OPEN_ADDRESS_REGION</ref>
+            </lC>
+            <lC id="Page.pnlUyeHsp.tblHesap" n="rowSelected" type="event">
+                <ref>ROW_SELECTED</ref>
+            </lC>
+            <lC id="Page.btnMaliyeIptal" n="actionPerformed" type="event">
+                <ref>Page.btnMaliyeIptal_actionPerformed</ref>
+            </lC>
+            <lC id="Page.btnPrev" n="actionPerformed" type="event">
+                <ref>prevPage</ref>
+            </lC>
+            <lC id="Page.btnNext" n="actionPerformed" type="event">
+                <ref>nextPage</ref>
+            </lC>
+            <lC id="Page.pnlUyeHsp.btnChangeOpStat" n="actionPerformed" type="event">
+                <ref>changeOpStat</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="PAR_ACC_NO"/>
+        <var id="PAR_MBR_ID"/>
+        <var id="PAR_MBR_TITLE"/>
+        <var id="PAR_PAGE_CALL"/>
+        <var id="VAR_ACC_NO"/>
+        <var id="VAR_CHANGE_OP_STAT_YETKI"/>
+        <var id="VAR_GRID_SATIR"/>
+        <var id="VAR_HAS_NEXT_PAGE">0</var>
+        <var id="VAR_HSPTIP_NAMA">B</var>
+        <var id="VAR_INV_OID"/>
+        <var id="VAR_ISLEM"/>
+        <var id="VAR_MBR_ID"/>
+        <var id="VAR_MKK">MKK</var>
+        <var id="VAR_MSG_TYPE">TH</var>
+        <var id="VAR_PAGE_INDEX">1</var>
+        <var id="VAR_PURPOSE_CHANGE_OP_STAT">ACCOUNT_CHANGE_OP_STAT</var>
+        <d id="Page.pnlUyeHsp.tblHesap">
+            <d id="MALIYE">
+                <data n="GR">Giriş</data>
+                <data n="IP">İptal</data>
+                <data n="MK">Kabul</data>
+                <data n="MR">Red</data>
+                <data n="MS">Sorulacak</data>
+            </d>
+        </d>
+        <d id="Page.pnlUyeHsp.tblHesap">
+            <d id="MERNIS">
+                <data n="GR">Giriş</data>
+                <data n="IP">İptal</data>
+                <data n="MK">Kabul</data>
+                <data n="MR">Red</data>
+                <data n="MS">Sorulacak</data>
+            </d>
+        </d>
+        <d id="Page.pnlUyeHsp.tblHesap">
+            <d id="ONLINE_CHECK">
+                <data n="Y">Evet</data>
+                <data n="N">Hayır</data>
+            </d>
+        </d>
+        <d id="Page.pnlUyeHsp.tblHesap">
+            <d id="KIMLIK_TIPI">
+                <data n="O">Diğer</data>
+                <data n="F">Fon</data>
+                <data n="R">Ger&#xe7;ek</data>
+                <data n="L">T&#xfc;zel</data>
+                <data n="T">Yatırım Ortaklığı</data>
+            </d>
+        </d>
+        <d id="Page.pnlUyeHsp.tblHesap">
+            <d id="UYRUK">
+                <data n="R">Yabancı</data>
+                <data n="D">Yerli</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="R_ACC_NO_DOLU" op="NE" source="var:VAR_ACC_NO" target="const:"/>
+        <rule id="R_CHANGE_OP_STAT" op="EQ" source="var:VAR_CHANGE_OP_STAT_YETKI" target="const:1"/>
+        <rule id="R_HAS_NEXT_PAGE" op="EQ" source="var:VAR_HAS_NEXT_PAGE" target="const:1"/>
+        <rule id="R_HAS_PREV_PAGE" op="GT" source="var:VAR_PAGE_INDEX" target="const:1"/>
+        <rule id="R_INV_OID_DOLU" op="NE" source="var:VAR_INV_OID" target="const:"/>
+        <rule id="R_MBR_ID_DOLU" op="NE" source="var:VAR_MBR_ID" target="const:"/>
+        <rule id="R_MKK" op="EQ" source="comp:Page.ppUyeKodu" sourceMethod="getText" target="var:VAR_MKK"/>
+        <rule id="R_ONAY_IPTAL" op="EQ" source="var:VAR_ISLEM" target="const:ONAYLI"/>
+        <rule id="SATIR_SECILI" op="NE" source="var:VAR_GRID_SATIR" target="const:-1"/>
+        <rule id="R_SORULACAK" op="EQ" source="comp:Page.btnGrpIslem.btnOnaylanmis" sourceMethod="isSelected" target="const:true"/>
+        <rule id="R_MALIYE_ONAY_ENABLE"> R_MBR_ID_DOLU AND R_ACC_NO_DOLU </rule>
+        <rule id="R_ENABLE_CHANGE_OP_STAT"> R_SORULACAK AND R_INV_OID_DOLU </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/notification/message/webservice/v0_001" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/notification/message/webservice/v0_001" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="Notification">
+		<xs:annotation>
+			<xs:documentation>Bildirim ile ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="GetProcessTypes">
+								<xs:annotation>
+									<xs:documentation>İşlem tiplerini listeler</xs:documentation>
+								</xs:annotation>
+								<xs:complexType/>
+							</xs:element>
+							<xs:element name="GetProcessesOfProcessType">
+								<xs:annotation>
+									<xs:documentation>Belirli bir işlem tipinde kullanılabilecek işlemleri listeler.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ProcessTypeCode" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Islem tipi. ALIM_SATIM, HUKUK, vb.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CreateInvPreferences" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>Yatırımcı tercihlerini kaydetmek icin kullanilir.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="LanguageCode" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>TR: Turkish, EN: English, etc.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Period" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Dönem:  INSTANT, DWORK, AWORK, DAILY, WEEKLY, MONTHLY, QUARTERLY</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TransferLimit" type="cm:AmountType" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Virman Limit Değeri (YTL). Girilmezse, servis tarafından 0 YTL olarak kabul edilir.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Channel" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Bildirim Kanalı: SMS, EMAIL, FAX, APHONE, MAIL</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ChoiceType" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Tercih tipi: INFO, REPORT, PROC</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ChoiceCode" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Tercih kodu.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ListInvPreferences">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının tercihlerini listeler.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CancelInvPreference">
+								<xs:annotation>
+									<xs:documentation>Yatırımcının belirli bir tercihini iptal etmek için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="PreferencesOid" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Tercih tanimlayıcısı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

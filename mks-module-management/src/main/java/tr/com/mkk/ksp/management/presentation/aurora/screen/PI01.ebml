@@ -1,0 +1,222 @@
+<ebml language="tr" pid="PI01.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">PI01 - Periyodik İşlem Parametre Tanımlama/G&#xfc;ncelleme Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,5,1000,620</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblBatchLists">
+                        <style>
+                            <p name="bounds">255,210,135,20</p>
+                            <p name="text">Periyodik İşlemler</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGenel.cbSelectedBatchDef">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">420,210,250,25</p>
+                            <p name="comment">Parametre eklemek istediğiniz periyodik işlemi se&#xe7;iniz.</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="mustEnter">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="toolTipText">Parametre eklemek istediğiniz periyodik işlemi se&#xe7;iniz.</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblParamKey">
+                        <style>
+                            <p name="bounds">255,250,135,20</p>
+                            <p name="text">Parametre Adı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblParamValue">
+                        <style>
+                            <p name="bounds">255,290,135,20</p>
+                            <p name="text">Parametre Değeri</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlGenel.txtParamKey">
+                        <style>
+                            <p name="bounds">420,250,250,25</p>
+                            <p name="comment">Parametre Adı alanı zorunludur.</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlGenel.txtParamValue">
+                        <style>
+                            <p name="bounds">420,290,250,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblParamList1">
+                        <style>
+                            <p name="bounds">255,330,110,20</p>
+                            <p name="text">Tanımlı Parametre</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblParamList2">
+                        <style>
+                            <p name="bounds">255,350,110,20</p>
+                            <p name="text">Listesi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSList" id="Page.pnlGenel.listBatchParam">
+                        <style>
+                            <p name="bounds">420,330,250,60</p>
+                            <p name="focusable">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.selectedBatchParam">
+                        <style>
+                            <p name="bounds">660,225,110,20</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblBilgi">
+                        <style>
+                            <p name="bounds">240,395,475,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xfc;ncellenmek ve silinmek istenen değerler tablodan &#xe7;ift tıklanarak değiştirilebilir.</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="btnEkle_actionPerformed" type="action">
+                <var id="OP_TYPE">NEW</var>
+                <rC s="MKK_COMMON_PROCESS_BATCH_PARAMETER" status="0">
+                    <inputs>
+                        <var id="OP_TYPE" n="OP_TYPE"/>
+                        <p id="Page.pnlGenel.cbSelectedBatchDef" m="getSelectedText" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.txtParamKey" m="getText" n="PARAM_KEY"/>
+                        <p id="Page.pnlGenel.txtParamValue" m="getText" n="PARAM_VALUE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>btnTemizle_actionPerformed</ref>
+            </lC>
+            <lC ref="btnGuncelle_actionPerformed" type="action">
+                <var id="OP_TYPE">UPDATE</var>
+                <rC s="MKK_COMMON_PROCESS_BATCH_PARAMETER" status="0">
+                    <inputs>
+                        <var id="OP_TYPE" n="OP_TYPE"/>
+                        <p id="Page.pnlGenel.cbSelectedBatchDef" m="getSelectedText" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.txtParamKey" m="getText" n="PARAM_KEY"/>
+                        <p id="Page.pnlGenel.txtParamValue" m="getText" n="PARAM_VALUE"/>
+                        <p id="Page.pnlGenel.listBatchParam" m="getSelectedText" n="BATCH_PARAM_OID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>btnTemizle_actionPerformed</ref>
+            </lC>
+            <lC ref="btnSil_actionPerformed" type="action">
+                <var id="OP_TYPE">DELETE</var>
+                <rC s="MKK_COMMON_PROCESS_BATCH_PARAMETER" status="0">
+                    <inputs>
+                        <var id="OP_TYPE" n="OP_TYPE"/>
+                        <p id="Page.pnlGenel.cbSelectedBatchDef" m="getSelectedText" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.txtParamKey" m="getText" n="PARAM_KEY"/>
+                        <p id="Page.pnlGenel.txtParamValue" m="getText" n="PARAM_VALUE"/>
+                        <p id="Page.pnlGenel.listBatchParam" m="getSelectedText" n="BATCH_PARAM_OID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>btnTemizle_actionPerformed</ref>
+            </lC>
+            <lC ref="btnTemizle_actionPerformed" type="action">
+                <p id="Page" m="cleanup"/>
+                <p id="Page.pnlGenel.listBatchParam" m="clear"/>
+            </lC>
+            <lC ref="cbSelectedBatchDef_itemStateChanged" type="action">
+                <rC s="MKK_COMMON_GET_BATCH_PARAM_LIST" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.cbSelectedBatchDef" m="getSelectedText" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGenel.listBatchParam" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="listBatchParam_mouseDoubleClicked" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">true</p>
+                <rC s="MKK_COMMON_GET_BATCH_PARAM_BY_OID" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.listBatchParam" m="getSelectedText" n="BATCH_PARAM_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGenel.txtParamKey" m="getText" n="KEY"/>
+                        <p id="Page.pnlGenel.txtParamValue" m="getText" n="VALUE"/>
+                        <p id="Page.pnlGenel.selectedBatchParam" m="getText" n="OID"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <rC s="MKK_COMMON_GET_BATCH_DEF_LIST" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlGenel.cbSelectedBatchDef" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlGenel.cbSelectedBatchDef" n="itemStateChanged" type="event">
+                <ref>cbSelectedBatchDef_itemStateChanged</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>btnEkle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>btnGuncelle_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>btnSil_actionPerformed</ref>
+            </lC>
+            <lC id="Page.pnlGenel.listBatchParam" n="mouseDoubleClicked" type="event">
+                <ref>listBatchParam_mouseDoubleClicked</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>btnTemizle_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="KEY"/>
+        <var id="OP_TYPE"/>
+        <var id="PARAM"/>
+        <var id="VALUE"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

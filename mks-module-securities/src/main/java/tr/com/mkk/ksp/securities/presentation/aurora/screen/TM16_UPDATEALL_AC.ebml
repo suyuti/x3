@@ -1,0 +1,576 @@
+<ebml language="tr" pid="TM16_UPDATEALL_AC.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM16 Toplu  K&#xfc;p&#xfc;r  G&#xfc;ncelleme</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblislemtip">
+                    <style>
+                        <p name="bounds">135,140,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnbuttons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnmultiupdate">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">730,40,133,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">T&#xfc;m&#xfc;n&#xfc; G&#xfc;ncelle</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tableAll">
+                    <style>
+                        <p name="bounds">770,60,115,90</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="visible">false</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Isin" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EKTANIM" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Ek tanım" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TERTIP" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Tertip" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KUPUR" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="K&#xfc;p&#xfc;r" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TERTIPGRUBU" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Tertip Grubu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="NAMAHAMILINE" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Nama Hamiline" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TEMETTUKUPONNO" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Temett&#xfc; Kupon No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RUCHANKUPONNO" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Ruchan Kupon No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IPTALDURUMU" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="İptal Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IMHADURUMU" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="İmha Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SPKKAYITDURUMU" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Spk Kayıt Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KAYDILESMEDURUMU" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kaydileşme Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ILKSERINO" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="İleri Seri No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SONSERINO" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="Son Seri No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ADET" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="Adet" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OPPOSE" importable="true" menuVisible="true" order="15" searchFilter="false" sortState="0" title="Oppose" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CURR_CODE" importable="true" menuVisible="true" order="16" searchFilter="false" sortState="0" title="Para Birimi" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSabit">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">80,150,350,75</p>
+                        <p name="title">Sabitler</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlSabit.txtisin">
+                        <style>
+                            <p name="bounds">129,33,170,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">12</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_ISIN</p>
+                            <p name="queryImmediately">true</p>
+                            <p name="inputs">Page.pnlSabit.txtisin~Page.pnlSabit.txtisin.Page.ISIN_KODU$</p>
+                            <p name="outputs">Page.pnlSabit.txtisin.Page.DefaultTable.ISIN_KODU~Page.pnlSabit.txtisin$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSabit.lblisin">
+                        <style>
+                            <p name="bounds">49,33,80,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">ISIN</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSabit.txtRefNo">
+                        <style>
+                            <p name="bounds">130,95,110,25</p>
+                            <p name="readOnly">true</p>
+                            <p name="useTrimmed">false</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSabit.lblRefNo">
+                        <style>
+                            <p name="bounds">50,95,60,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Ref No</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlVariables">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">445,10,345,270</p>
+                        <p name="title">Değişkenler</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lblkaydilesmedurumu">
+                        <style>
+                            <p name="bounds">16,233,131,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Kaydileşme Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lblspkkayitdurumu">
+                        <style>
+                            <p name="bounds">16,198,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">SPK Kayit Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lblimladurumu">
+                        <style>
+                            <p name="bounds">16,163,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">İmha Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lbliptaldurumu">
+                        <style>
+                            <p name="bounds">16,128,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">İptal durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lblnamahamiline">
+                        <style>
+                            <p name="bounds">16,93,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Nama / Hamiline</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lblruchankuponno">
+                        <style>
+                            <p name="bounds">16,58,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">R&#xfc;&#xe7;han kupon no</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlVariables.lbltemettukuponno">
+                        <style>
+                            <p name="bounds">16,23,123,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Temett&#xfc; kupon no</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlVariables.txttemettukuponno">
+                        <style>
+                            <p name="bounds">146,23,178,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlVariables.txtruchankuponno">
+                        <style>
+                            <p name="bounds">146,58,178,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="limit">20</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlVariables.cmbnamahamiline">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">146,93,178,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_NAMA_HAMILINE</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlVariables.cmbiptaldurumu">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">146,128,178,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_TM16_IPTALDURUMU</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlVariables.cmbimhadurumu">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">146,163,178,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_TM16_IMHADURUMU</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlVariables.cmbspkkayitdurumu">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">146,198,178,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_TM16_SPKKAYITDRM</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlVariables.cmbkaydilesmedurumu">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">146,233,178,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="referenceDataName">PRM_MKK_TM16_KAYDILESMEDURUM</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblEntry">
+                    <style>
+                        <p name="bounds">5,290,1000,310</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ISIN" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="ISIN" type="TEXT_ADAPTER" visible="true" width="115">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TKN" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Temett&#xfc; Kupon No" type="TEXT_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="RKN" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="R&#xfc;chan Kupon No" type="TEXT_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="NH" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Nama / Hamiline" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DD" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="İptal Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ID" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="İmha Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SKD" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="SPK Kayıt Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KD" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Kaydileşme Durumu" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REFNO" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="RefNo" type="TEXT_ADAPTER" visible="false" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCheckBox" id="Page.cbUpdate">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">30,10,165,25</p>
+                        <p name="focusable">false</p>
+                        <p name="readOnly">true</p>
+                        <p name="text">G&#xfc;ncelleme Yetkisi</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GUNCELLE" type="action">
+                <p id="Page.pnlVariables" m="setEnableAll" rule="IS_UPDATE_PRIVILEGE_OK">true</p>
+                <p id="Page.pnlVariables" m="setEnableAll" rule="!IS_UPDATE_PRIVILEGE_OK">false</p>
+            </lC>
+            <lC ref="IPTAL" type="action">
+                <var id="WORK_TYPE">CANCEL</var>
+                <rC s="MKK_TM16_UPDATE_ALL_111" status="0">
+                    <inputs>
+                        <p id="Page.pnlSabit.txtisin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlVariables.txttemettukuponno" m="getText" n="TEMETTU_KUPON_NO"/>
+                        <p id="Page.pnlVariables.txtruchankuponno" m="getText" n="RUCHAN_KUPON_NO"/>
+                        <p id="Page.pnlVariables.cmbnamahamiline" m="getSelectedText" n="NAMA_HAMILINE"/>
+                        <p id="Page.pnlVariables.cmbiptaldurumu" m="getSelectedText" n="IPTAL_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbimhadurumu" m="getSelectedText" n="IMHA_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbspkkayitdurumu" m="getSelectedText" n="SPK_KAYIT_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbkaydilesmedurumu" m="getSelectedText" n="KAYDILESME_DURUMU"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="WORK_TYPE" n="WORK_TYPE"/>
+                        <p id="Page.pnlSabit.txtRefNo" m="getText" n="REFNO"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="LOAD" type="action">
+                <var id="WORK_TYPE">LOAD</var>
+                <var id="UPDATE_PRIVILEGE">N</var>
+                <rC s="MKK_TM16_UPDATE_ALL_111" status="0">
+                    <inputs>
+                        <p id="Page.pnlSabit.txtisin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlVariables.txttemettukuponno" m="getText" n="TEMETTU_KUPON_NO"/>
+                        <p id="Page.pnlVariables.txtruchankuponno" m="getText" n="RUCHAN_KUPON_NO"/>
+                        <p id="Page.pnlVariables.cmbnamahamiline" m="getSelectedText" n="NAMA_HAMILINE"/>
+                        <p id="Page.pnlVariables.cmbiptaldurumu" m="getSelectedText" n="IPTAL_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbimhadurumu" m="getSelectedText" n="IMHA_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbspkkayitdurumu" m="getSelectedText" n="SPK_KAYIT_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbkaydilesmedurumu" m="getSelectedText" n="KAYDILESME_DURUMU"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="WORK_TYPE" n="WORK_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblEntry" m="getName" n="TABLE"/>
+                        <var id="UPDATE_PRIVILEGE" n="UPDATE_PRIVILEGE"/>
+                    </outputs>
+                </rC>
+                <ref>GUNCELLE</ref>
+                <p id="Page.cbUpdate" m="setSelected" rule="IS_UPDATE_PRIVILEGE_OK">true</p>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.rgnbuttons.Page.btnEkle" m="setText">Onayla</p>
+                <p id="Page.rgnbuttons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnbuttons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnbuttons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgnbuttons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnbuttons.Page.btnSorgula" m="setEnabled">false</p>
+                <var id="PROCESS_TYPE">APP_CAN</var>
+                <var id="UPDATE_PRIVILEGE">N</var>
+                <ref>LOAD</ref>
+            </lC>
+            <lC ref="TBL_ROW_SELECTED" type="action">
+                <p id="Page.pnlSabit.txtisin" m="setText">
+                    <table col="ISIN" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlSabit.txtRefNo" m="setText">
+                    <table col="REFNO" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.txttemettukuponno" m="setText">
+                    <table col="TKN" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.txtruchankuponno" m="setText">
+                    <table col="RKN" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.cmbnamahamiline" m="setSelectedText">
+                    <table col="NH" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.cmbiptaldurumu" m="setSelectedText">
+                    <table col="DD" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.cmbimhadurumu" m="setSelectedText">
+                    <table col="ID" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.cmbspkkayitdurumu" m="setSelectedText">
+                    <table col="SKD" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlVariables.cmbkaydilesmedurumu" m="setSelectedText">
+                    <table col="KD" id="Page.tblEntry"/>
+                </p>
+                <p id="Page.pnlSabit.txtisin" m="setReadOnly">true</p>
+            </lC>
+            <lC ref="temizle" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>pageLoad</ref>
+            </lC>
+            <lC ref="updateAll" type="action">
+                <var id="WORK_TYPE">APPROVE</var>
+                <rC s="MKK_TM16_UPDATE_ALL_111" status="0">
+                    <inputs>
+                        <p id="Page.pnlSabit.txtisin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlVariables.txttemettukuponno" m="getText" n="TEMETTU_KUPON_NO"/>
+                        <p id="Page.pnlVariables.txtruchankuponno" m="getText" n="RUCHAN_KUPON_NO"/>
+                        <p id="Page.pnlVariables.cmbnamahamiline" m="getSelectedText" n="NAMA_HAMILINE"/>
+                        <p id="Page.pnlVariables.cmbiptaldurumu" m="getSelectedText" n="IPTAL_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbimhadurumu" m="getSelectedText" n="IMHA_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbspkkayitdurumu" m="getSelectedText" n="SPK_KAYIT_DURUMU"/>
+                        <p id="Page.pnlVariables.cmbkaydilesmedurumu" m="getSelectedText" n="KAYDILESME_DURUMU"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="WORK_TYPE" n="WORK_TYPE"/>
+                        <p id="Page.pnlSabit.txtRefNo" m="getText" n="REFNO"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.rgnbuttons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>updateAll</ref>
+            </lC>
+            <lC id="Page.rgnbuttons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>temizle</ref>
+            </lC>
+            <lC id="Page.tblEntry" n="rowSelected" type="event">
+                <ref>TBL_ROW_SELECTED</ref>
+            </lC>
+            <lC id="Page.rgnbuttons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>updateAll</ref>
+            </lC>
+            <lC id="Page.rgnbuttons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>IPTAL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="PROCESS_TYPE"/>
+        <var id="WORK_TYPE"/>
+        <var id="UPDATE_PRIVILEGE"/>
+    </data>
+    <ruleset>
+        <rule id="IS_UPDATE_PRIVILEGE_OK" op="EQ" source="var:UPDATE_PRIVILEGE" target="const:Y"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

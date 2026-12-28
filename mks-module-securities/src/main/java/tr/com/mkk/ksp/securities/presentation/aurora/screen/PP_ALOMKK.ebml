@@ -1,0 +1,92 @@
+<ebml v="@VERSION@" pid="PP_ALOMKK.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="iconStyle">1</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="popup">false</p>
+                    <p name="title"> ALO MKK Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="bounds">280,130,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">10,160,381,321</p>
+                        <p name="titleLineCount">1</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="ISIN" width="130" editable="false" visible="true" order="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ALOMKK" width="197" editable="false" visible="true" order="1" foreground="0,0,0" type="TEXT_ADAPTER" title="ALO MKK Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.ALOMKK">
+                    <style>
+                        <p name="bounds">110,40,132,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblAloMkk">
+                    <style>
+                        <p name="bounds">20,40,77,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text"> ALO MKK</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.ISIN">
+                    <style>
+                        <p name="bounds">110,80,133,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">20,80,78,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text"> ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btClear">
+                    <style>
+                        <p name="bounds">160,130,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Temizle">
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.ALOMKK"/>
+                <p m="setText" id="Page.ISIN"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btClear">
+                <ref>Temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

@@ -1,0 +1,112 @@
+<configuration>
+  <comp-class>@TEMPLATE_COMMON_VAR.AURORA.SERVER_CONF_COMP_CLASS@</comp-class>
+  <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+  <server-root>/mw/mks/shared/mkk/ADS/CMS/Server</server-root> 
+  <server-timeout>@TEMPLATE_COMMON_VAR.AURORA.AURORA_TIME_OUT@</server-timeout> 
+  <parameters>
+  	<eds-client>@TEMPLATE_COMMON_VAR.EDS_CLIENT@</eds-client>
+	<test-client>@TEMPLATE_COMMON_VAR.TEST_CLIENT@</test-client>
+    <default-language>tr</default-language>
+    <authenticate-service>AUTHENTICATE</authenticate-service>
+    <authorize-service>AUTHORIZE</authorize-service>
+    <reference-data-service>AURORA_DICT_REFERENCE_DATA_FOR_CMS</reference-data-service>
+    <reference-data-list-service>AURORA_DICT_REFERENCE_LIST_FOR_EDS</reference-data-list-service>
+    <message-list-service>AURORA_DICT_MESSAGE_LIST_CMS</message-list-service>
+    <server-cache-refresh-service>AURORA_CMS_CACHE_REFRESH</server-cache-refresh-service>
+    <server-list-service>AURORA_DICT_SERVICE_LIST_FOR_EDS</server-list-service>
+    <domain-list-service>AURORA_DICT_DOMAIN_INFO</domain-list-service>
+    <language-list-service>AURORA_DICT_LANGUAGE_LIST_FOR_EDS</language-list-service>
+    <use-local-service-list>false</use-local-service-list>
+    <use-local-domain-list>false</use-local-domain-list>
+    <use-local-language-list>false</use-local-language-list>
+    <session-manager-class>tr.com.mkk.aurora.cms.server.util.DefaultHttpSessionManager</session-manager-class>
+    <log-level>0</log-level>
+    <encoding>UTF-8</encoding>
+    <cache-manager-class>tr.com.mkk.aurora.cms.server.util.DefaultServerCacheManager</cache-manager-class>
+    <dbsessionmanager-datasource>MKKDS</dbsessionmanager-datasource>
+    <undelivered-notification-screen>UTL015_MESSAGE_READ</undelivered-notification-screen>
+    <pagination-max-row-count>10000</pagination-max-row-count>
+    <pagination-max-row-count-default-value>1000</pagination-max-row-count-default-value>
+    <popup-timeout>600</popup-timeout>
+    <popup-max-row-count>5000</popup-max-row-count>
+  </parameters>
+  <commands>
+    <command name="helpContent">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandHelpContent</comm-class>
+    </command> 
+    <command name="ebml">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandEbml</comm-class>
+      <console-log input="root" output="root"/>   
+    </command> 
+    <command name="getImage">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandGetImage</comm-class>
+      <console-log input="all" output="all"/>
+    </command>
+    <command name="getRefData">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandGetRefData</comm-class>
+      <console-log input="all" output="all"/>
+    </command>
+    <command name="putImage">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandPutImage</comm-class>
+    </command> 
+    <command name="remoteCall">
+       <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandRemoteCall</comm-class>
+    </command> 
+    <command name="directoryList">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandDirectoryList</comm-class>
+    </command> 
+    <command name="date">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandToday</comm-class>
+    </command> 
+    <command name="referenceData">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandReferenceData</comm-class>
+      <console-log input="root" output="root"/>
+    </command>
+    <command name="popupRequest">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandPopup</comm-class>
+    </command>
+    <command name="serviceList">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandServiceList</comm-class>
+    </command>
+    <command name="domainList">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandDomainList</comm-class>
+    </command>
+    <command name="languageList">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandLanguageList</comm-class>
+    </command>
+    <command name="list">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandList</comm-class>
+    </command>
+    <command name="cacheRefresh">
+       <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandCacheRefresh</comm-class>
+       <console-log input="root" output="root"/> 
+    </command>
+    <command name="referenceDataList">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandReferenceDataList</comm-class>
+    </command>
+    <command name="jreport">
+       <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandJReport</comm-class>
+    </command>
+    <command name="dictionaryTree">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandDictionaryTree</comm-class>
+    </command>
+    <command name="clearSessionInfo">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandClearSessionInfo</comm-class>
+    </command>
+    <command name="batch">
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandBatch</comm-class>
+    </command>
+    <command name="sendNotification"> 
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandSendNotification</comm-class> 
+    </command> 
+    <command name="checkNotifications"> 
+      <comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandCheckNotifications</comm-class> 
+    </command>
+    <command name="deploy"> 
+		<comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandDeploy</comm-class> 
+	</command>
+	<command name="paginationRequest"> 
+		<comm-class>tr.com.mkk.aurora.cms.server.command.server.CommandPagination</comm-class> 
+	</command>
+  </commands>
+</configuration>

@@ -1,0 +1,34 @@
+<configuration>
+  <connection name="Server">
+    <url>https://incirliova.mkk.com.tr:5013/server/cms</url>
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class>
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class>
+    <encoding>UTF-8</encoding>   
+  </connection>
+  <connection name="AsyncServer"> 
+    <url>https://incirliova.mkk.com.tr:5013/AsyncServer/async</url> 
+    <comp-class>tr.com.mkk.aurora.utility.compression.CompressionGZIP</comp-class> 
+    <cryp-class>tr.com.mkk.aurora.utility.crypto.CryptoDefault</cryp-class> 
+    <encoding>UTF-8</encoding>
+  </connection>
+  <commands>
+  <command name="sendNotification" execute="serial"> 
+      <connections> 
+       	<connection>AsyncServer</connection> 
+   	  </connections> 
+   	<comm-class>tr.com.mkk.aurora.utility.command.CCommandSendNotification</comm-class> 
+   </command>
+   <command name="ebml" execute="serial">
+      <connections>
+        <connection>Server</connection>
+      </connections>
+      <comm-class>tr.com.mkk.aurora.utility.command.CCommandEbml</comm-class>
+    </command>
+    <command name="cacheRefresh" execute="serial">
+      <connections>
+        <connection>Server</connection>
+      </connections>
+      <comm-class>tr.com.mkk.aurora.utility.command.CCommandCacheRefresh</comm-class>
+    </command>   
+  </commands>
+</configuration>

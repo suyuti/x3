@@ -1,0 +1,41 @@
+<ebml language="tr" pid="MKK_EXIT.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Mks [MKK]</p>
+                </style>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="EXIT_ACTION" type="action">
+                <ref>CLOSE_SESSION</ref>
+                <p id="Page" m="exit"/>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <ref rule="EXIT">EXIT_ACTION</ref>
+                <p id="Page" m="giveup"/>
+            </lC>
+            <lC ref="CLOSE_SESSION" type="action">
+                <rC s="CLOSE_SESSION" status="0">
+                    <inputs/>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset>
+        <message id="EXIT" messageType="WARNING" title="Uyarı" type="OK_CANCEL">&#xc7;ıkmak istediğinizden emin misiniz? </message>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

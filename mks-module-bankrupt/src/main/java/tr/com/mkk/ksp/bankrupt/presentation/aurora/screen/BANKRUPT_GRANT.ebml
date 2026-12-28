@@ -1,0 +1,388 @@
+<ebml language="tr" pid="BANKRUPT_GRANT.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">İflas Onay İşlemleri</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.mkkToolbar">
+                    <style>
+                        <p name="bounds">5,675,1000,45</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btngrpOnayİşlemleri">
+                    <style>
+                        <p name="bounds">5,30,1000,55</p>
+                        <p name="title">Onay İşlemleri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btngrpOnayİşlemleri.rbtnBankrupt">
+                        <style>
+                            <p name="bounds">20,20,108,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Yatırımcı İflas</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btngrpOnayİşlemleri.rbtnBankruptRemove">
+                        <style>
+                            <p name="bounds">137,20,169,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Yatırımcı İflas Kaldırma</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btngrpOnayİşlemleri.rbtnBankruptClose">
+                        <style>
+                            <p name="bounds">307,20,169,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Yatırımcı İflas Kapama</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btngrpOnayİşlemleri.rbtnBankruptClosedCancel">
+                        <style>
+                            <p name="bounds">477,20,244,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Yatırımcı İflas Kapama İptali</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbliflasTip">
+                    <style>
+                        <p name="bounds">420,10,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblProcessType">
+                    <style>
+                        <p name="bounds">430,40,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblBankruptValues">
+                    <style>
+                        <p name="bounds">5,120,1000,522</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECTION" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="28">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="REF_NO" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Referans No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MBR_ID" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="&#xdc;ye Kodu" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INV_REG_NO" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Yatırımcı Sicil No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NAME" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Adı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SURNAME" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Soyadı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TITLE" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="&#xdc;nvanı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NOTIF_DATE" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="İflas Karar Tarihi" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="COURT_NAME" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Mahkeme Adı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SENTENCE_NO" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Karar No" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BANKRUPT_BURO" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="İflas Dairesi" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="QUALIFIED_INSTITUTION_NO" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Kapama Kurum No" type="TEXT_ADAPTER" visible="true" width="110">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="FILE_NAME" importable="true" menuVisible="true" order="12" searchFilter="false" sortState="0" title="Dosya Adı" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EXPLANATION" importable="true" menuVisible="true" order="13" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="EKLEYEN_KULLANICI" importable="true" menuVisible="true" order="14" searchFilter="false" sortState="0" title="İşlem Yapan" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="BANKRUPT" type="action">
+                <p id="Page.tblBankruptValues" m="cleanup"/>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.lbliflasTip" m="setText">BANKRUPT</p>
+                <rC s="MKK_IF_GET_GRANT_VALUES" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ROW_COUNT" n="ROW_COUNT"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </outputs>
+                </rC>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled" rule="HAS_PRIVILAGE_TO_GRANT_BANKRUPT">true</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled" rule="HAS_PRIVILAGE_TO_CANCEL_BANKRUPT">true</p>
+            </lC>
+            <lC ref="BANKRUPT_CLOSE" type="action">
+                <p id="Page.tblBankruptValues" m="cleanup"/>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.lbliflasTip" m="setText">CLOSE</p>
+                <rC s="MKK_IF_GET_GRANT_VALUES" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ROW_COUNT" n="ROW_COUNT"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </outputs>
+                </rC>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled" rule="HAS_PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT">true</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled" rule="HAS_PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT">true</p>
+            </lC>
+            <lC ref="BANKRUPT_CLOSE_CANCEL" type="action">
+                <p id="Page.tblBankruptValues" m="cleanup"/>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.lbliflasTip" m="setText">CANCEL_CLOSED</p>
+                <rC s="MKK_IF_GET_GRANT_VALUES" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ROW_COUNT" n="ROW_COUNT"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </outputs>
+                </rC>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled" rule="HAS_PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT">true</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled" rule="HAS_PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT">true</p>
+            </lC>
+            <lC ref="BANKRUPT_REMOVE" type="action">
+                <p id="Page.tblBankruptValues" m="cleanup"/>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.lbliflasTip" m="setText">REMOVE</p>
+                <rC s="MKK_IF_GET_GRANT_VALUES" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ROW_COUNT" n="ROW_COUNT"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </outputs>
+                </rC>
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setEnabled" rule="HAS_PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT">true</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled" rule="HAS_PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT">true</p>
+            </lC>
+            <lC ref="CANCEL_BANKRUPT" type="action">
+                <p id="Page.lblProcessType" m="setText">CANCEL</p>
+                <rC s="MKK_IF_GRANT_OPERATION" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                        <p id="Page.lblProcessType" m="getText" n="PROCESS_TYPE"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="NEW_SELECTED">BANKRUPT</ref>
+                <ref rule="REMOVE_SELECTED">BANKRUPT_REMOVE</ref>
+                <ref rule="CLOSE_SELECTED">BANKRUPT_CLOSE</ref>
+                <ref rule="CLOSE_CANCEL_SELECTED">BANKRUPT_CLOSE_CANCEL</ref>
+            </lC>
+            <lC ref="ONAY" type="action">
+                <p id="Page.lblProcessType" m="setText">APPROVE</p>
+                <rC s="MKK_IF_GRANT_OPERATION" status="0">
+                    <inputs>
+                        <p id="Page.lbliflasTip" m="getText" n="IFLAS_TIP"/>
+                        <p id="Page.lblProcessType" m="getText" n="PROCESS_TYPE"/>
+                        <p id="Page.tblBankruptValues" m="getName" n="BANKRUPT"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="NEW_SELECTED">BANKRUPT</ref>
+                <ref rule="REMOVE_SELECTED">BANKRUPT_REMOVE</ref>
+                <ref rule="CLOSE_SELECTED">BANKRUPT_CLOSE</ref>
+                <ref rule="CLOSE_CANCEL_SELECTED">BANKRUPT_CLOSE_CANCEL</ref>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.mkkToolbar.Page.btnEkle" m="setText">Onay</p>
+                <p id="Page.mkkToolbar.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnSorgula" m="setEnabled">false</p>
+                <var id="ROW_COUNT">0</var>
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="CANCEL_BANKRUPT" n="PURPOSE_0"/>
+                        <var id="GRANT_BANKRUPT" n="PURPOSE_1"/>
+                        <var id="CANCEL_REMOVE_BANKRUPT" n="PURPOSE_2"/>
+                        <var id="GRANT_REMOVE_BANKRUPT" n="PURPOSE_3"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_1"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_2"/>
+                        <var id="MSG_TYPE" n="MSG_TYPE_3"/>
+                    </inputs>
+                    <outputs>
+                        <var id="PRIVILAGE_TO_CANCEL_BANKRUPT" n="HAS_PRIVILAGE_0"/>
+                        <var id="PRIVILAGE_TO_GRANT_BANKRUPT" n="HAS_PRIVILAGE_1"/>
+                        <var id="PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT" n="HAS_PRIVILAGE_2"/>
+                        <var id="PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT" n="HAS_PRIVILAGE_3"/>
+                    </outputs>
+                </rC>
+                <p id="Page.mkkToolbar.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.mkkToolbar.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC ref="TEMİZLE" type="action">
+                <p id="Page.btngrpOnayİşlemleri" m="cleanup"/>
+                <p id="Page.tblBankruptValues" m="cleanup"/>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.mkkToolbar.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ONAY</ref>
+            </lC>
+            <lC id="Page.mkkToolbar.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>CANCEL_BANKRUPT</ref>
+            </lC>
+            <lC id="Page.mkkToolbar.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMİZLE</ref>
+            </lC>
+            <lC id="Page.btngrpOnayİşlemleri.rbtnBankrupt" n="itemStateSelected" type="event">
+                <ref>BANKRUPT</ref>
+            </lC>
+            <lC id="Page.btngrpOnayİşlemleri.rbtnBankruptRemove" n="itemStateSelected" type="event">
+                <ref>BANKRUPT_REMOVE</ref>
+            </lC>
+            <lC id="Page.btngrpOnayİşlemleri.rbtnBankruptClose" n="itemStateSelected" type="event">
+                <ref>BANKRUPT_CLOSE</ref>
+            </lC>
+            <lC id="Page.btngrpOnayİşlemleri.rbtnBankruptClosedCancel" n="itemStateSelected" type="event">
+                <ref>BANKRUPT_CLOSE_CANCEL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="CANCEL_BANKRUPT">CANCEL_BANKRUPT</var>
+        <var id="CANCEL_CLOSE_BANKRUPT">CANCEL_CLOSE_BANKRUPT</var>
+        <var id="CANCEL_CLOSED_CANCEL_BANKRUPT">CANCEL_NEW_CANCEL_CLOSED_BANKRUPT</var>
+        <var id="CANCEL_REMOVE_BANKRUPT">CANCEL_LIFT_BANKRUPT</var>
+        <var id="GRANT_BANKRUPT">APPROVE_BANKRUPT</var>
+        <var id="GRANT_CLOSE_BANKRUPT">APPROVE_CLOSE_BANKRUPT</var>
+        <var id="GRANT_CLOSED_CANCEL_BANKRUPT">APPROVE_CANCEL_CLOSED_BANKRUPT</var>
+        <var id="GRANT_REMOVE_BANKRUPT">APPROVE_LIFT_BANKRUPT</var>
+        <var id="MSG_TYPE">IF</var>
+        <var id="NEW_BANKRUPT">NEW_BANKRUPT</var>
+        <var id="NEW_CLOSE_BANKRUPT">NEW_CLOSE_BANKRUPT</var>
+        <var id="NEW_CLOSED_CANCEL_BANKRUPT">NEW_CANCEL_CLOSED_BANKRUPT</var>
+        <var id="NEW_REMOVE_BANKRUPT">NEW_LIFT_BANKRUPT</var>
+        <var id="PRIVILAGE_TO_CANCEL_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_CANCEL_CLOSE_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_CANCEL_CLOSED_CANCEL_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_GRANT_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_GRANT_CLOSE_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_GRANT_CLOSED_CANCEL_BANKRUPT"/>
+        <var id="PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT"/>
+        <var id="ROW_COUNT"/>
+    </data>
+    <ruleset>
+        <rule id="CLOSE_CANCEL_SELECTED" op="EQ" source="comp:Page.btngrpOnayİşlemleri.rbtnBankruptClosedCancel" sourceMethod="isSelected" target="const:true"/>
+        <rule id="CLOSE_SELECTED" op="EQ" source="comp:Page.btngrpOnayİşlemleri.rbtnBankruptClose" sourceMethod="isSelected" target="const:true"/>
+        <rule id="HAS_PRIVILAGE_TO_CANCEL_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_CANCEL_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_CANCEL_CLOSE_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_CANCEL_CLOSE_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_CANCEL_CLOSED_CANCEL_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_CANCEL_CLOSED_CANCEL_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_CANCEL_REMOVE_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_GRANT_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_GRANT_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_GRANT_CLOSE_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_GRANT_CLOSE_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_GRANT_CLOSED_CANCEL_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_GRANT_CLOSED_CANCEL_BANKRUPT" target="const:1"/>
+        <rule id="HAS_PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT" op="EQ" source="var:PRIVILAGE_TO_GRANT_REMOVE_BANKRUPT" target="const:1"/>
+        <rule id="NEW_SELECTED" op="EQ" source="comp:Page.btngrpOnayİşlemleri.rbtnBankrupt" sourceMethod="isSelected" target="const:true"/>
+        <rule id="REMOVE_SELECTED" op="EQ" source="comp:Page.btngrpOnayİşlemleri.rbtnBankruptRemove" sourceMethod="isSelected" target="const:true"/>
+        <rule id="ROW_IS_COUNT_POSITIVE" op="GT" source="var:ROW_COUNT" target="const:0"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

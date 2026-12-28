@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/generalassembly/message/webservice/v0_001" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/generalassembly/message/webservice/v0_001" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons_ivr.xsd"/>
+	<xs:element name="GeneralAssembly">
+		<xs:annotation>
+			<xs:documentation>Genel kurul blokajı koyma ve çözme ile ilgili işlemler</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				
+				<xs:element name="Operations">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="PutOrCancelBlockage">
+								<xs:annotation>
+									<xs:documentation>Blokaj koymak veya çözmek için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="RegistryNo" type="cm:TakasbankRegisterNumber">
+											<xs:annotation>
+												<xs:documentation>Yatırımcının sicil numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ProcessType" type="cm:MessagePurposeCode">
+											<xs:annotation>
+												<xs:documentation>İşlem Tipi P:Blokaj Koyma, L:Blokaj Çözme</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Aracı kurum kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Aracı kurumdaki hesap numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SubAccountCode" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Alt hesap kodu. RHNA, HACZ, SERB, TUMU (HAPS ve OPOZ disinda), ...</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ISIN" type="cm:ISIN">
+											<xs:annotation>
+												<xs:documentation>ISIN</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+											<xs:annotation>
+												<xs:documentation>Ek tanım</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Amount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>Blokaj adedi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="GetInfo">
+								<xs:annotation>
+									<xs:documentation>Genel kurul bilgilerini sorgulamak için kullanılır.</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

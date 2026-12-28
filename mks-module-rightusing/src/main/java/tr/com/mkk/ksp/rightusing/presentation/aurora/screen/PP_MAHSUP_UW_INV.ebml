@@ -1,0 +1,185 @@
+<ebml v="@VERSION@" pid="PP_MAHSUP_UW_INV.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Mahsup İstemeyen Yatırımcı Sorgu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">270,198,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,225,391,245</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="tabOrder">0</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="REF_NO" width="71" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Referans No">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="UYE_KODU" width="141" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;ye Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ACC_NO" width="135" editable="false" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Y.Hesap No">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtMbrId">
+                    <style>
+                        <p name="bounds">185,40,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="tabOrder">0</p>
+                        <p name="inputs"/>
+                        <p name="outputs"/>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtIsin">
+                    <style>
+                        <p name="bounds">185,130,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_ISIN_MIC</p>
+                        <p name="tabOrder">0</p>
+                        <p name="inputs">Page.txtIsin~Page.txtIsin.Page.ISIN_KODU$</p>
+                        <p name="outputs">Page.txtIsin.Page.DefaultTable.ISIN_KODU~Page.txtIsin$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtAddDef">
+                    <style>
+                        <p name="bounds">185,160,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_EK_TANIM_SORGULA</p>
+                        <p name="tabOrder">0</p>
+                        <p name="inputs">Page.txtAddDef~Page.txtAddDef.Page.txtektanimkodu$</p>
+                        <p name="outputs">Page.txtAddDef.Page.DefaultTable.EK_TANIM_KODU~Page.txtAddDef$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRefNo">
+                    <style>
+                        <p name="bounds">185,10,110,25</p>
+                        <p name="tabOrder">0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblRefNo">
+                    <style>
+                        <p name="bounds">55,10,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Referans No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIhracciUye">
+                    <style>
+                        <p name="bounds">55,40,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">55,130,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblAddDef">
+                    <style>
+                        <p name="bounds">55,160,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Ek Tanım</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,198,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblAccId">
+                    <style>
+                        <p name="bounds">55,70,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Yatırımcı Hesap No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMicCode">
+                    <style>
+                        <p name="bounds">55,100,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">MIC Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtAccId">
+                    <style>
+                        <p name="bounds">185,70,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_UYE_HESAP_NEW</p>
+                        <p name="tabOrder">0</p>
+                        <p name="inputs">Page.txtMbrId~Page.txtAccId.Page.UYE_KODU$Page.txtAccId~Page.txtAccId.Page.HESAP_NO$</p>
+                        <p name="outputs">Page.txtAccId.Page.DefaultTable.ACC_NO~Page.txtAccId$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtMic">
+                    <style>
+                        <p name="bounds">185,100,110,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_MIC</p>
+                        <p name="tabOrder">0</p>
+                        <p name="inputs"/>
+                        <p name="outputs"/>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnTemizle_actionPerformed">
+                <p m="cleanup" id="Page"/>
+            </lC>
+            <lC type="action" ref="PAGE_LOAD">
+                <p m="setReadOnly" rule="!IS_MKK_LOGGED_IN" id="Page.txtMbrId">true</p>
+                <p m="setEditable" rule="!IS_MKK_LOGGED_IN" id="Page.txtMbrId">false</p>
+                <p m="setText" id="Page.txtMbrId">
+                    <var id="$organization"/>
+                </p>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>Page.btnTemizle_actionPerformed</ref>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset>
+        <rule source="var:$organization" target="const:MKK" op="EQ" id="IS_MKK_LOGGED_IN"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

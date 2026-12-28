@@ -1,0 +1,246 @@
+<ebml language="tr" pid="PP_YFON_ISIN.ebml" size="400x500" techVersion="3.0.0" type="1" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Yatırım Fonu ISIN Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,150,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,180,391,286</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN_KODU" importable="true" menuVisible="true" order="0" title="ISIN Kodu" type="TEXT_ADAPTER" visible="true" width="121">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISIN_ADI" importable="true" menuVisible="true" order="1" title="ISIN A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="226">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DOVIZ_KODU" importable="true" menuVisible="true" order="2" title="D&#xf6;viz Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ODEME_TURU" importable="true" menuVisible="true" order="3" title="&#xd6;deme T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="130">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_ODEME_TARIHI" importable="true" menuVisible="true" order="4" title="İtfa &#xd6;deme Tarihi" type="DATE_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="IHRAC_TARIHI" importable="true" menuVisible="true" order="5" title="İhra&#xe7; Tarihi" type="DATE_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="VADESI" importable="true" menuVisible="true" order="6" title="Yatrım D&#xf6;nemi Bitiş Tarihi" type="DATE_ADAPTER" visible="true" width="90">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_ODEME_ORANI" importable="true" menuVisible="true" order="7" title="İtfa &#xd6;deme Oranı" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="pattern">26,6</p>
+                                        <p name="text">0.000000</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ITFA_KURU" importable="true" menuVisible="true" order="8" title="İtfa Kuru" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="buttonVisible">false</p>
+                                        <p name="decimalSeparator">.</p>
+                                        <p name="pattern">26,6</p>
+                                        <p name="text">0.000000</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FE_ENTRY_MSG_OID" importable="true" menuVisible="true" order="9" title="Col 10" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="FE_OBJID" importable="true" menuVisible="true" order="10" title="Col 11" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DET_CLASS_CODE" importable="true" menuVisible="true" order="11" title="DET_CLASS_CODE" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblisinkodu">
+                    <style>
+                        <p name="bounds">10,30,69,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.ISIN_KODU">
+                    <style>
+                        <p name="bounds">90,30,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">12</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblisinname">
+                    <style>
+                        <p name="bounds">10,60,79,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN A&#xe7;ıklama</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtisinname">
+                    <style>
+                        <p name="bounds">90,60,140,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,150,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblKıymetT&#xfc;r&#xfc;">
+                    <style>
+                        <p name="bounds">10,95,80,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Kıymet T&#xfc;r&#xfc;</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.SEC_TYPE">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">90,95,140,25</p>
+                        <p name="directNavigation">false</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="reverseNavigation">false</p>
+                        <p name="searchKeyDelay">700</p>
+                        <p name="showText">true</p>
+                        <p name="useCommonSeparator">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.MBR_ID">
+                    <style>
+                        <p name="bounds">270,40,110,25</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtSecClass">
+                    <style>
+                        <p name="bounds">260,25,110,20</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.txtSecClassControlParam">
+                    <style>
+                        <p name="bounds">275,105,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.txtSecClasses">
+                    <style>
+                        <p name="bounds">265,50,110,20</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page.btnclean_actionPerformed" type="action">
+                <p id="Page.txtisinname" m="setText"/>
+                <p id="Page.ISIN_KODU" m="setText"/>
+                <p id="Page.DefaultTable" m="clear"/>
+            </lC>
+            <lC ref="Page_Load" type="action">
+                <rC s="MKK_SECURITIES_FILL_SEC_TYPES_COMBO" status="0">
+                    <inputs>
+                        <var id="SEC_CLASS_CODE_FON" n="SEC_CLASS_CODE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.SEC_TYPE" m="getSelectedText" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="Page.btnclean" n="actionPerformed" type="event">
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_Load</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="SEC_CLASS_CODE_FON">Fon</var>
+        <d id="Page.DefaultTable">
+            <d id="ODEME_TURU">
+                <data n="1">1-TL &#xd6;DEMELİ</data>
+                <data n="2">2-D&#xd6;VİZE ENDEKSLİ</data>
+                <data n="3">3-D&#xd6;VİZ &#xd6;DEMELİ</data>
+            </d>
+        </d>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

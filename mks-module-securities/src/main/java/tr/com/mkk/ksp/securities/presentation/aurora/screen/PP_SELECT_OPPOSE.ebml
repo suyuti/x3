@@ -1,0 +1,120 @@
+<ebml v="@VERSION@" pid="PP_SELECT_OPPOSE.ebml" size="700x550" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">700,550</p>
+                    <p name="title">Oppose Sorgu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">245,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,135,676,371</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="REF_NO" width="106" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Referans No">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="letterCase">UpperCase</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN" width="135" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Isin">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="foreground">255,0,0</p>
+                                        <p name="letterCase">UpperCase</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="FILE_NO" width="78" editable="true" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Dosya No">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                        <p name="letterCase">UpperCase</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DEN_START_SERIALNO" width="165" editable="true" menuVisible="true" visible="true" order="3" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Başlangı&#xe7; Seri Numarası">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="DEN_END_SERIALNO" width="149" editable="true" menuVisible="true" visible="true" order="4" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Bitiş Seri Numarası">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblOpposeRefNo">
+                    <style>
+                        <p name="bounds">15,20,168,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Oppose Referans Numarası</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtOpposeRefNo">
+                    <style>
+                        <p name="bounds">200,20,155,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.JCSButton0960">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">125,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.puIsin">
+                    <style>
+                        <p name="bounds">200,50,155,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="popup">PP_ISIN</p>
+                        <p name="inputs">Page.puIsin~Page.puIsin.Page.ISIN_KODU$</p>
+                        <p name="outputs">Page.puIsin.Page.DefaultTable.ISIN_KODU~Page.puIsin$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSLabel24617">
+                    <style>
+                        <p name="bounds">15,55,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Sorgula">
+                <p m="setText" id="Page.txtOpposeRefNo"/>
+            </lC>
+            <lC type="action" ref="temizle">
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.txtOpposeRefNo"/>
+                <p m="setText" id="Page.puIsin"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.JCSButton0960">
+                <ref>temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

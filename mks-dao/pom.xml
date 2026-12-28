@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>tr.com.mkk</groupId>
+		<artifactId>mks</artifactId>
+		<version>3.22.4-SNAPSHOT</version>
+	</parent>
+	<groupId>tr.com.mkk.mks</groupId>
+	<artifactId>mks-dao</artifactId>
+	<packaging>jar</packaging>
+	<name>mks-dao</name>
+	<build>
+		<finalName>${project.artifactId}</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/java</directory>
+				<includes>
+					<include>**/*.hbm.xml</include>
+					<include>**/*.properties</include>
+				</includes>
+			</resource>
+			<resource>
+				<directory>src/main/resources</directory>
+				<filtering>true</filtering>
+			</resource>
+		</resources>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.oracle</groupId>
+			<artifactId>xdb6</artifactId>
+			<version>11.2.0.4</version>
+		</dependency>
+	</dependencies>
+</project>

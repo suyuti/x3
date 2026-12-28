@@ -1,0 +1,130 @@
+<ebml language="tr" pid="TH164.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TH164 MKK G&#xf6;nderileri PTT Kurye Listesi Raporu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSorgu">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">10,15,1000,650</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlSorgu.btnYazdir">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">265,280,210,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Dosya Oluştur</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblbarkod">
+                        <style>
+                            <p name="bounds">125,205,110,20</p>
+                            <p name="text">Barkod Aralığı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.BARKOD1">
+                        <style>
+                            <p name="bounds">265,200,175,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="limit">13</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSorgu.BARKOD2">
+                        <style>
+                            <p name="bounds">465,200,185,25</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="limit">13</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlSorgu.mektupTipi">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">265,150,175,25</p>
+                            <p name="comment">L&#xfc;tfen Mektup Tipi Se&#xe7;iniz.</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="mustEnter">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSorgu.lblMektupTipi">
+                        <style>
+                            <p name="bounds">125,150,110,20</p>
+                            <p name="text">Mektup Tipi</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="MEKTUP_HAZIRLA" type="action">
+                <rC s="MKK_TH164AU_PROCESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlSorgu.BARKOD1" m="getText" n="BARKOD1"/>
+                        <p id="Page.pnlSorgu.BARKOD2" m="getText" n="BARKOD2"/>
+                        <p id="Page.pnlSorgu.mektupTipi" m="getSelectedText" n="MEKTUP_TIPI"/>
+                        <var id="$username" n="USER_CODE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="Page.rgnButtons" m="setEnableAll">false</p>
+                <p id="Page.rgnButtons.Page.btnGeri" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnTemizle" m="setEnabled">true</p>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+            <lC id="Page.pnlSorgu.btnYazdir" n="actionPerformed" type="event">
+                <ref>MEKTUP_HAZIRLA</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="MESSAGE"/>
+        <d id="Page.pnlSorgu.mektupTipi">
+            <data n="1">ŞİFRE</data>
+            <data n="2">BİRLEŞTİRME</data>
+            <data n="3">&#xdc;YE BAKİYE</data>
+            <data n="4">BAKİYE</data>
+        </d>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,463 @@
+<ebml language="tr" pid="NotifListControl.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="frmMsgFunctionDenetim">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">MKK Bildirim Kontrol Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="frmMsgFunctionDenetim.rgnButons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="frmMsgFunctionDenetim.jspMsgInfo">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,5,1000,275</p>
+                        <p name="title">Arama Kriterleri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblMsgType">
+                        <style>
+                            <p name="bounds">90,50,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Tipi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblPurpose">
+                        <style>
+                            <p name="bounds">90,80,100,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj İşlevi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">212,80,230,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype">
+                        <style>
+                            <p name="bounds">212,50,230,25</p>
+                            <p name="buttonVisible">true</p>
+                            <p name="closable">true</p>
+                            <p name="dontBindWithButton">false</p>
+                            <p name="letterCase">UpperCase</p>
+                            <p name="minCharCount">0</p>
+                            <p name="popup">PP_YT14_MESAJ_SORGULA</p>
+                            <p name="inputs">frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype~frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype.Page.txtmesajkodu$</p>
+                            <p name="outputs">frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype.Page.DefaultTable.MESAJKODU~frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype$</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="frmMsgFunctionDenetim.jspMsgInfo.dtStartDate">
+                        <style>
+                            <p name="bounds">212,20,110,25</p>
+                            <p name="mustEnter">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.JFBLabel25250">
+                        <style>
+                            <p name="bounds">90,20,96,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Tarih Aralığı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="frmMsgFunctionDenetim.jspMsgInfo.btnGetMessages">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">530,230,385,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sorgula</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="frmMsgFunctionDenetim.jspMsgInfo.dtEndDate">
+                        <style>
+                            <p name="bounds">331,20,110,25</p>
+                            <p name="mustEnter">true</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblMessageLob">
+                        <style>
+                            <p name="bounds">530,25,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj İ&#xe7;eriği</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblBildirim">
+                        <style>
+                            <p name="bounds">90,200,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Bildrim Tipi</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblReferans">
+                        <style>
+                            <p name="bounds">90,140,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Referans</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblMkkReferans">
+                        <style>
+                            <p name="bounds">90,170,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">MKK Referans</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="frmMsgFunctionDenetim.jspMsgInfo.txtMesageLob">
+                        <style>
+                            <p name="bounds">615,20,300,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="frmMsgFunctionDenetim.jspMsgInfo.txtReference">
+                        <style>
+                            <p name="bounds">212,140,230,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="frmMsgFunctionDenetim.jspMsgInfo.txtMkkReference">
+                        <style>
+                            <p name="bounds">212,170,230,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="frmMsgFunctionDenetim.jspMsgInfo.cmbBildirimTipi">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">212,200,230,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer">
+                        <style>
+                            <p name="bounds">480,115,75,40</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_MESSAGE_VIEWER</p>
+                            <p name="title">Mesaj G&#xf6;r&#xfc;nt&#xfc;leme</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="frmMsgFunctionDenetim.jspMsgInfo.tblMessageContextFilter">
+                        <style>
+                            <p name="bounds">530,52,385,165</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="editable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="minimumRowCount">10</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CONCEPT_OID" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="CONCEPT_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CONCEPT_NAME" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="CONCEPT_NAME" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="192,192,192" editable="false" foreground="0,0,0" id="CONCEPT_DESC" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Alan" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CONCEPT_VALUE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Değer" type="TEXT_ADAPTER" visible="true" width="241">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblGonderimDurumu">
+                        <style>
+                            <p name="bounds">90,230,110,20</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xf6;nderim Durumu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="frmMsgFunctionDenetim.jspMsgInfo.cmbGonderimTipi">
+                        <style>
+                            <p name="background">255,255,255</p>
+                            <p name="bounds">212,230,230,25</p>
+                            <p name="directNavigation">false</p>
+                            <p name="focusable">true</p>
+                            <p name="reverseNavigation">false</p>
+                            <p name="searchKeyDelay">700</p>
+                            <p name="useCommonSeparator">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="frmMsgFunctionDenetim.jspMsgInfo.txtMessageID">
+                        <style>
+                            <p name="bounds">212,110,230,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="frmMsgFunctionDenetim.jspMsgInfo.lblMesajId">
+                        <style>
+                            <p name="bounds">90,110,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Mesaj Id</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="frmMsgFunctionDenetim.jspMsgInfo">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,287,1000,385</p>
+                        <p name="title">Arama Kriterleri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer">
+                        <style>
+                            <p name="bounds">385,-80,75,40</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_MESSAGE_VIEWER</p>
+                            <p name="title">Mesaj G&#xf6;r&#xfc;nt&#xfc;leme</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="frmMsgFunctionDenetim.jspMsgInfo.tblBildirim">
+                        <style>
+                            <p name="bounds">75,40,854,310</p>
+                            <p name="comment">Mesajlar</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TARIH" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Tarih" type="TEXT_ADAPTER" visible="true" width="125">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="REFERANS" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Referans No" type="TEXT_ADAPTER" visible="true" width="170">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MKK_REFERANSI" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="MKK Referansı" type="TEXT_ADAPTER" visible="true" width="120">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">4</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="BILDIRIM_TIPI" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Bildirim Tipi" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="GONDERIM_DURUMU" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="G&#xf6;nderim Durumu" type="TEXT_ADAPTER" visible="true" width="110">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="GONDERIM_ZAMANI" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="G&#xf6;nderim Zamanı" type="TEXT_ADAPTER" visible="true" width="110">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="horizontalAlignment">0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SHOW_MESSAGE" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Mesaj İ&#xe7;eriği" type="BUTTON_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                            <p name="icon">core/Popup.gif</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="MESSAGE" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="MESAJ" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="CLEAR_PAGE" type="action">
+                <p id="frmMsgFunctionDenetim.jspMsgInfo" m="cleanup"/>
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC ref="CLOSE_POPUP" type="action">
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer" m="closePopup"/>
+            </lC>
+            <lC ref="GET_MESSAGE_SEARCH_CONCEPT_LIST" type="action">
+                <rC s="MKK_MANAGEMENT_GET_MESSAGE_SEARCH_LIST_CONCEPT" status="0">
+                    <inputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype" m="getText" n="MSG_TYPE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose" m="getSelectedText" n="MSG_FUNCTION"/>
+                    </inputs>
+                    <outputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.tblMessageContextFilter" m="getName" n="MESSAGE_SEARCH_CONCEPT_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.dtStartDate" m="setText">
+                    <var id="$today"/>
+                </p>
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.dtEndDate" m="setText">
+                    <var id="$today"/>
+                </p>
+            </lC>
+            <lC ref="POPULATE_MESSAGE_PURPOSE" type="action">
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose" m="cleanup"/>
+                <rC s="MKK_MNG_GET_RELATED_NOTIF_LST_MSG_FUNCTION" status="0">
+                    <inputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype" m="getText" n="MESSAGE_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose" m="getSelectedText" n="MESSAGE_PURPOSE"/>
+                    </outputs>
+                </rC>
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.tblMessageContextFilter" m="setEditable">true</p>
+            </lC>
+            <lC ref="SHOW_SELECTED_MESSAGE" type="action">
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer.Page.txtMsg" m="setText">
+                    <table col="MESSAGE" id="frmMsgFunctionDenetim.jspMsgInfo.tblBildirim"/>
+                </p>
+                <p id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer" m="showPopup"/>
+            </lC>
+            <lC ref="SORGULA" type="action">
+                <rC s="MKK_MANAGEMENT_NOTIF_LIST_SEARCH_MESSAGES" status="0">
+                    <inputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.dtStartDate" m="getText" n="START_DATE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.dtEndDate" m="getText" n="END_DATE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype" m="getText" n="MSG_TYPE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose" m="getSelectedText" n="MSG_FUNCTION"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtReference" m="getText" n="SENDER_REFERENCE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMkkReference" m="getText" n="SENDER_REFERENCE_MKK"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbBildirimTipi" m="getSelectedText" n="STATU_TYPE"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.cmbGonderimTipi" m="getSelectedText" n="STATU_SEND"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMesageLob" m="getText" n="MSG_LOB"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.txtMessageID" m="getText" n="MSG_ID"/>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.tblMessageContextFilter" m="getName" n="MSG_SEARCH_FILTER"/>
+                    </inputs>
+                    <outputs>
+                        <p id="frmMsgFunctionDenetim.jspMsgInfo.tblBildirim" m="getName" n="MESSAGES_TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="frmMsgFunctionDenetim" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.jspMsgInfo.btnGetMessages" n="actionPerformed" type="event">
+                <ref>SORGULA</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.jspMsgInfo.tblBildirim.SHOW_MESSAGE" n="actionPerformed" type="event">
+                <ref>SHOW_SELECTED_MESSAGE</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.jspMsgInfo.rgMessageViewer.Page.btnClose" n="actionPerformed" type="event">
+                <ref>CLOSE_POPUP</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.jspMsgInfo.txtMsgtype" n="actionPerformed" type="event">
+                <ref>POPULATE_MESSAGE_PURPOSE</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.jspMsgInfo.cmbMessagePurpose" n="actionPerformed" type="event">
+                <ref>GET_MESSAGE_SEARCH_CONCEPT_LIST</ref>
+            </lC>
+            <lC id="frmMsgFunctionDenetim.rgnButons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>CLEAR_PAGE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="DATE_DIF"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="SEARCH_PARAM_CHANGED">false</var>
+        <var id="SELECTED_MESSAGE"/>
+        <var id="SELECTED_MSG_ID_OID"/>
+        <var id="SELECTED_MSG_ORDER_COUNT"/>
+        <var id="SELECTED_NOTIF_BODY"/>
+        <var id="SELECTED_NOTIF_ERROR_CODE_OID"/>
+        <var id="SELECTED_NOTIF_MSG_ID"/>
+        <var id="MSG_CHANNEL"/>
+        <d id="frmMsgFunctionDenetim.jspMsgInfo.cmbBildirimTipi">
+            <data n="OI">ONLINE ENTEGRASYON</data>
+            <data n="NS">BISTECH</data>
+            <data n="AC">ACL</data>
+            <data n="PO">PORTAL</data>
+            <data n="IV">IVR</data>
+            <data n="EM">E-MAIL</data>
+            <data n="ME">IBM MQ MESAJI</data>
+            <data n="SW">SWIFT</data>
+            <data n="">DİĞER</data>
+        </d>
+        <d id="frmMsgFunctionDenetim.jspMsgInfo.cmbGonderimTipi">
+            <data n="U">G&#xd6;NDERİLMEMİŞ</data>
+            <data n="S">G&#xd6;NDERİLMİŞ</data>
+            <data n="E">HATALI</data>
+            <data n="">BİLİNMİYOR</data>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="IS_MESSAGE_EMPTY" op="ISEMPTY" source="var:SELECTED_MESSAGE"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

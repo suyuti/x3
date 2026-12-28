@@ -1,0 +1,1449 @@
+<ebml language="tr" pid="EngineCronDef.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Motor Tanımlama Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain">
+                    <style>
+                        <p name="bounds">5,10,1000,660</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlEngineDefList">
+                        <style>
+                            <p name="bounds">10,370,980,280</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlMain.pnlEngineDefList.engineDefTable">
+                            <style>
+                                <p name="bounds">10,11,960,265</p>
+                                <p name="contextMenuEnable">true</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="excelImportable">false</p>
+                                <p name="focusable">true</p>
+                                <p name="highlightSelectedRow">true</p>
+                                <p name="maxRowCount">0</p>
+                                <p name="minimumRowCount">100</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="pageSize">0</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="selectAllAllowed">false</p>
+                                <p name="sendColumnWise">true</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="30">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ENGINE_NAME" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Motor Adı" type="TEXT_ADAPTER" visible="true" width="250">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SERVICE_NAME" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Servis Adı" type="TEXT_ADAPTER" visible="true" width="265">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ENGINE_PERIOD" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="&#xc7;alışma Periyodu" type="TEXT_ADAPTER" visible="false" width="130">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ENGINE_ACTIVATION_STATUS" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Aktivasyon Durumu" type="COMBO_ADAPTER" visible="true" width="125">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="directNavigation">false</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="reverseNavigation">false</p>
+                                                <p name="searchKeyDelay">700</p>
+                                                <p name="useCommonSeparator">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SERVICE_OID" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="SERVICE_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CRITICAL_STATUS" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Motor T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="100">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="directNavigation">false</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="reverseNavigation">false</p>
+                                                <p name="searchKeyDelay">700</p>
+                                                <p name="useCommonSeparator">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CRONS" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Cron Bilgisi" type="BUTTON_ADAPTER" visible="true" width="70">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,25</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="icon">core/Popup.gif</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="EXECUTER_BEAN" importable="false" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Kull. Bean" type="COMBO_ADAPTER" visible="true" width="75">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="directNavigation">false</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="reverseNavigation">false</p>
+                                                <p name="searchKeyDelay">700</p>
+                                                <p name="useCommonSeparator">false</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pblCronDef">
+                        <style>
+                            <p name="bounds">10,150,525,145</p>
+                            <p name="title">Motor Cron Tanımı</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pblCronDef.btnCalistir">
+                            <style>
+                                <p name="bounds">345,77,110,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="icon">core/Refresh.gif</p>
+                                <p name="text">&#xc7;alıştır</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.pnlMain.pblCronDef.JCSmsg">
+                            <style>
+                                <p name="bounds">515,10,45,30</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pblCronDef.txtCronExpression">
+                            <style>
+                                <p name="bounds">340,25,155,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pblCronDef.lbCron">
+                            <style>
+                                <p name="bounds">300,25,40,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Cron</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pblCronDef.btnSimulateCron">
+                            <style>
+                                <p name="bounds">45,105,160,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="icon">core/Process.gif</p>
+                                <p name="text">&#xc7;alışma Zamanları</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlMain.pblCronDef.rgScheduledDatesPopup">
+                            <style>
+                                <p name="bounds">255,35,175,10</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_SCHEDULED_ENGINES</p>
+                                <p name="title">&#xc7;alışma Zamanları</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlMain.pblCronDef.rgCreateCron">
+                            <style>
+                                <p name="bounds">245,15,185,20</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_CREATE_ENGINE_CRON_EXPRESSION</p>
+                                <p name="title">Cron Expression Oluştur</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pblCronDef.btnCreateCron">
+                            <style>
+                                <p name="bounds">220,105,125,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="icon">core/New.gif</p>
+                                <p name="text">Cron Oluştur</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="Page.pnlMain.pblCronDef.JCSDateTimeCronStart">
+                            <style>
+                                <p name="bounds">145,60,100,25</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateTimeField" id="Page.pnlMain.pblCronDef.JCSDateTimeCronEnd">
+                            <style>
+                                <p name="bounds">265,60,100,25</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pblCronDef.CopyOflbCron">
+                            <style>
+                                <p name="bounds">25,60,85,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Zaman Aralığı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pblCronDef.lbtire">
+                            <style>
+                                <p name="bounds">243,65,25,20</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="horizontalAlignment">0</p>
+                                <p name="text">---</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pblCronDef.btnAddCron">
+                            <style>
+                                <p name="bounds">360,105,110,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="icon">core/Add.gif</p>
+                                <p name="text">Cron Ekle</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pblCronDef.lblMaxQueryCount">
+                            <style>
+                                <p name="bounds">25,25,90,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Max Kayıt Sayısı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pblCronDef.txtMaxQueryCount">
+                            <style>
+                                <p name="bounds">145,25,100,25</p>
+                                <p name="limit">5</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCheckBox" id="Page.pnlMain.pblCronDef.chbGunluk">
+                            <style>
+                                <p name="bounds">425,60,70,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">G&#xfc;nl&#xfc;k</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlTimeRestrictions">
+                        <style>
+                            <p name="bounds">605,10,385,285</p>
+                            <p name="title">Zaman Kısıtlamaları</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable">
+                            <style>
+                                <p name="bounds">25,25,333,125</p>
+                                <p name="contextMenuEnable">true</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="editable">false</p>
+                                <p name="excelImportable">false</p>
+                                <p name="focusable">true</p>
+                                <p name="highlightSelectedRow">true</p>
+                                <p name="maxRowCount">0</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="pageSize">0</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="selectAllAllowed">false</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="START_TIME" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Başlangı&#xe7; Zamanı" type="TEXT_ADAPTER" visible="true" width="146">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="horizontalAlignment">0</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="END_TIME" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Bitiş Zamanı" type="TEXT_ADAPTER" visible="true" width="143">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="horizontalAlignment">0</p>
+                                                <p name="toolTipText">END_TIME</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="KEY_CODE" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="OBJID" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="START_HOUR" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="START_HOUR" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="START_MINUTE" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="START_MINUTE" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="START_SECOND" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="START_SECOND" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="END_HOUR" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="END_HOUR" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="END_MINUTE" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="END_MINUTE" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="END_SECOND" importable="false" menuVisible="true" order="8" searchFilter="false" sortState="0" title="END_SECOND" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblStartTime">
+                            <style>
+                                <p name="bounds">25,165,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Başlangı&#xe7; Zamanı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblEndTime">
+                            <style>
+                                <p name="bounds">25,200,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Bitiş Zamanı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlTimeRestrictions.txtResOid">
+                            <style>
+                                <p name="bounds">105,245,110,20</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlTimeRestrictions.buttonAdd">
+                            <style>
+                                <p name="bounds">25,240,105,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Add.gif</p>
+                                <p name="text">Ekle</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlTimeRestrictions.buttonUpdate">
+                            <style>
+                                <p name="bounds">140,240,105,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Refresh.gif</p>
+                                <p name="text">G&#xfc;ncelle</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlTimeRestrictions.buttonDelete">
+                            <style>
+                                <p name="bounds">255,240,105,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Delete.gif</p>
+                                <p name="text">Sil</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.startHour">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">137,165,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.startMinute">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">217,165,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.startSecond">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">297,165,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.endHour">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">137,200,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.endMinute">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">217,200,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlTimeRestrictions.endSecond">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">297,200,60,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblDash1">
+                            <style>
+                                <p name="bounds">202,165,10,25</p>
+                                <p name="font">Dialog,18,1,0,0</p>
+                                <p name="text">:</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblDash2">
+                            <style>
+                                <p name="bounds">202,200,10,25</p>
+                                <p name="font">Dialog,18,1,0,0</p>
+                                <p name="text">:</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblDash3">
+                            <style>
+                                <p name="bounds">282,165,10,25</p>
+                                <p name="font">Dialog,18,1,0,0</p>
+                                <p name="text">:</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlTimeRestrictions.lblDash4">
+                            <style>
+                                <p name="bounds">282,200,10,25</p>
+                                <p name="font">Dialog,18,1,0,0</p>
+                                <p name="text">:</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlMain.pnlTimeRestrictions.regionEngineCrons">
+                            <style>
+                                <p name="bounds">175,46,200,100</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_ENGINE_CRONS</p>
+                                <p name="title">Dinamik Motor Tanımları</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlEngineDef">
+                        <style>
+                            <p name="bounds">10,10,525,135</p>
+                            <p name="title">Motor &#xd6;zellikleri</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlEngineDef.lblServiceName">
+                            <style>
+                                <p name="bounds">25,60,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Servis Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlEngineDef.lblEngineName">
+                            <style>
+                                <p name="bounds">25,25,80,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Motor Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlEngineDef.txtEngineName">
+                            <style>
+                                <p name="bounds">145,25,350,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlMain.pnlEngineDef.txtOBJID">
+                            <style>
+                                <p name="bounds">174,8,40,20</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlEngineDef.cmbActivationStatus">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">115,95,75,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlEngineDef.cbServiceNames">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">145,60,350,25</p>
+                                <p name="comment">Servis adı girmelisiniz.</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="mustEnter">true</p>
+                                <p name="referenceDataName">PRM_MKK_SERVICE_NAMES_MKS2</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlEngineDef.cbEngineType">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">260,95,75,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlEngineDef.lblActivationStatus">
+                            <style>
+                                <p name="bounds">10,95,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Aktivasyon Durumu</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlEngineDef.lblEngineType">
+                            <style>
+                                <p name="bounds">200,95,65,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Motor T&#xfc;r&#xfc;</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlEngineDef.cmbExecuterBean">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">440,95,75,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlEngineDef.lblBeanType">
+                            <style>
+                                <p name="bounds">340,95,105,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Kullanılacak Bean</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMain.pnlActions">
+                        <style>
+                            <p name="bounds">10,300,980,65</p>
+                            <p name="title">İşlemler</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlMain.pnlActions.cbmEngineType">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">9,24,115,30</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlActions.btnList">
+                            <style>
+                                <p name="bounds">136,24,110,30</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/search.gif</p>
+                                <p name="text">Sorgula</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlActions.btnActivate">
+                            <style>
+                                <p name="background">51,153,0</p>
+                                <p name="bounds">376,24,110,30</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Aktifleştir</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlActions.btnPassive">
+                            <style>
+                                <p name="background">255,0,0</p>
+                                <p name="bounds">491,24,110,30</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Pasifleştir</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlMain.pnlActions.btnReloadScheduler">
+                            <style>
+                                <p name="background">0,102,153</p>
+                                <p name="bounds">716,24,250,30</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Time.gif</p>
+                                <p name="text">Motorları Yeniden Y&#xfc;kle</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlMain.pnlActions.lblSelectedEngines">
+                            <style>
+                                <p name="bounds">270,24,110,30</p>
+                                <p name="foreground">255,0,0</p>
+                                <p name="text">Se&#xe7;ili Motorları &gt;&gt;</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.pnlMain.stringUtility">
+                        <style>
+                            <p name="bounds">560,10,30,30</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.regionMkkButtonSet">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ADD_ENGINE" type="action">
+                <ref>VALIDATE_ENGINE_DEF</ref>
+                <var id="PROCESS_TYPE">A</var>
+                <rC rule="IS_ENGINE_DEF_VALID" s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtEngineName" m="getText" n="ENGINE_NAME"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbServiceNames" m="getSelectedText" n="SERVICE_NAME"/>
+                        <p id="Page.pnlMain.pblCronDef.txtCronExpression" m="getText" n="ENGINE_PERIOD"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cmbActivationStatus" m="getSelectedText" n="ACTIVATION_STATUS"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.pblCronDef.txtMaxQueryCount" m="getText" n="MAX_QUERY_COUNT"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbEngineType" m="getSelectedText" n="CRITICAL_STATUS"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cmbExecuterBean" m="getSelectedText" n="EXECUTER_BEAN"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="IS_ENGINE_DEF_VALID">LOAD_TABLE</ref>
+                <ref rule="!IS_ENGINE_DEF_VALID">SHOW_MESSAGE</ref>
+            </lC>
+            <lC ref="ADD_ENGINE_CRON" type="action">
+                <ref>VALIDATE_ENGINE_DEF_FOR_CRON_ADD</ref>
+                <var id="PROCESS_TYPE">AC</var>
+                <rC rule="IS_ENGINE_DEF_VALID" s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtEngineName" m="getText" n="ENGINE_NAME"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbServiceNames" m="getSelectedText" n="SERVICE_NAME"/>
+                        <p id="Page.pnlMain.pblCronDef.txtCronExpression" m="getText" n="ENGINE_PERIOD"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cmbActivationStatus" m="getSelectedText" n="ACTIVATION_STATUS"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.pblCronDef.txtMaxQueryCount" m="getText" n="MAX_QUERY_COUNT"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbEngineType" m="getSelectedText" n="CRITICAL_STATUS"/>
+                        <p id="Page.pnlMain.pblCronDef.JCSDateTimeCronStart" m="getText" n="START_DATE"/>
+                        <p id="Page.pnlMain.pblCronDef.JCSDateTimeCronEnd" m="getText" n="END_DATE"/>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="ENGINE_DEF_OID"/>
+                        <p id="Page.pnlMain.pblCronDef.chbGunluk" m="getSelectionValue" n="IS_DAILY"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="IS_ENGINE_DEF_VALID">LOAD_TABLE</ref>
+                <ref rule="!IS_ENGINE_DEF_VALID">SHOW_MESSAGE</ref>
+            </lC>
+            <lC ref="ADD_TIME_RES" type="action">
+                <var id="PROCESS">A</var>
+                <ref>PERFORM_TIME_RES_OPER</ref>
+                <ref rule="!IS_TIME_RES_VALID">SHOW_RES_MSG</ref>
+            </lC>
+            <lC ref="CLEAN_PAGE" type="action">
+                <p id="Page.pnlMain" m="cleanup"/>
+                <p id="Page.pnlMain.pnlActions.cbmEngineType" m="setSelectedText"/>
+                <ref>SET_BUTTONS</ref>
+            </lC>
+            <lC ref="CREATE_CRON" type="action">
+                <p id="Page.pnlMain.pblCronDef.rgCreateCron.rgCreateCron.lbTempCron" m="setText">
+                    <comp id="Page.pnlMain.pblCronDef.txtCronExpression" m="getText"/>
+                </p>
+                <p id="Page.pnlMain.pblCronDef.rgCreateCron" m="showPopup"/>
+                <p id="Page.pnlMain.pblCronDef.txtCronExpression" m="setText" rule="!IS_CRON_TRANSFER">
+                    <comp id="Page.pnlMain.pblCronDef.rgCreateCron.rgCreateCron.lbTempCron" m="getText"/>
+                </p>
+            </lC>
+            <lC ref="DEL_TIME_RES" type="action">
+                <var id="PROCESS">D</var>
+                <ref>PERFORM_TIME_RES_OPER</ref>
+            </lC>
+            <lC ref="DELETE_ENGINE" type="action">
+                <var id="PROCESS_TYPE">D</var>
+                <rC s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="OBJID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_TABLE</ref>
+            </lC>
+            <lC ref="DELETE_ENGINE_CRON" type="action">
+                <var id="PROCESS_TYPE">DC</var>
+                <rC s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="OBJID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_TABLE</ref>
+            </lC>
+            <lC ref="ENGINE_ACTIVATE" type="action">
+                <var id="PROCESS_TYPE">AP</var>
+                <rC s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="STATUS_ACTIVE" n="ACTIVATE"/>
+                        <p id="Page.pnlMain.pnlEngineDefList.engineDefTable" m="getName" n="ENGINE_DEF_LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_TABLE</ref>
+            </lC>
+            <lC ref="ENGINE_PASSIVATE" type="action">
+                <var id="PROCESS_TYPE">AP</var>
+                <rC s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.pnlEngineDefList.engineDefTable" m="getName" n="ENGINE_DEF_LIST"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_TABLE</ref>
+            </lC>
+            <lC ref="ENGINE_SELECTED" type="action">
+                <var id="RESET_BTN_TEXT">
+                    <comp id="Page.pnlMain.stringUtility" m="concat">
+                        <comp id="Page.pnlMain.pnlActions.cbmEngineType" m="getSelectedValue"/>
+                        <value> Motorları Yeniden Y&#xfc;kle</value>
+                    </comp>
+                </var>
+                <var id="ENGINE_RESET_MESSAGE">
+                    <comp id="Page.pnlMain.stringUtility" m="concat">
+                        <comp id="Page.pnlMain.pnlActions.cbmEngineType" m="getSelectedValue"/>
+                        <value> t&#xfc;m &#xe7;alışan motorlar işlemlerini bitirip kapatıldıktan sonra sistem yeniden y&#xfc;klenecektir. Ger&#xe7;ekten bu işlemi yapmak istiyor musunuz?</value>
+                    </comp>
+                </var>
+                <p id="Page.pnlMain.pnlActions.btnReloadScheduler" m="setText">
+                    <var id="RESET_BTN_TEXT"/>
+                </p>
+            </lC>
+            <lC ref="ENGINE_TYPE_CHANGED" type="action">
+                <ref rule="!IS_ALL_ENGINE_SELECTED">ENGINE_SELECTED</ref>
+                <p id="Page.pnlMain.pnlActions.btnReloadScheduler" m="setText" rule="IS_ALL_ENGINE_SELECTED">Motorları Yeniden Y&#xfc;kle</p>
+                <p id="Page.pnlMain.pnlActions.btnReloadScheduler" m="setEnabled">
+                    <rule id="!IS_ALL_ENGINE_SELECTED"/>
+                </p>
+            </lC>
+            <lC ref="LOAD_TABLE" type="action">
+                <p id="Page.pnlMain.pnlEngineDefList" m="cleanup"/>
+                <p id="Page.pnlMain.pblCronDef" m="cleanup"/>
+                <p id="Page.pnlMain.pnlTimeRestrictions" m="cleanup"/>
+                <p id="Page.pnlMain.pnlEngineDef" m="cleanup"/>
+                <ref>SET_BUTTONS</ref>
+                <rC s="MKK_COMMON_GET_ENGINE_DEFINITIONS_WITH_CRON" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlActions.cbmEngineType" m="getSelectedText" n="ENGINE_TYPE"/>
+                        <var id="SELECTED_CRITICAL_STATUS" n="SELECTED_CRITICAL_STATUS"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMain.pnlEngineDefList.engineDefTable" m="getName" n="ENGINE_DEF_LIST"/>
+                    </outputs>
+                </rC>
+                <ref>paintTable</ref>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <ref>CLEAN_PAGE</ref>
+                <ref>LOAD_TABLE</ref>
+                <p id="Page.regionMkkButtonSet.Page.btnIptal" m="setEnabled">false</p>
+            </lC>
+            <lC ref="paintTable" type="action">
+                <p id="Page.pnlMain.pnlEngineDefList.engineDefTable" m="setAllCellBackgroundWithControl">
+                    <value>ENGINE_ACTIVATION_STATUS</value>
+                    <value>A</value>
+                    <value>204,255,153</value>
+                </p>
+                <p id="Page.pnlMain.pnlEngineDefList.engineDefTable" m="setAllCellBackgroundWithControl">
+                    <value>ENGINE_ACTIVATION_STATUS</value>
+                    <value>P</value>
+                    <value>255,255,153</value>
+                </p>
+            </lC>
+            <lC ref="PERFORM_TIME_RES_OPER" type="action">
+                <rC s="MKK_PROCESS_ENGINE_TIME_RESTRICTION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="ENGINE_OID"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.txtResOid" m="getText" n="KEY_CODE"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.startHour" m="getText" n="START_HOUR"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.startMinute" m="getText" n="START_MINUTE"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.startSecond" m="getText" n="START_SECOND"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.endHour" m="getText" n="END_HOUR"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.endMinute" m="getText" n="END_MINUTE"/>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.endSecond" m="getText" n="END_SECOND"/>
+                        <var id="PROCESS" n="PROCESS"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <rC s="MKK_GET_ENGINE_TIME_RESTRICTION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="OBJID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.restrictionTable" m="getName" n="ENGINE_TIME_RESTRICTIONS_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="RESET_ENGINE_TYPE" type="action">
+                <rC s="MKK_MANAGEMENT_RESET_ENGINE" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlActions.cbmEngineType" m="getSelectedText" n="CRITICAL_STATUS"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="SET_BUTTONS" type="action">
+                <p id="Page.regionMkkButtonSet.Page.btnEkle" m="setEnabled">
+                    <rule id="IS_ENGINE_OBJID_EMPTY"/>
+                </p>
+                <p id="Page.regionMkkButtonSet.Page.btnGuncelle" m="setEnabled">
+                    <rule id="!IS_ENGINE_OBJID_EMPTY"/>
+                </p>
+                <p id="Page.regionMkkButtonSet.Page.btnSil" m="setEnabled">
+                    <rule id="!IS_ENGINE_OBJID_EMPTY"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions" m="setEnableAll">
+                    <rule id="!IS_ENGINE_OBJID_EMPTY"/>
+                </p>
+            </lC>
+            <lC ref="SHOW_CRONS" type="action">
+                <p id="Page.pnlMain.pnlTimeRestrictions.regionEngineCrons.rgEngineCrons.oid" m="setText">
+                    <table col="OBJID" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.regionEngineCrons.rgEngineCrons.showdelete" m="setText">1</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.regionEngineCrons" m="setVisible">true</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.regionEngineCrons" m="showPopup"/>
+            </lC>
+            <lC ref="SHOW_MESSAGE" rule="NOT_VALID" type="action"/>
+            <lC ref="SHOW_RES_MSG" rule="SHOW_RES_MSG" type="action"/>
+            <lC ref="SHOW_TIME_MSG" type="action"/>
+            <lC ref="SIMULATE_CRON" type="action">
+                <p id="Page.pnlMain.pblCronDef.rgScheduledDatesPopup.rgScheduledTimes.tblScheduledJobDates" m="clear"/>
+                <p id="Page.pnlMain.pblCronDef.rgScheduledDatesPopup.rgScheduledTimes.txtCronExpression" m="setText">
+                    <comp id="Page.pnlMain.pblCronDef.txtCronExpression" m="getText"/>
+                </p>
+                <p id="Page.pnlMain.pblCronDef.rgScheduledDatesPopup" m="showPopup"/>
+            </lC>
+            <lC ref="TABLE_ENGINE_ROW_SELECTED" type="action">
+                <p id="Page.pnlMain.pnlEngineDef" m="cleanup"/>
+                <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="setText">
+                    <table col="OBJID" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlEngineDef.txtEngineName" m="setText">
+                    <table col="ENGINE_NAME" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlEngineDef.cbServiceNames" m="setSelectedText">
+                    <table col="SERVICE_OID" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlEngineDef.cmbActivationStatus" m="setSelectedText">
+                    <table col="ENGINE_ACTIVATION_STATUS" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlEngineDef.cmbExecuterBean" m="setSelectedText">
+                    <table col="EXECUTER_BEAN" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+                <rC rule="!IS_ENGINE_OBJID_EMPTY" s="MKK_GET_ENGINE_TIME_RESTRICTION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="OBJID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMain.pnlTimeRestrictions.restrictionTable" m="getName" n="ENGINE_TIME_RESTRICTIONS_LIST"/>
+                    </outputs>
+                </rC>
+                <ref>SET_BUTTONS</ref>
+                <ref>TIME_ROW_SELECTED</ref>
+                <p id="Page.pnlMain.pnlEngineDef.cbEngineType" m="setSelectedText">
+                    <table col="CRITICAL_STATUS" id="Page.pnlMain.pnlEngineDefList.engineDefTable"/>
+                </p>
+            </lC>
+            <lC ref="TIME_ROW_SELECTED" type="action">
+                <p id="Page.pnlMain.pnlTimeRestrictions.txtResOid" m="setText">
+                    <table col="KEY_CODE" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.startHour" m="setSelectedText">
+                    <table col="START_HOUR" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.startMinute" m="setSelectedText">
+                    <table col="START_MINUTE" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.startSecond" m="setSelectedText">
+                    <table col="START_SECOND" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.endHour" m="setSelectedText">
+                    <table col="END_HOUR" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.endMinute" m="setSelectedText">
+                    <table col="END_MINUTE" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.endSecond" m="setSelectedText">
+                    <table col="END_SECOND" id="Page.pnlMain.pnlTimeRestrictions.restrictionTable"/>
+                </p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonAdd" m="setEnabled" rule="IS_RES_OBJID_EMPTY">true</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonUpdate" m="setEnabled" rule="IS_RES_OBJID_EMPTY">false</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonDelete" m="setEnabled" rule="IS_RES_OBJID_EMPTY">false</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonAdd" m="setEnabled" rule="!IS_RES_OBJID_EMPTY">false</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonUpdate" m="setEnabled" rule="!IS_RES_OBJID_EMPTY">true</p>
+                <p id="Page.pnlMain.pnlTimeRestrictions.buttonDelete" m="setEnabled" rule="!IS_RES_OBJID_EMPTY">true</p>
+            </lC>
+            <lC ref="UPDATE_ENGINE" type="action">
+                <ref>VALIDATE_ENGINE_DEF</ref>
+                <var id="PROCESS_TYPE">U</var>
+                <rC rule="IS_ENGINE_DEF_VALID" s="MKK_PROCESS_ENGINE_DEFINITION" status="0">
+                    <inputs>
+                        <p id="Page.pnlMain.pnlEngineDef.txtEngineName" m="getText" n="ENGINE_NAME"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbServiceNames" m="getSelectedText" n="SERVICE_NAME"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cmbActivationStatus" m="getSelectedText" n="ACTIVATION_STATUS"/>
+                        <p id="Page.pnlMain.pnlEngineDef.txtOBJID" m="getText" n="OBJID"/>
+                        <p id="Page.pnlMain.pblCronDef.txtCronExpression" m="getText" n="ENGINE_PERIOD"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.pnlMain.pblCronDef.txtMaxQueryCount" m="getText" n="MAX_QUERY_COUNT"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cbEngineType" m="getSelectedText" n="CRITICAL_STATUS"/>
+                        <p id="Page.pnlMain.pnlEngineDef.cmbExecuterBean" m="getSelectedText" n="EXECUTER_BEAN"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="IS_ENGINE_DEF_VALID">LOAD_TABLE</ref>
+                <ref rule="!IS_ENGINE_DEF_VALID">SHOW_MESSAGE</ref>
+            </lC>
+            <lC ref="UPDATE_TIME_RES" type="action">
+                <var id="PROCESS">U</var>
+                <ref>PERFORM_TIME_RES_OPER</ref>
+                <ref rule="!IS_TIME_RES_VALID">SHOW_RES_MSG</ref>
+            </lC>
+            <lC ref="VALIDATE_ENGINE_DEF" type="action">
+                <var id="IS_ENGINE_DEF_VALID" rule="!IS_ENGINE_NAME_EMPTY">1</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="IS_ACTIVATION_SELECTED">1</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="IS_ENGINE_NAME_EMPTY">0</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="!IS_ACTIVATION_SELECTED">0</var>
+            </lC>
+            <lC ref="VALIDATE_ENGINE_DEF_FOR_CRON_ADD" type="action">
+                <var id="IS_ENGINE_DEF_VALID" rule="!IS_ENGINE_NAME_EMPTY">1</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="!IS_PERIOD_EMPTY">1</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="IS_ACTIVATION_SELECTED">1</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="IS_ENGINE_NAME_EMPTY">0</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="IS_PERIOD_EMPTY">0</var>
+                <var id="IS_ENGINE_DEF_VALID" rule="!IS_ACTIVATION_SELECTED">0</var>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.regionMkkButtonSet.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>UPDATE_ENGINE</ref>
+            </lC>
+            <lC id="Page.regionMkkButtonSet.Page.btnSil" n="actionPerformed" type="event">
+                <ref>DELETE_ENGINE</ref>
+            </lC>
+            <lC id="Page.regionMkkButtonSet.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ADD_ENGINE</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTimeRestrictions.restrictionTable" n="rowSelected" type="event">
+                <ref>TIME_ROW_SELECTED</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTimeRestrictions.buttonAdd" n="actionPerformed" type="event">
+                <ref>ADD_TIME_RES</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTimeRestrictions.buttonUpdate" n="actionPerformed" type="event">
+                <ref>UPDATE_TIME_RES</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlTimeRestrictions.buttonDelete" n="actionPerformed" type="event">
+                <ref>DEL_TIME_RES</ref>
+            </lC>
+            <lC id="Page.pnlMain.pblCronDef.btnCalistir" n="actionPerformed" type="event">
+                <ref>SIMULATE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlMain.pblCronDef.btnCreateCron" n="actionPerformed" type="event">
+                <ref>CREATE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlMain.pblCronDef.btnSimulateCron" n="actionPerformed" type="event">
+                <ref>SIMULATE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlActions.btnPassive" n="actionPerformed" type="event">
+                <ref>ENGINE_PASSIVATE</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlActions.btnActivate" n="actionPerformed" type="event">
+                <ref>ENGINE_ACTIVATE</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlEngineDefList.engineDefTable.CRONS" n="actionPerformed" type="event">
+                <ref>SHOW_CRONS</ref>
+            </lC>
+            <lC id="Page.pnlMain.pblCronDef.btnAddCron" n="actionPerformed" type="event">
+                <ref>ADD_ENGINE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlActions.btnList" n="actionPerformed" type="event">
+                <ref>LOAD_TABLE</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlActions.cbmEngineType" n="actionPerformed" type="event">
+                <ref>ENGINE_TYPE_CHANGED</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlActions.btnReloadScheduler" n="actionPerformed" type="event">
+                <ref rule="SHOW_RELOAD_MESSAGE">RESET_ENGINE_TYPE</ref>
+            </lC>
+            <lC id="Page.regionMkkButtonSet.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>CLEAN_PAGE</ref>
+            </lC>
+            <lC id="Page.pnlMain.pnlEngineDefList.engineDefTable" n="mouseDoubleClicked" type="event">
+                <ref>TABLE_ENGINE_ROW_SELECTED</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="CRITICAL_STATUS"/>
+        <var id="ENGINE_RESET_MESSAGE"/>
+        <var id="ERROR_MSG"/>
+        <var id="IS_ENGINE_DEF_VALID">1</var>
+        <var id="IS_RESTRICTION_VALID">1</var>
+        <var id="OP_PASSIVE">P</var>
+        <var id="PROCESS"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="RESET_BTN_TEXT"/>
+        <var id="SELECTED_CRITICAL_STATUS"/>
+        <var id="STATUS_ACTIVE">A</var>
+        <d id="Page.pnlMain.pnlEngineDefList.engineDefTable">
+            <d id="ENGINE_ACTIVATION_STATUS">
+                <data n="A">AKTİF</data>
+                <data n="P">PASİF</data>
+            </d>
+        </d>
+        <d id="Page.pnlMain.pnlEngineDefList.engineDefTable">
+            <d id="CRITICAL_STATUS">
+                <data n="0">Normal</data>
+                <data n="1">Kritik</data>
+                <data n="2">Online</data>
+                <data n="3">Takas</data>
+                <data n="4">E-Haciz</data>
+                <data n="5">Turib</data>
+            </d>
+        </d>
+        <d id="Page.pnlMain.pnlEngineDefList.engineDefTable">
+            <d id="EXECUTER_BEAN">
+                <data n="K">Normal</data>
+                <data n="D">Uzun</data>
+                <data n="B">Batch</data>
+            </d>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.startHour">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.startMinute">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+            <data n="24">24</data>
+            <data n="25">25</data>
+            <data n="26">26</data>
+            <data n="27">27</data>
+            <data n="28">28</data>
+            <data n="29">29</data>
+            <data n="30">30</data>
+            <data n="31">31</data>
+            <data n="32">32</data>
+            <data n="33">33</data>
+            <data n="34">34</data>
+            <data n="35">35</data>
+            <data n="36">36</data>
+            <data n="37">37</data>
+            <data n="38">38</data>
+            <data n="39">39</data>
+            <data n="40">40</data>
+            <data n="41">41</data>
+            <data n="42">42</data>
+            <data n="43">43</data>
+            <data n="44">44</data>
+            <data n="45">45</data>
+            <data n="46">46</data>
+            <data n="47">47</data>
+            <data n="48">48</data>
+            <data n="49">49</data>
+            <data n="50">50</data>
+            <data n="51">51</data>
+            <data n="52">52</data>
+            <data n="53">53</data>
+            <data n="54">54</data>
+            <data n="55">55</data>
+            <data n="56">56</data>
+            <data n="57">57</data>
+            <data n="58">58</data>
+            <data n="59">59</data>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.startSecond">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+            <data n="24">24</data>
+            <data n="25">25</data>
+            <data n="26">26</data>
+            <data n="27">27</data>
+            <data n="28">28</data>
+            <data n="29">29</data>
+            <data n="30">30</data>
+            <data n="31">31</data>
+            <data n="32">32</data>
+            <data n="33">33</data>
+            <data n="34">34</data>
+            <data n="35">35</data>
+            <data n="36">36</data>
+            <data n="37">37</data>
+            <data n="38">38</data>
+            <data n="39">39</data>
+            <data n="40">40</data>
+            <data n="41">41</data>
+            <data n="42">42</data>
+            <data n="43">43</data>
+            <data n="44">44</data>
+            <data n="45">45</data>
+            <data n="46">46</data>
+            <data n="47">47</data>
+            <data n="48">48</data>
+            <data n="49">49</data>
+            <data n="50">50</data>
+            <data n="51">51</data>
+            <data n="52">52</data>
+            <data n="53">53</data>
+            <data n="54">54</data>
+            <data n="55">55</data>
+            <data n="56">56</data>
+            <data n="57">57</data>
+            <data n="58">58</data>
+            <data n="59">59</data>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.endHour">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.endMinute">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+            <data n="24">24</data>
+            <data n="25">25</data>
+            <data n="26">26</data>
+            <data n="27">27</data>
+            <data n="28">28</data>
+            <data n="29">29</data>
+            <data n="30">30</data>
+            <data n="31">31</data>
+            <data n="32">32</data>
+            <data n="33">33</data>
+            <data n="34">34</data>
+            <data n="35">35</data>
+            <data n="36">36</data>
+            <data n="37">37</data>
+            <data n="38">38</data>
+            <data n="39">39</data>
+            <data n="40">40</data>
+            <data n="41">41</data>
+            <data n="42">42</data>
+            <data n="43">43</data>
+            <data n="44">44</data>
+            <data n="45">45</data>
+            <data n="46">46</data>
+            <data n="47">47</data>
+            <data n="48">48</data>
+            <data n="49">49</data>
+            <data n="50">50</data>
+            <data n="51">51</data>
+            <data n="52">52</data>
+            <data n="53">53</data>
+            <data n="54">54</data>
+            <data n="55">55</data>
+            <data n="56">56</data>
+            <data n="57">57</data>
+            <data n="58">58</data>
+            <data n="59">59</data>
+        </d>
+        <d id="Page.pnlMain.pnlTimeRestrictions.endSecond">
+            <data n="00">00</data>
+            <data n="01">01</data>
+            <data n="02">02</data>
+            <data n="03">03</data>
+            <data n="04">04</data>
+            <data n="05">05</data>
+            <data n="06">06</data>
+            <data n="07">07</data>
+            <data n="08">08</data>
+            <data n="09">09</data>
+            <data n="10">10</data>
+            <data n="11">11</data>
+            <data n="12">12</data>
+            <data n="13">13</data>
+            <data n="14">14</data>
+            <data n="15">15</data>
+            <data n="16">16</data>
+            <data n="17">17</data>
+            <data n="18">18</data>
+            <data n="19">19</data>
+            <data n="20">20</data>
+            <data n="21">21</data>
+            <data n="22">22</data>
+            <data n="23">23</data>
+            <data n="24">24</data>
+            <data n="25">25</data>
+            <data n="26">26</data>
+            <data n="27">27</data>
+            <data n="28">28</data>
+            <data n="29">29</data>
+            <data n="30">30</data>
+            <data n="31">31</data>
+            <data n="32">32</data>
+            <data n="33">33</data>
+            <data n="34">34</data>
+            <data n="35">35</data>
+            <data n="36">36</data>
+            <data n="37">37</data>
+            <data n="38">38</data>
+            <data n="39">39</data>
+            <data n="40">40</data>
+            <data n="41">41</data>
+            <data n="42">42</data>
+            <data n="43">43</data>
+            <data n="44">44</data>
+            <data n="45">45</data>
+            <data n="46">46</data>
+            <data n="47">47</data>
+            <data n="48">48</data>
+            <data n="49">49</data>
+            <data n="50">50</data>
+            <data n="51">51</data>
+            <data n="52">52</data>
+            <data n="53">53</data>
+            <data n="54">54</data>
+            <data n="55">55</data>
+            <data n="56">56</data>
+            <data n="57">57</data>
+            <data n="58">58</data>
+            <data n="59">59</data>
+        </d>
+        <d id="Page.pnlMain.pnlEngineDef.cmbActivationStatus">
+            <data n="A">AKTİF</data>
+            <data n="P">PASİF</data>
+        </d>
+        <d id="Page.pnlMain.pnlEngineDef.cbEngineType">
+            <data n="0">Normal</data>
+            <data n="1">Kritik</data>
+            <data n="2">Online</data>
+            <data n="3">Takas</data>
+            <data n="4">E-Haciz</data>
+            <data n="5">Turib</data>
+        </d>
+        <d id="Page.pnlMain.pnlEngineDef.cmbExecuterBean">
+            <data n="K">Normal</data>
+            <data n="D">Uzun</data>
+            <data n="B">Batch</data>
+        </d>
+        <d id="Page.pnlMain.pnlActions.cbmEngineType">
+            <data n="">T&#xfc;m Motorlar</data>
+            <data n="0">Normal</data>
+            <data n="1">Kritik</data>
+            <data n="2">Online</data>
+            <data n="3">Takas</data>
+            <data n="4">E-Haciz</data>
+            <data n="5">Turib</data> 
+        </d>
+    </data>
+    <ruleset>
+        <message id="NOT_VALID" messageType="INFO" title="HATA" type="OK">L&#xfc;tfen ge&#xe7;erli bir motor tanımı giriniz.</message>
+        <message id="SHOW_RELOAD_MESSAGE" messageType="WARNING" title="Uyarı" type="YES_NO">
+            <var id="ENGINE_RESET_MESSAGE"/>
+        </message>
+        <message id="SHOW_RES_MSG" messageType="INFO" title="HATA" type="OK">Başlangı&#xe7; ve bitiş zamanı alanı boş bırakılmamalı, başlangı&#xe7; zamanı bitiş zamanından k&#xfc;&#xe7;&#xfc;k olmalıdır.</message>
+        <rule id="IS_ACTIVATION_SELECTED" op="NE" source="comp:Page.pnlMain.pnlEngineDef.cmbActivationStatus" sourceMethod="getSelectedText" target="const:"/>
+        <rule id="IS_ALL_ENGINE_SELECTED" op="ISEMPTY" source="comp:Page.pnlMain.pnlActions.cbmEngineType" sourceMethod="getSelectedText"/>
+        <rule id="IS_CRON_TRANSFER" op="ISEMPTY" source="comp:Page.pnlMain.pblCronDef.rgCreateCron.rgCreateCron.lbTempCron" sourceMethod="getText"/>
+        <rule id="IS_ENGINE_DEF_VALID" op="EQ" source="var:IS_ENGINE_DEF_VALID" target="const:1"/>
+        <rule id="IS_ENGINE_NAME_EMPTY" op="EQ" source="comp:Page.pnlMain.pnlEngineDef.txtEngineName" sourceMethod="getText" target="const:"/>
+        <rule id="IS_ENGINE_OBJID_EMPTY" op="ISEMPTY" source="comp:Page.pnlMain.pnlEngineDef.txtOBJID" sourceMethod="getText"/>
+        <rule id="IS_PERIOD_EMPTY" op="EQ" source="comp:Page.pnlMain.pblCronDef.txtCronExpression" sourceMethod="getText" target="const:"/>
+        <rule id="IS_RES_OBJID_EMPTY" op="EQ" source="comp:Page.pnlMain.pnlTimeRestrictions.txtResOid" sourceMethod="getText" target="const:"/>
+        <rule id="IS_TIME_RES_VALID" op="EQ" source="var:IS_RESTRICTION_VALID" target="const:1"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

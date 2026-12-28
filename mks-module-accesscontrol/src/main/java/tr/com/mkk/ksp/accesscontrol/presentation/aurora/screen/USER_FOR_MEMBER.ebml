@@ -1,0 +1,111 @@
+<ebml language="tr" pid="USER_FOR_MEMBER.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">MKS-Merkezi Kaydi Sistem </p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lbluseroformember">
+                    <style>
+                        <p name="bounds">350,300,131,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">İşlem Yapılacak Kurum</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppmemberselect">
+                    <style>
+                        <p name="bounds">485,300,155,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">8</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_MEMBER_SELECT</p>
+                        <p name="queryImmediately">true</p>
+                        <p name="inputs"/>
+                        <p name="outputs">Page.ppmemberselect.Page.DefaultTable.UYEKODU~Page.ppmemberselect$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnGiris">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">440,370,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">GİRİŞ</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSClientContext" id="Page.ctxContext">
+                    <style>
+                        <p name="bounds">15,10,30,30</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.JCSStringUtility33909">
+                    <style>
+                        <p name="bounds">35,20,30,30</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GIRIS" type="action">
+                <rC s="MKK_SESSION_SELECT_MEMBER" status="0">
+                    <inputs>
+                        <p id="Page.ppmemberselect" m="getText" n="MEMBERKOD"/>
+                        <var id="$username" n="USERKOD"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <p id="Page.ctxContext" m="putGlobal">
+                    <value>ORGANIZATION</value>
+                    <var id="$organization"/>
+                </p>
+                <page newFrame="0" popup="0">
+                    <value>MENU.ebml</value>
+                </page>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page" m="setTitle" rule="!ORTAM_TEST_MESAJ_GOSTERME">
+                    <var id="$environmentDesc"/>
+                </p>
+                <var id="varCtxOrganization">
+                    <comp id="Page.ctxContext" m="getGlobal">
+                        <value>ORGANIZATION</value>
+                    </comp>
+                </var>
+                <p id="Page.ppmemberselect" m="setText" rule="!rIsCtxOrganizationExist">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.ppmemberselect" m="setText" rule="rIsCtxOrganizationExist">
+                    <var id="varCtxOrganization"/>
+                </p>
+                <p id="Page.ppmemberselect" m="grabFocus"/>
+            </lC>
+            <lC id="Page.btnGiris" n="actionPerformed" type="event">
+                <ref>GIRIS</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.ppmemberselect" n="actionPerformed" type="event">
+                <ref>GIRIS</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="varCtxOrganization"/>
+    </data>
+    <ruleset>
+        <rule id="ORTAM_TEST_MESAJ_GOSTERME" op="ISEMPTY" source="var:$environmentDesc"/>
+        <rule id="rIsCtxOrganizationExist" op="NE" source="var:varCtxOrganization" target="const:"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

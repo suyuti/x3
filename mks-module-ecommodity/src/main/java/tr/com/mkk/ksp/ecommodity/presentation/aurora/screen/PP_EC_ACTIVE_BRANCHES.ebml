@@ -1,0 +1,120 @@
+<ebml v="@VERSION@" pid="PP_EC_ACTIVE_BRANCHES.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">LD Şube Kodları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">255,120,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">3,165,387,305</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="BRANCH_CODE" width="125" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Şube Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="BRANCH_NAME" width="218" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Şube Adı">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblLDMemberCode">
+                    <style>
+                        <p name="bounds">10,15,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">LD &#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppLDUye">
+                    <style>
+                        <p name="bounds">85,15,110,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_EC_MEMBERS</p>
+                        <p name="inputs">Page.ppLDUye~Page.ppLDUye.Page.txtUyeKodu$</p>
+                        <p name="outputs">Page.ppLDUye.Page.DefaultTable.MBR_ID~Page.ppLDUye$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblBranchCode">
+                    <style>
+                        <p name="bounds">10,50,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Şube Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblBranchName">
+                    <style>
+                        <p name="bounds">10,85,80,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Şube Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtBranchCode">
+                    <style>
+                        <p name="bounds">85,50,160,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtBranchName">
+                    <style>
+                        <p name="bounds">85,85,280,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">135,120,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Temizle</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="CLEAN_UP">
+                <p m="setText" id="Page.txtBranchCode"/>
+                <p m="setText" id="Page.txtBranchName"/>
+                <p m="cleanup" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="action" ref="PAGE_LOAD">
+                <p m="setReadOnly" rule="!IS_MKK" id="Page.ppLDUye">true</p>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>CLEAN_UP</ref>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset>
+        <rule source="var:$organization" target="const:MKK" op="EQ" id="IS_MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

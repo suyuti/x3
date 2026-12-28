@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/etf/message/BF/v0_005" xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://ksp.mkk.com.tr/etf/message/BF/v0_005" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005" schemaLocation="Commons.xsd"/>
+	<xs:simpleType name="CreationRedemption">
+		<xs:annotation>
+			<xs:documentation> İşlem tipi Creation Redemption</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:length value="1"/>
+			<xs:pattern value="[C|R]"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:element name="BorsaEndeksFon">
+		<xs:annotation>
+			<xs:documentation>BORSA ENDEKS FONLARI</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RootMsg" type="cm:AbstractMessageType"/>
+				<xs:element name="EndexTradeFundBody">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="BlokageBody">
+								<xs:annotation>
+									<xs:documentation>BF10 BLOKE İŞLEMİ 
+
+FUNCTION : GİRİŞ -->BF10_MAKE_BLOKAGE  
+
+FUNCTION : İPTAL -->BF10_CANCEL_BLOKAGE</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Reference" type="xs:decimal">
+											<xs:annotation>
+												<xs:documentation>İşlem Referansı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode"/>
+										<xs:element name="AccountNo" type="cm:AccountNumber"/>
+										<xs:element name="SubAccNo" type="cm:SubAccountCode"/>
+										<xs:element name="SecurityBody" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>Kıymet Bilgileri</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OrderSeqNo" type="cm:CRINumber">
+														<xs:annotation>
+															<xs:documentation>Emir Sıra No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MIC" type="cm:MICCode">
+														<xs:annotation>
+															<xs:documentation>Borsa Kodu MIC</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN">
+														<xs:annotation>
+															<xs:documentation>Isın </xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+														<xs:annotation>
+															<xs:documentation>Ek Tanım</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Amount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Kıymet Adedi</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CreationRedemptionBody">
+								<xs:annotation>
+									<xs:documentation>BF12 GERÇEKLEŞTİRME İŞLEMİ
+FUNCTION :  BF12_CREATION_REDEMPTION</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Reference" type="xs:decimal">
+											<xs:annotation>
+												<xs:documentation>İşlem Referansı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>AK Üye Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MemberAccountNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>AK Hesap No</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="UnissuedFundSharesAccountNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Tedavülde Olmayan Paylar Hesabı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="FundCustodianAccountNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Fon Saklama Hesabı</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="TransactionType" type="CreationRedemption">
+											<xs:annotation>
+												<xs:documentation>İşlem Tipi  C:Creation R:Redemption</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="EtfMIC" type="cm:MICCode">
+											<xs:annotation>
+												<xs:documentation>BEF MIC</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="EtfISIN" type="cm:ISIN">
+											<xs:annotation>
+												<xs:documentation>BEF ISIN</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="EtfSecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+											<xs:annotation>
+												<xs:documentation>BEF Ektanım</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="EtfAmount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>BEF Adet</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SecurityBody" minOccurs="0" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>HS Kıymet Bilgileri</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="OrderSeqNo" type="cm:CRINumber">
+														<xs:annotation>
+															<xs:documentation>Emir Sıra No</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="MIC" type="cm:MICCode">
+														<xs:annotation>
+															<xs:documentation>Borsa Kodu MIC</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="ISIN" type="cm:ISIN">
+														<xs:annotation>
+															<xs:documentation>Isın</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="SecAddDef" type="cm:SecurityAdditionalDefinitionCode">
+														<xs:annotation>
+															<xs:documentation>Ek Tanım</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+													<xs:element name="Amount" type="cm:AmountType">
+														<xs:annotation>
+															<xs:documentation>Kıymet Adedi</xs:documentation>
+														</xs:annotation>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

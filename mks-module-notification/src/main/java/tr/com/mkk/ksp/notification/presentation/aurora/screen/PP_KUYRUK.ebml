@@ -1,0 +1,114 @@
+<ebml v="@VERSION@" pid="PP_KUYRUK.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">1</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="popup">false</p>
+                    <p name="title">Kuyruk Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">275,95,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="appendable">false</p>
+                        <p name="bounds">0,135,391,326</p>
+                        <p name="editable">false</p>
+                        <p name="sortable">true</p>
+                        <p name="titleLineCount">1</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="MBR_ID" width="81" editable="false" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Üye Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="QUEUE_NAME" width="254" editable="false" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Kuyruk Adı">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="OBJID" width="103" editable="false" visible="false" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OBJID">
+                                    <style>
+                                        <p name="bounds">0,0,50,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMbrCode">
+                    <style>
+                        <p name="bounds">10,30,79,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Üye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblQueueName">
+                    <style>
+                        <p name="bounds">10,60,89,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Kuyruk Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtQueueName">
+                    <style>
+                        <p name="bounds">100,60,255,25</p>
+                        <p name="limit">50</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">150,95,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtMbrId">
+                    <style>
+                        <p name="bounds">280,70,110,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtMbrCode">
+                    <style>
+                        <p name="autoExecute">false</p>
+                        <p name="bounds">100,30,150,25</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="queryBlockSize">50</p>
+                        <p name="inputs">Page.txtMbrId~Page.txtMbrCode.Page.txtMemberId$</p>
+                        <p name="outputs">Page.txtMbrCode.Page.DefaultTable.MEMBER_ID~Page.txtMbrId$</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="TEMIZLE">
+                <p m="setText" id="Page.txtQueueName"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnclean">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

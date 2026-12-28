@@ -1,0 +1,152 @@
+<ebml v="@VERSION@" pid="PP_RIGHT_USING_FOR_EARLY_DIV.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">Hak Kullanım Tanımları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">280,105,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">1,135,391,337</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="REF_NO" width="56" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Ref No">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN" width="110" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Hak Kul.ISIN">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="CAP_INC_DATE" width="90" editable="false" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="DATE_ADAPTER" title="Kayıt Tarihi">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="TRANS_DATE" width="90" editable="false" menuVisible="true" visible="true" order="3" alignment="0" foreground="0,0,0" type="DATE_ADAPTER" title="İşlem Tarihi">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="MBR_ID" width="75" editable="true" menuVisible="true" visible="false" order="4" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="&#xdc;ye Kodu">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRefNo">
+                    <style>
+                        <p name="bounds">190,15,125,25</p>
+                        <p name="contentType">Numeric</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblRefNo">
+                    <style>
+                        <p name="bounds">10,15,169,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hak Kullanım Ref No :</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnTemizle">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">160,105,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">10,45,90,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtIsin">
+                    <style>
+                        <p name="bounds">190,45,125,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="contentType">AlphaNumeric</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_ISIN</p>
+                        <p name="inputs">Page.txtIsin~Page.txtIsin.Page.ISIN_KODU$</p>
+                        <p name="outputs">Page.txtIsin.Page.DefaultTable.ISIN_KODU~Page.txtIsin$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.txtIssuerMbrId">
+                    <style>
+                        <p name="bounds">190,45,125,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_IHRACCI_UYE_SORGU</p>
+                        <p name="visible">false</p>
+                        <p name="inputs">Page.txtIssuerMbrId~Page.txtIssuerMbrId.Page.txtihracciuyeadi$</p>
+                        <p name="outputs">Page.txtIssuerMbrId.Page.DefaultTable.UYEKODU~Page.txtIssuerMbrId$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIssuerMbrId">
+                    <style>
+                        <p name="bounds">10,45,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">İhra&#xe7;cı &#xdc;ye</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.dtKayitTarihi">
+                    <style>
+                        <p name="bounds">190,75,125,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnTemizle_actionPerformed">
+                <p m="setText" id="Page.txtRefNo"/>
+                <p m="cleanup" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.dtKayitTarihi"/>
+            </lC>
+            <lC type="action" ref="PAGE_LOAD">
+                <p m="setText" id="Page.dtKayitTarihi">
+                    <var id="$today"/>
+                </p>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnTemizle">
+                <ref>Page.btnTemizle_actionPerformed</ref>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

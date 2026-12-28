@@ -1,0 +1,129 @@
+<ebml language="tr" pid="TU78.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">DB24 DİBS Depo Devir Aktarım Parametresi Bakımı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">215,310,78,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUyeKodu">
+                    <style>
+                        <p name="bounds">315,310,145,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppUyeKodu.Page.txtMemberId$</p>
+                        <p name="outputs">Page.ppUyeKodu.Page.DefaultTable.MEMBER_ID~Page.ppUyeKodu$Page.ppUyeKodu.Page.DefaultTable.MEMBER_TITLE~Page.txtUyeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUyeAdi">
+                    <style>
+                        <p name="bounds">485,310,288,25</p>
+                        <p name="readOnly">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.cmbTransfer">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">315,347,460,25</p>
+                        <p name="directNavigation">false</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="reverseNavigation">false</p>
+                        <p name="searchKeyDelay">700</p>
+                        <p name="useCommonSeparator">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblDibsTransfer">
+                    <style>
+                        <p name="bounds">215,345,78,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Dibs Transfer</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="getDibsTransferParameter" type="action">
+                <rC s="ACCOUNT_GET_MEMBER_DIBS_TRANSFER_STAT" status="0">
+                    <inputs>
+                        <p id="Page.ppUyeKodu" m="getText" n="MBR_ID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.cmbTransfer" m="getSelectedText" n="DIBS_TRANSFER"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.ppUyeKodu" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="setReadOnly">
+                    <rule id="!R_BAGLANAN_UYE_MKK"/>
+                </p>
+                <p id="Page.txtUyeAdi" m="setText">
+                    <var id="$organizationTitle"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <ref>getDibsTransferParameter</ref>
+            </lC>
+            <lC ref="updateDibsTransfer" type="action">
+                <rC s="ACCOUNT_UPDATE_DIBS_TRANSFER_STAT" status="0">
+                    <inputs>
+                        <p id="Page.ppUyeKodu" m="getText" n="MBR_ID"/>
+                        <p id="Page.cmbTransfer" m="getSelectedText" n="DIBS_TRANSFER"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>updateDibsTransfer</ref>
+            </lC>
+            <lC id="Page.ppUyeKodu" n="actionPerformed" type="event">
+                <ref>getDibsTransferParameter</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="MKK_UYE_KODU">MKK</var>
+        <d id="Page.cmbTransfer">
+            <data n="0">Gelenlerin T&#xfc;m&#xfc; DBDEPO Hesabına alınsın</data>
+            <data n="1">Kendi kurumumdan gelenler hesaba diğerleri DBDEPO hesabına alınsın</data>
+            <data n="2">T&#xfc;m gelenler hesaba alınsın </data>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="R_BAGLANAN_UYE_MKK" op="EQ" source="var:$organization" target="var:MKK_UYE_KODU"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,48 @@
+<ebml language="tr" pid="RG_EM42_SERVICE_PARAM.ebml" size="840x620" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">840,620</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Servis Parametreleri</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel">
+                    <style>
+                        <p name="bounds">3,4,825,605</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel.pnlData">
+                        <style>
+                            <p name="bounds">15,26,800,550</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.pnlGenel.pnlData.JCSTextPane07775">
+                            <style>
+                                <p name="bounds">7,15,785,525</p>
+                                <p name="enabled">true</p>
+                                <p name="focusable">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="LOAD" type="action"/>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_CUSTODY_TYPE"/>
+    </data>
+    <ruleset>
+        <rule id="CUSTODY_TYPE_IS_MISLEN" op="EQ" source="var:VAR_CUSTODY_TYPE" target="const:A"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

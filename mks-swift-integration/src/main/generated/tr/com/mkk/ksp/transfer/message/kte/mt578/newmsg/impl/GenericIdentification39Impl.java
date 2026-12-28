@@ -1,0 +1,188 @@
+/*
+ * XML Type:  GenericIdentification39
+ * Namespace: http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG
+ * Java type: tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.GenericIdentification39
+ *
+ * Automatically generated - do not modify.
+ */
+package tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.impl;
+/**
+ * An XML GenericIdentification39(@http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG).
+ *
+ * This is a complex type.
+ */
+public class GenericIdentification39Impl extends org.apache.xmlbeans.impl.values.XmlComplexContentImpl implements tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.GenericIdentification39
+{
+    private static final long serialVersionUID = 1L;
+    
+    public GenericIdentification39Impl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType);
+    }
+    
+    private static final javax.xml.namespace.QName ID$0 = 
+        new javax.xml.namespace.QName("http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG", "Id");
+    private static final javax.xml.namespace.QName ISSR$2 = 
+        new javax.xml.namespace.QName("http://ksp.mkk.com.tr/transfer/message/KTE/MT578/NEWMSG", "Issr");
+    
+    
+    /**
+     * Gets the "Id" element
+     */
+    public java.lang.String getId()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(ID$0, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target.getStringValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "Id" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text xgetId()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text)get_store().find_element_user(ID$0, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * Sets the "Id" element
+     */
+    public void setId(java.lang.String id)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(ID$0, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(ID$0);
+            }
+            target.setStringValue(id);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "Id" element
+     */
+    public void xsetId(tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text id)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text)get_store().find_element_user(ID$0, 0);
+            if (target == null)
+            {
+                target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax30Text)get_store().add_element_user(ID$0);
+            }
+            target.set(id);
+        }
+    }
+    
+    /**
+     * Gets the "Issr" element
+     */
+    public java.lang.String getIssr()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(ISSR$2, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target.getStringValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "Issr" element
+     */
+    public tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text xgetIssr()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text)get_store().find_element_user(ISSR$2, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "Issr" element
+     */
+    public boolean isSetIssr()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(ISSR$2) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "Issr" element
+     */
+    public void setIssr(java.lang.String issr)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(ISSR$2, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(ISSR$2);
+            }
+            target.setStringValue(issr);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "Issr" element
+     */
+    public void xsetIssr(tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text issr)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text target = null;
+            target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text)get_store().find_element_user(ISSR$2, 0);
+            if (target == null)
+            {
+                target = (tr.com.mkk.ksp.transfer.message.kte.mt578.newmsg.RestrictedFINMax8Text)get_store().add_element_user(ISSR$2);
+            }
+            target.set(issr);
+        }
+    }
+    
+    /**
+     * Unsets the "Issr" element
+     */
+    public void unsetIssr()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(ISSR$2, 0);
+        }
+    }
+}

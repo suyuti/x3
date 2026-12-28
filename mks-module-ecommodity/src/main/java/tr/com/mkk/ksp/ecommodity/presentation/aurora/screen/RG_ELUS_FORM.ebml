@@ -1,0 +1,108 @@
+<ebml language="tr" pid="RG_ELUS_FORM.ebml" size="405x215" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">405,215</p>
+                    <p name="popup">true</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Elus Onay Formu</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextPane" id="Page.tpDef">
+                    <style>
+                        <p name="background">255,255,153</p>
+                        <p name="bounds">60,68,285,30</p>
+                        <p name="enabled">false</p>
+                        <p name="focusable">true</p>
+                        <p name="text">İşlem Detay Formu Basmak istiyor musunuz?</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSImage" id="Page.imgWrn">
+                    <style>
+                        <p name="bounds">20,68,30,30</p>
+                        <p name="focusable">true</p>
+                        <p name="image">core/Popup.gif</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnYes">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">135,133,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="text">EVET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSJasperReport" id="Page.rep">
+                    <style>
+                        <p name="bounds">355,68,28,31</p>
+                        <p name="enableCSVFileFilter">true</p>
+                        <p name="enableHTMLFileFilter">true</p>
+                        <p name="enablePDFFileFilter">true</p>
+                        <p name="enableRTFFileFilter">true</p>
+                        <p name="enableXLSMSFileFilter">true</p>
+                        <p name="enableXLSSSFileFilter">true</p>
+                        <p name="focusable">true</p>
+                        <p name="printButtonEnabled">true</p>
+                        <p name="saveButtonEnabled">true</p>
+                        <p name="toolbarVisible">true</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtOid">
+                    <style>
+                        <p name="bounds">185,30,110,20</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="Page_pageLoad" type="action">
+                <var id="VAR_REP_NAME"/>
+                <ref>TIP1_SELECTED</ref>
+            </lC>
+            <lC ref="PRINT" type="action">
+                <p id="Page.rep" m="print"/>
+            </lC>
+            <lC ref="SAVE_actionPerformed" type="action">
+                <p id="Page.rep" m="showReport">
+                    <function>PARAMS</function>
+                </p>
+            </lC>
+            <lC ref="TIP1_SELECTED" type="action">
+                <var id="VAR_REP_NAME">ELUS_FORM</var>
+                <p id="Page.rep" m="setReportName">
+                    <var id="VAR_REP_NAME"/>
+                </p>
+                <ref>SAVE_actionPerformed</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.btnYes" n="actionPerformed" type="event">
+                <ref>PRINT</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="OID"/>
+        <var id="VAR_REP_NAME"/>
+    </data>
+    <ruleset/>
+    <methodset>
+        <function id="PARAMS">
+            <fp name="OID">
+                <comp id="Page.txtOid" m="getText"/>
+            </fp>
+            <fp name="FROM_SCREEN">
+                <value>1</value>
+            </fp>
+        </function>
+    </methodset>
+    <fork/>
+    <script/>
+</ebml>

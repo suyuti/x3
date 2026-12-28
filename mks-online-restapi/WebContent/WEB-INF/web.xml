@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+	version="3.1">
+
+	<display-name>MKK OI REST API Uygulamasi</display-name>
+
+	<servlet>
+		<servlet-name>rest</servlet-name>
+		<servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+		<init-param>
+			<param-name>jersey.config.server.provider.packages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1</param-value>
+		</init-param>
+		<init-param>
+			<param-name>jersey.config.beanValidation.enableOutputValidationErrorEntity.server</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>rest</servlet-name>
+		<url-pattern>/v1/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet>
+		<servlet-name>OpenApi OI</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.async.elus.service,tr.com.mkk.mks.rest.api.v1.async.instruction.service,tr.com.mkk.mks.rest.api.v1.kt.service,tr.com.mkk.mks.rest.api.v1.test.service,tr.com.mkk.mks.rest.api.v1.yf.service,tr.com.mkk.mks.rest.api.v1.ha.service,tr.com.mkk.mks.rest.api.v1.iy.service,tr.com.mkk.mks.rest.api.v1.rp.elus.service,tr.com.mkk.mks.rest.api.v1.us.service,tr.com.mkk.mks.rest.api.v1.th.service,tr.com.mkk.mks.rest.api.v1.async.account.service,tr.com.mkk.mks.rest.api.v1.rt.service,tr.com.mkk.mks.rest.api.v1.inv.service,tr.com.mkk.mks.rest.api.v1.us.ld.service,tr.com.mkk.mks.rest.api.v1.openapi,tr.com.mkk.mks.rest.api.v1.async.other.service,tr.com.mkk.mks.rest.api.v1.db.service,tr.com.mkk.mks.rest.api.v1.hk.service,tr.com.mkk.mks.rest.api.v1.oe.service,tr.com.mkk.mks.rest.api.v1.hc.service</param-value>
+			</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	
+	<servlet>
+		<servlet-name>OpenApi OI TH</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.th.openapi,tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.th</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI RT</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.rt</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI YF</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.yf</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>	
+	
+	<servlet>
+		<servlet-name>OpenApi OI IY</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.iy</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI KT</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.kt</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI HA</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.ha</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI US</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.us.service,tr.com.mkk.mks.rest.api.v1.us.ld.service,tr.com.mkk.mks.rest.api.v1.us.openapi</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI RP US</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.rp.elus</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi Tool</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.openapi,tr.com.mkk.mks.rest.api.v1.model,tr.com.mkk.mks.rest.api.v1.tool</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi Edevlet</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.model,tr.com.mkk.mks.rest.api.v1.edevlet</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi TTD Turib</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.ttd.turib</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi TTD Tvs</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.async.instruction.service,tr.com.mkk.mks.rest.api.v1.ttd.tvs</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi TTD Ak</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.ttd.ak</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI Async TH</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.async.account</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>	
+	
+	<servlet>
+		<servlet-name>OpenApi OI Async US</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.async.elus</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi OI Async OTH</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.async.other</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>	
+	
+	<servlet>
+		<servlet-name>OpenApi OI Async Inst</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+		
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.auth.service,tr.com.mkk.mks.rest.api.v1.async.instruction</param-value>
+		</init-param>
+		
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi Bist</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.bist.service,tr.com.mkk.mks.rest.api.v1.bist.openapi</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+
+	<servlet>
+		<servlet-name>OpenApi OI Inv</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.inv</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi OI HK</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.hk</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi OI OE</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.oe</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	
+	<servlet>
+		<servlet-name>OpenApi OI BIST GROUP</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.bist.group</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI DB</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.db</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi OI HC</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.hc</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi UM</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.um</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi TOB</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.tob</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet>
+		<servlet-name>OpenApi SGK</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.sgk</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi TVS</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.tvs</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi DS</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.ds</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>OpenApi Test</servlet-name>
+		<servlet-class>io.swagger.v3.jaxrs2.integration.OpenApiServlet</servlet-class>
+
+		<init-param>
+			<param-name>openApi.configuration.resourcePackages</param-name>
+			<param-value>tr.com.mkk.mks.rest.api.v1.test</param-value>
+		</init-param>
+
+		<init-param>
+			<param-name>openApi.configuration.prettyPrint</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi OI</servlet-name>
+		<url-pattern>/v1/openapi-oi/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI TH</servlet-name>
+		<url-pattern>/v1/openapi-oi-th/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI RT</servlet-name>
+		<url-pattern>/v1/openapi-oi-rt/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI YF</servlet-name>
+		<url-pattern>/v1/openapi-oi-yf/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI HA</servlet-name>
+		<url-pattern>/v1/openapi-oi-ha/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI IY</servlet-name>
+		<url-pattern>/v1/openapi-oi-iy/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI US</servlet-name>
+		<url-pattern>/v1/openapi-oi-us/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI RP US</servlet-name>
+		<url-pattern>/v1/openapi-oi-rp-us/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi TTD Turib</servlet-name>
+		<url-pattern>/v1/openapi-ttd-turib/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi TTD Tvs</servlet-name>
+		<url-pattern>/v1/openapi-ttd-tvs/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi TTD Ak</servlet-name>
+		<url-pattern>/v1/openapi-ttd-ak/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi Edevlet</servlet-name>
+		<url-pattern>/v1/openapi-edevlet/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi Tool</servlet-name>
+		<url-pattern>/v1/openapi-tool/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi Bist</servlet-name>
+		<url-pattern>/v1/openapi-oi-bist/*</url-pattern>
+	</servlet-mapping>	
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI Async TH</servlet-name>
+		<url-pattern>/v1/openapi-oi-async-th/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi OI Async Inst</servlet-name>
+		<url-pattern>/v1/openapi-oi-async-inst/*</url-pattern>
+	</servlet-mapping>	
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI Async US</servlet-name>
+		<url-pattern>/v1/openapi-oi-async-us/*</url-pattern>
+	</servlet-mapping>	
+	
+   <servlet-mapping>
+		<servlet-name>OpenApi OI Inv</servlet-name>
+		<url-pattern>/v1/openapi-oi-inv/*</url-pattern>
+	</servlet-mapping>
+	
+	
+   <servlet-mapping>
+		<servlet-name>OpenApi OI Async OTH</servlet-name>
+		<url-pattern>/v1/openapi-oi-async-oth/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI HK</servlet-name>
+		<url-pattern>/v1/openapi-oi-hk/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI OE</servlet-name>
+		<url-pattern>/v1/openapi-oi-oe/*</url-pattern>
+	</servlet-mapping>
+	
+		<servlet-mapping>
+		<servlet-name>OpenApi OI BIST GROUP</servlet-name>
+		<url-pattern>/v1/openapi-oi-bist-group/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI DB</servlet-name>
+		<url-pattern>/v1/openapi-oi-db/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI HC</servlet-name>
+		<url-pattern>/v1/openapi-oi-hc/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi UM</servlet-name>
+		<url-pattern>/v1/openapi-um/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi TOB</servlet-name>
+		<url-pattern>/v1/openapi-tob/*</url-pattern>
+	</servlet-mapping>
+
+	<servlet-mapping>
+		<servlet-name>OpenApi SGK</servlet-name>
+		<url-pattern>/v1/openapi-sgk/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi TVS</servlet-name>
+		<url-pattern>/v1/openapi-tvs/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi DS</servlet-name>
+		<url-pattern>/v1/openapi-ds/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi Test</servlet-name>
+		<url-pattern>/v1/openapi-test/*</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>OpenApi OI KT</servlet-name>
+		<url-pattern>/v1/openapi-oi-kt/*</url-pattern>
+	</servlet-mapping>
+
+	<filter>
+		<filter-name>ApiOriginFilter</filter-name>
+		<filter-class>tr.com.mkk.mks.rest.api.util.ApiOriginFilter</filter-class>
+	</filter>
+	<filter-mapping>
+		<filter-name>ApiOriginFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<session-config>
+		<session-timeout>5</session-timeout>
+	</session-config>
+
+</web-app>

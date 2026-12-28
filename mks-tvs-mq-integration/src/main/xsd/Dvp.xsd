@@ -1,0 +1,612 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/dvp/message/SV/v0_005"
+	xmlns="http://ksp.mkk.com.tr/dvp/message/SV/v0_005"
+	xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified"
+	attributeFormDefault="unqualified">
+	<xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005"
+		schemaLocation="Commons.xsd"/>
+	<xs:element name="DVPTransferMessage">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RootMsg" type="cm:AbstractMessageType"/>
+				<xs:element name="DVPTransferBody">
+					<xs:complexType>
+						<xs:choice>
+							<xs:element name="DVPCreditAllocation">
+								<xs:annotation>
+									<xs:documentation>Şartlı Virman Takasbank Alacak Dağıtımı 
+
+FUNCTION : GİRİŞ --&gt; DISTRIBUTE_DVP_SETTL_RCV</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="OrderSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SettDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Takas Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendMbrCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Gönderen Üye Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvMbrCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Alan Üye Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Kıymet Alan Yatırımcı Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsSubAccNo" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Kıymet Alan Yatırımcı Alt Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DVPContractNo" type="cm:DVPContractNumber">
+											<xs:annotation>
+												<xs:documentation>SV Sözleşme Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+										<xs:element name="SecAddDef"
+											type="cm:SecurityAdditionalDefinitionCode"/>
+										<xs:element name="Amount" type="cm:AmountType"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="DVPTransferTakasbank" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>SV Sözleşmelerini Gönder
+
+FUNCTION : GİRİŞ --&gt; SEND_DVP_CONTRACTS</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="OrderSeqNo" type="cm:CRINumber">
+											<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ValueDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="DVPContractNo" type="cm:DVPContractNumber">
+											<xs:annotation>
+												<xs:documentation>Şartlı Virman Sözleşme Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="IsPieceBlockage" type="cm:YesNo">
+											<xs:annotation>
+												<xs:documentation>Parçalı Blokaj: (Evet, Hayır ) Virman Blokajına Alma İşleminin Parçalı Olup Olmayacağı.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="SendInvsSubAccNo" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInstCode" type="cm:MemberCode">
+											<xs:annotation>
+												<xs:documentation>Alıcı Üye Kodu: Kıymet Girişi Olacak Alıcı Kurumun Kodu</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsAccNo" type="cm:AccountNumber">
+											<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="RcvInvsSubAccNo" type="cm:SubAccountCode">
+											<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+										<xs:element name="SecAddDef"
+											type="cm:SecurityAdditionalDefinitionCode"/>
+										<xs:element name="Amount" type="cm:AmountType">
+											<xs:annotation>
+												<xs:documentation>Transfer Adeti: Virmanlanacak Adet</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ClrdInstCode" type="cm:MemberCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Takasa Tanımlayan Üye Kodu:</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="ClrdAmount" type="cm:AmountType"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Takasa Tanımlanan Kıymet Adedi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MarketContractId" type="cm:BicCode"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Borsa Sozlesme No</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="MakeDVP">
+								<xs:annotation>
+									<xs:documentation>SV gerçekleştir Takasbank
+
+FUNCTION : GİRİŞ--&gt;REALIZE_SEC_TRANSFER</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="ValueDate" type="cm:DateType">
+											<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="LastExecutionTime" type="cm:DateTimeType">
+											<xs:annotation>
+												<xs:documentation>Sözleşmenin gerçekleştirilebileceği son saat bilgisidir.</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MIC" type="cm:MICCode"/>
+										<xs:element name="ISIN" type="cm:ISIN"/>
+										<xs:element name="SecAddDef"
+											type="cm:SecurityAdditionalDefinitionCode"/>
+										<xs:element name="ChainNo" type="cm:CRINumber" minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>Zincir Numarası</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="CashTransfer" type="cm:YesNo"
+											minOccurs="0">
+											<xs:annotation>
+												<xs:documentation>TVS gerçekleştirmesinin yapılıp(Y)/yapılmayacağı(N) parametresidir. (Y/N default Y kabul edilecektir.)</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="MakeDVPOrder" maxOccurs="unbounded">
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>Şartlı Virman Sözleşme Numarası
+Zincir işlemleri sırasında opsiyonel alan olarak SIFIR gönderilecektir.</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInvsAccNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInvsSubAccNo"
+												type="cm:SubAccountCode">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RcvInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Alıcı Üye Kodu: Kıymet Girişi Olacak Alıcı Kurumun Kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RcvInvsAccNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RcvInvsSubAccNo"
+												type="cm:SubAccountCode">
+												<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="Amount" type="cm:AmountType"/>
+												<xs:element name="ClrdInstCode"
+												type="cm:MemberCode" minOccurs="0">
+												<xs:annotation>
+												<xs:documentation>Sözleşmeyi Takasa tanımlayan aracı kurum kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ClrdAmount" type="cm:AmountType"
+												minOccurs="0">
+												<xs:annotation>
+												<xs:documentation>Sözleşme için Takasa Tanımlı Adet: Takasa Gidecek/Takasdan Gelecek (Sözleşmeyi Takasa tanımlayan aracı kurum kodu iletilmişse zorunlu)</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ClrdDVP">
+								<xs:annotation>
+									<xs:documentation>SARTLI-VIRMAN-TAKAS-TANIMLAMA</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="ClrdDVPRequestOrder">
+											<xs:annotation>
+												<xs:documentation>SV-TAKASA-TANIMLAMA-TALEP
+
+FUNCTION : GİRİŞ --&gt; REQUEST_LINK_DVP</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>SV sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Üye Kurum Kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInvsAccNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Hesap Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="SendInvsSubAccNo"
+												type="cm:SubAccountCode">
+												<xs:annotation>
+												<xs:documentation>Kıymet Gönderen Yatırımcı Alt Hesap Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="MIC" type="cm:MICCode"/>
+												<xs:element name="ISIN" type="cm:ISIN"/>
+												<xs:element name="SecAddDef"
+												type="cm:SecurityAdditionalDefinitionCode"/>
+												<xs:element name="Amount" type="cm:AmountType"/>
+												<xs:element name="RcvInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Alıcı Üye Kodu: Kıymet Girişi Olacak Alıcı Kurumun Kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RcvInvsAccNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Hesap No: Kıymet Girişi Yapılacak Yatırımcının Hesap Numarası.</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RcvInvsSubAccNo"
+												type="cm:SubAccountCode">
+												<xs:annotation>
+												<xs:documentation>Alıcı Yatırımcı Alt Hesap No: </xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ClrdInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Takasa Tanımlayan Aracı Kurum Kodu </xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ClrdDVPMakeOrder">
+											<xs:annotation>
+												<xs:documentation>SV-TAKASA-TANIMLAMA-YAP
+
+FUNCTION : ONAY --&gt;MAKE_LINK_DVP</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>SV sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RelatedMsgId"
+												type="cm:MessageId">
+												<xs:annotation>
+												<xs:documentation>İlgili Mesaj Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ClrdInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Takasa Tanımlayan Aracı Kurum Kodu </xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ClrdAmount" type="cm:AmountType">
+												<xs:annotation>
+												<xs:documentation>Takasa Tanımlanacak Adet</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ClrdDVPCancelOrder">
+											<xs:annotation>
+												<xs:documentation>SARTLI-VIRMAN-TAKAS-TANIMLILIK-İPTAL
+
+FUNCTION : İPTAL --&gt; CANCEL_LINK_DVP</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>SV sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ClrdInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Takasa Tanımlayan Aracı Kurum Kodu </xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="ChainDVP">
+								<xs:annotation>
+									<xs:documentation>ŞARTLI-VİRMAN- ZİNCİR-OLUŞTURMA ve İPTAL</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="CancelChainDVPOrder" maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>FUNCTION : İPTAL --&gt; CANCEL_CHAIN</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ChainNo" type="cm:MessageId">
+												<xs:annotation>
+												<xs:documentation>Zincir Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="MakeChainDVP">
+											<xs:annotation>
+												<xs:documentation>
+FUNCTION : GİRİŞ --&gt; MAKE_CHAIN
+
+FUNCTION : UPDATE --&gt; UPDATE_CHAIN</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ChainMakeInstCode"
+												type="cm:MemberCode">
+												<xs:annotation>
+												<xs:documentation>Zincir Kuran Üye Kodu</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ChainMakeInvsAccNo"
+												type="cm:AccountNumber">
+												<xs:annotation>
+												<xs:documentation>Zincir Kuran Yatırımcı Hesap No</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ChainMakeInvsSubAccNo"
+												type="cm:SubAccountCode">
+												<xs:annotation>
+												<xs:documentation>Zincir Kuran Yatırımcı Alt Hesap No</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ChainNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Zincir Referans Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="MIC" type="cm:MICCode"/>
+												<xs:element name="ISIN" type="cm:ISIN"/>
+												<xs:element name="SecAddDef"
+												type="cm:SecurityAdditionalDefinitionCode"/>
+												<xs:element name="ChainDebitAmount"
+												type="cm:AmountType">
+												<xs:annotation>
+												<xs:documentation>Zincir Borç Adedi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="MakeChainDVPOrder"
+												maxOccurs="unbounded">
+												<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>Sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="AddOrCancel" type="cm:YesNo">
+												<xs:annotation>
+												<xs:documentation>Sözleşme Numarasının ilave yada çıkarma olduğunun bilgisi
+Y = Add, N = Cancel</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												</xs:sequence>
+												</xs:complexType>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="CancelDVPContract">
+								<xs:annotation>
+									<xs:documentation>SV Sözleşme İptali</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:choice>
+										<xs:element name="CancelDVPContractEntry"
+											maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>FUNCTION : GİRİŞ --&gt; NEW_CANCEL_REQUEST</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="DVPContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>Sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="Explanation"
+												type="cm:DescriptionType"/>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+										<xs:element name="ProcessCancelDVPContract"
+											maxOccurs="unbounded">
+											<xs:annotation>
+												<xs:documentation>FUNCTION : ONAY --&gt; APPROVE_CANCEL_REQUEST
+
+FUNCTION : İPTAL --&gt; REFUSE_CANCEL_REQUEST</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:sequence>
+												<xs:element name="Purpose"
+												type="cm:CancelApprovePurposeType">
+												<xs:annotation>
+												<xs:documentation>C- İptal, A- Onay</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ProcessCancelDVPContractOrder"
+												maxOccurs="unbounded">
+												<xs:complexType>
+												<xs:sequence>
+												<xs:element name="OrderSeqNo" type="cm:CRINumber">
+												<xs:annotation>
+												<xs:documentation>Emir Sıra Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="ValueDate" type="cm:DateType">
+												<xs:annotation>
+												<xs:documentation>Valör Tarihi</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="RelatedContractNo"
+												type="cm:DVPContractNumber">
+												<xs:annotation>
+												<xs:documentation>İlgili sözleşme Numarası</xs:documentation>
+												</xs:annotation>
+												</xs:element>
+												<xs:element name="Explanation"
+												type="cm:DescriptionType" minOccurs="0"/>
+												</xs:sequence>
+												</xs:complexType>
+												</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:choice>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

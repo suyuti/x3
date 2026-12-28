@@ -1,0 +1,175 @@
+<ebml language="tr" pid="CsvStatusApprove.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">CSV Fonksiyon Durum Onay</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblCsvFonkStatus">
+                    <style>
+                        <p name="bounds">159,124,664,366</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="minimumRowCount">30</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="SELECTED" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Se&#xe7;im" type="CHECKBOX_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CSV_MSG_FUNC_STATUS_OID" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="CSV_MSG_FUNC_STATUS_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CSV_MSG_FUNCTION_OID" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="CSV_MSG_FUNCTION_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CSV_MSG_FUNCTION_TITLE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="CSV Mesaj Fonk." type="TEXT_ADAPTER" visible="true" width="300">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CSV_TEMPLATES_OID" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="CSV_TEMPLATES_OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MAX_ROWS_PARAM" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Max Satır" type="TEXT_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ACTIVE_PASSIVE" importable="false" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Aktif / Pasif" type="TEXT_ADAPTER" visible="true" width="120">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.mkkToolBar">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblSurname">
+                    <style>
+                        <p name="bounds">230,135,170,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMbrDesc">
+                    <style>
+                        <p name="bounds">300,80,465,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ADD" type="action">
+                <var id="PROCESS_TYPE">ADD_DEL_OPERATION</var>
+                <var id="PROCESS_STATU">ADD</var>
+                <rC s="MKK_MANAGEMENT_CSV_STATUS_APPROVE" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblCsvFonkStatus" m="getName" n="CSV_LIST"/>
+                        <var id="PROCESS_STATU" n="PROCESS_STATU"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>CSV_LOAD</ref>
+            </lC>
+            <lC ref="CANCELL" type="action">
+                <var id="PROCESS_TYPE">ADD_DEL_OPERATION</var>
+                <var id="PROCESS_STATU">CANCEL</var>
+                <rC s="MKK_MANAGEMENT_CSV_STATUS_APPROVE" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <p id="Page.tblCsvFonkStatus" m="getName" n="CSV_LIST"/>
+                        <var id="PROCESS_STATU" n="PROCESS_STATU"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>CSV_LOAD</ref>
+            </lC>
+            <lC ref="CSV_LOAD" type="action">
+                <var id="PROCESS_TYPE">LOAD</var>
+                <rC s="MKK_MANAGEMENT_CSV_STATUS_APPROVE" status="0">
+                    <inputs>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblCsvFonkStatus" m="getName" n="CSV_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.mkkToolBar.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.mkkToolBar.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.mkkToolBar.Page.btnEkle" m="setText">Onayla</p>
+                <p id="Page.mkkToolBar.Page.btnIptal" m="setEnabled">true</p>
+                <p id="Page.mkkToolBar.Page.btnSil" m="setEnabled">false</p>
+                <ref>CSV_LOAD</ref>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>Page_pageLoad</ref>
+                <p id="Page.lblSurname" m="setText"/>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.mkkToolBar.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.mkkToolBar.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>ADD</ref>
+            </lC>
+            <lC id="Page.mkkToolBar.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>CANCELL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="PROCESS_STATU"/>
+        <var id="PROCESS_TYPE"/>
+        <var id="SELECTION"/>
+    </data>
+    <ruleset>
+        <rule id="MemberIsMKK" op="EQ" source="var:$organization" target="const:MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

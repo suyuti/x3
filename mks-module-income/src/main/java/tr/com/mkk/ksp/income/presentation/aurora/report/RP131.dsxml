@@ -1,0 +1,47 @@
+<report v="1.00" 
+	columns="7"
+	type="sql" 
+	column1="MUHASEBE_TARIHI"
+	column2="UYE_KODU"
+    column3="UYE_ALO_MKK_KODU"
+    column4="T_EKSI_BIR_BAKIYE"
+    column5="T_EKSI_IKI_BAKIYE"
+    column6="FARK" 
+    column7="FIS_KODU" 
+    csvSupport="true">
+<sql dataSource="RaporDS">    
+<query>
+	SELECT /* RP131 Üye Baznıda Muhasebe Raporu */ 
+  		TO_CHAR(SAO.ACCOUNTING_DATE,'DD/MM/YYYY') MUHASEBE_TARIHI,
+		MBRS.MBR_ID UYE_KODU,
+		SAO.MBR_ALOMKK UYE_ALO_MKK_KODU,
+		SAO.CURR_BALANCE T_EKSI_BIR_BAKIYE,
+  		SAO.PREV_BALANCE T_EKSI_IKI_BAKIYE,
+  		SAO.BALANCE_DIFF FARK,
+  		SAO.FIS_TIPI FIS_KODU
+	FROM 
+		SEC_ACCOUNTING_OPS SAO,
+		MEMBERS MBRS
+	WHERE 
+      		SAO.RECORD_STATUS='A'
+  		AND MBRS.RECORD_STATUS='A' 
+  		AND SAO.MBR_ID_OID=MBRS.OBJID
+  		AND TO_CHAR(SAO.ACCOUNTING_DATE,'YYYYMMDD') = NVL(?,'00010101')
+  		AND MBRS.MBR_ID BETWEEN NVL(?,'0') AND NVL(?,'ZZZZZZZZ')
+	ORDER BY
+  		SAO.ACCOUNTING_DATE,
+		MBRS.MBR_ID,
+		SAO.MBR_ALOMKK
+</query>
+	<parameters>
+        <param prefix="" suffix=""  type="string">ACCOUNTING_DATE</param>
+        <param prefix="" suffix="" type="string">MBR_ID_1</param>
+        <param prefix="" suffix="" type="string">MBR_ID_2</param>
+	</parameters>
+</sql>
+	<report-parameters>
+	        <param>ACCOUNTING_DATE</param>
+    	    <param>MBR_ID_1</param>
+        	<param>MBR_ID_2</param>
+ 	</report-parameters>
+</report>

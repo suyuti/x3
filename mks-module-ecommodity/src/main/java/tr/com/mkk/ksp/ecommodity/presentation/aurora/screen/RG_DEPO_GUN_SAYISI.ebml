@@ -1,0 +1,95 @@
+<ebml v="@VERSION@" pid="RG_DEPO_GUN_SAYISI.ebml" size="840x620" type="2" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">840,620</p>
+                    <p name="title">Depo G&#xfc;n Sayısı Detayı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">3,4,825,605</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel.pnlDepo">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">15,26,800,550</p>
+                            <p name="title">Depo G&#xfc;n Sayısı Detayı</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlDepo.lblAraciKurumAd">
+                            <style>
+                                <p name="bounds">220,19,330,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlGenel.pnlDepo.CopyOftblEntries">
+                            <style>
+                                <p name="bounds">214,29,321,500</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="focusable">true</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="sendColumnWise">true</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column background="255,255,255" id="ISIN" width="113" editable="false" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                            </style>
+                                        </column>
+                                        <column background="255,255,255" id="AMOUNT" width="85" editable="false" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="CURRENCY_ADAPTER" title="Miktar">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="buttonVisible">false</p>
+                                                <p name="decimalSeparator">.</p>
+                                            </style>
+                                        </column>
+                                        <column background="255,255,255" id="GUN" width="79" editable="false" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="G&#xfc;n Sayısı">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblLDUyeAd">
+                        <style>
+                            <p name="bounds">249,19,330,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblLDSubeAd">
+                        <style>
+                            <p name="bounds">249,54,330,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.lblRefNo">
+                        <style>
+                            <p name="bounds">356,18,110,20</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="LOAD"/>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>LOAD</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_CUSTODY_TYPE"/>
+    </data>
+    <ruleset>
+        <rule source="var:VAR_CUSTODY_TYPE" target="const:A" op="EQ" id="CUSTODY_TYPE_IS_MISLEN"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

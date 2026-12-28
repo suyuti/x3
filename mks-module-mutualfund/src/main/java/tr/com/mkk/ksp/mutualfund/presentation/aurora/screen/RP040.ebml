@@ -1,0 +1,686 @@
+<ebml language="tr" pid="RP040.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">RP040 FON ALIŞ SATIŞ RAPORU</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.sP">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,675,1000,40</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.sP.rgButtons">
+                        <style>
+                            <p name="bounds">0,0,1000,40</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="regionName">RG_MKK_REPORTBUTTONS</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabbedPane" id="Page.tP">
+                    <style>
+                        <p name="bounds">5,10,1000,620</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabPage" id="Page.tP.tabKriter">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">3,24,994,593</p>
+                            <p name="tabTitle">Rapor Kriterleri</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.tP.tabKriter.pnlGenel">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">80,80,834,430</p>
+                            </style>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblFonKodu">
+                                <style>
+                                    <p name="bounds">60,105,101,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Fon Kodu</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblTarih">
+                                <style>
+                                    <p name="bounds">60,135,134,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Tarih</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblMIC">
+                                <style>
+                                    <p name="bounds">60,165,101,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">MIC</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblISIN">
+                                <style>
+                                    <p name="bounds">60,195,100,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">ISIN</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblAlisSatis">
+                                <style>
+                                    <p name="bounds">60,225,100,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Alış / Satış</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblEkTanim">
+                                <style>
+                                    <p name="bounds">60,255,115,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Ek Tanım</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblMkkSicilNo">
+                                <style>
+                                    <p name="bounds">60,315,152,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">MKK Sicil No</p>
+                                    <p name="visible">false</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblAlanHesapNo">
+                                <style>
+                                    <p name="bounds">60,285,101,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Hesap No</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.tP.tabKriter.pnlGenel.dtTarih">
+                                <style>
+                                    <p name="bounds">170,135,100,25</p>
+                                    <p name="comment">Başlangı&#xe7; tarihi girilmelidir.</p>
+                                    <p name="mustEnter">true</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppMic">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">170,165,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_MIC</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppMic~Page.tP.tabKriter.pnlGenel.ppMic.Page.MIC_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppMic.Page.DefaultTable.MIC_KODU~Page.tP.tabKriter.pnlGenel.ppMic$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppIsin">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">170,195,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_ISIN</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppIsin~Page.tP.tabKriter.pnlGenel.ppIsin.Page.ISIN_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppIsin.Page.DefaultTable.ISIN_KODU~Page.tP.tabKriter.pnlGenel.ppIsin$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.tP.tabKriter.pnlGenel.cmbAlisSatis">
+                                <style>
+                                    <p name="background">255,255,255</p>
+                                    <p name="bounds">170,225,150,25</p>
+                                    <p name="directNavigation">false</p>
+                                    <p name="focusable">true</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="reverseNavigation">false</p>
+                                    <p name="searchKeyDelay">700</p>
+                                    <p name="useCommonSeparator">false</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppEkTanim">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">170,255,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_EK_TANIM_SORGULA</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppEkTanim~Page.tP.tabKriter.pnlGenel.ppEkTanim.Page.txtektanimkodu$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppEkTanim.Page.DefaultTable.EK_TANIM_KODU~Page.tP.tabKriter.pnlGenel.ppEkTanim$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">160,315,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">Numeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_MKK_SICIL_NO</p>
+                                    <p name="visible">false</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppMkkSicilNo~Page.tP.tabKriter.pnlGenel.ppMkkSicilNo.Page.MKK_SICIL_NO$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppMkkSicilNo.Page.DefaultTable.REGISTRY_NO~Page.tP.tabKriter.pnlGenel.ppMkkSicilNo$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppHesapNo">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">170,285,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_TransferYatirimciHesapNo</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppHesapNo~Page.tP.tabKriter.pnlGenel.ppHesapNo.Page.HESAP_NO$Page.tP.tabKriter.pnlGenel.ppUye~Page.tP.tabKriter.pnlGenel.ppHesapNo.Page.PP_MKK_UYE_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppHesapNo.Page.DefaultTable.HESAP_NO~Page.tP.tabKriter.pnlGenel.ppHesapNo$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.tP.tabKriter.pnlGenel.dtTarih_2">
+                                <style>
+                                    <p name="bounds">330,135,100,25</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppMic_2">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">330,165,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_MIC</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppMic_2~Page.tP.tabKriter.pnlGenel.ppMic_2.Page.MIC_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppMic_2.Page.DefaultTable.MIC_KODU~Page.tP.tabKriter.pnlGenel.ppMic_2$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppIsin_2">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">330,195,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_ISIN</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppIsin_2~Page.tP.tabKriter.pnlGenel.ppIsin_2.Page.ISIN_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppIsin_2.Page.DefaultTable.ISIN_KODU~Page.tP.tabKriter.pnlGenel.ppIsin_2$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppEkTanim_2">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">330,255,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_EK_TANIM_SORGULA</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppEkTanim_2~Page.tP.tabKriter.pnlGenel.ppEkTanim_2.Page.txtektanimkodu$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppEkTanim_2.Page.DefaultTable.EK_TANIM_KODU~Page.tP.tabKriter.pnlGenel.ppEkTanim_2$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">320,315,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">Numeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_MKK_SICIL_NO</p>
+                                    <p name="visible">false</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2~Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2.Page.MKK_SICIL_NO$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2.Page.DefaultTable.REGISTRY_NO~Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppHesapNo_2">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">330,285,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_TransferYatirimciHesapNo</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppHesapNo_2~Page.tP.tabKriter.pnlGenel.ppHesapNo_2.Page.HESAP_NO$Page.tP.tabKriter.pnlGenel.ppUye~Page.tP.tabKriter.pnlGenel.ppHesapNo_2.Page.PP_MKK_UYE_KODU$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppHesapNo_2.Page.DefaultTable.HESAP_NO~Page.tP.tabKriter.pnlGenel.ppHesapNo_2$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tP.tabKriter.pnlGenel.txtFonKodu">
+                                <style>
+                                    <p name="bounds">170,105,150,25</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="useTrimmed">false</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tP.tabKriter.pnlGenel.txtFonKodu_2">
+                                <style>
+                                    <p name="bounds">330,105,150,25</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="useTrimmed">false</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblUye">
+                                <style>
+                                    <p name="bounds">59,74,89,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">&#xdc;ye</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.tP.tabKriter.pnlGenel.ppUye">
+                                <style>
+                                    <p name="bigger">true</p>
+                                    <p name="bounds">171,75,150,25</p>
+                                    <p name="buttonVisible">true</p>
+                                    <p name="closable">true</p>
+                                    <p name="contentType">AlphaNumeric</p>
+                                    <p name="dontBindWithButton">false</p>
+                                    <p name="letterCase">UpperCase</p>
+                                    <p name="minCharCount">0</p>
+                                    <p name="popup">PP_UYELER</p>
+                                    <p name="inputs">Page.tP.tabKriter.pnlGenel.ppUye~Page.tP.tabKriter.pnlGenel.ppUye.Page.txtMemberId$</p>
+                                    <p name="outputs">Page.tP.tabKriter.pnlGenel.ppUye.Page.DefaultTable.MEMBER_ID~Page.tP.tabKriter.pnlGenel.ppUye$Page.tP.tabKriter.pnlGenel.ppUye.Page.DefaultTable.MEMBER_TITLE~Page.tP.tabKriter.pnlGenel.txtUyeAciklama$</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tP.tabKriter.pnlGenel.txtUyeAciklama">
+                                <style>
+                                    <p name="background">224,224,224</p>
+                                    <p name="bounds">323,76,300,25</p>
+                                    <p name="editable">false</p>
+                                    <p name="letterCase">UpperCase</p>
+                                    <p name="readOnly">true</p>
+                                    <p name="useTrimmed">false</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.tP.tabKriter.pnlGenel.lblMbrProcDate">
+                                <style>
+                                    <p name="bounds">60,316,110,25</p>
+                                    <p name="font">Dialog,12,0,0,0</p>
+                                    <p name="text">Kurum İşlem Tarihi</p>
+                                </style>
+                            </bean>
+                            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSDateField" id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate">
+                                <style>
+                                    <p name="bounds">170,316,100,25</p>
+                                </style>
+                            </bean>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.tP.tabKriter.JFBStringUtility33335">
+                            <style>
+                                <p name="bounds">755,20,56,57</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSDateUtility" id="Page.tP.tabKriter.JCSDateUtility35318">
+                            <style>
+                                <p name="bounds">792,122,30,30</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.tP.tabKriter.tfControlErrMsg">
+                            <style>
+                                <p name="bounds">275,41,195,25</p>
+                                <p name="useTrimmed">false</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTabPage" id="Page.tP.tabRapor">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">3,24,994,593</p>
+                            <p name="tabTitle">Rapor</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSJasperReport" id="Page.tP.tabRapor.JCSJasperReport44813">
+                            <style>
+                                <p name="bounds">10,10,975,575</p>
+                                <p name="defaultZoomRatio">115%</p>
+                                <p name="enableCSVFileFilter">true</p>
+                                <p name="enableHTMLFileFilter">true</p>
+                                <p name="enablePDFFileFilter">true</p>
+                                <p name="enableRTFFileFilter">true</p>
+                                <p name="enableXLSMSFileFilter">true</p>
+                                <p name="enableXLSSSFileFilter">true</p>
+                                <p name="focusable">true</p>
+                                <p name="printButtonEnabled">true</p>
+                                <p name="reportName">RP040</p>
+                                <p name="saveButtonEnabled">true</p>
+                                <p name="toolbarVisible">true</p>
+                            </style>
+                        </bean>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtMessage">
+                    <style>
+                        <p name="bounds">530,5,110,20</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgZip">
+                    <style>
+                        <p name="bounds">5,635,1000,35</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_ZIP_PANEL</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="GET_ZIP_FILES" type="action">
+                <ref>TARIH_KONTROL</ref>
+                <ref rule="!TARIH_GECERLI">MESSAGE_DATE_LIMIT</ref>
+                <rC rule="TARIH_GECERLI" s="RPT_MKK_CREATE_REPORT" status="0">
+                    <inputs>
+                        <p id="Page.tP.tabKriter.pnlGenel.txtFonKodu" m="getText" n="FonKoduStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.txtFonKodu_2" m="getText" n="FonKoduEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtTarih" m="getText" n="TarihStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtTarih_2" m="getText" n="TarihEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppMic" m="getText" n="MICStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppMic_2" m="getText" n="MICEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppIsin" m="getText" n="ISINStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppIsin_2" m="getText" n="ISINEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppEkTanim" m="getText" n="EkTanimStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppEkTanim_2" m="getText" n="EkTanimEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.cmbAlisSatis" m="getSelectedText" n="AlisSatis"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppHesapNo" m="getText" n="HesapNoStart"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppHesapNo_2" m="getText" n="HesapNoEnd"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.ppUye" m="getText" n="UyeKodu"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate" m="getText" n="MBR_PROC_DATE"/>
+                        <var id="VAR_FROM_ZIP" n="FROM"/>
+                        <var id="VAR_REP_CLASS" n="REPORT_NAME"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.txtUyeAciklama" m="getText" n="UYE_TITLE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="MESSAGE" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.txtMessage" m="setText" rule="TARIH_GECERLI">
+                    <rule id="MESSAGE"/>
+                </p>
+            </lC>
+            <lC ref="MESSAGE" rule="MESSAGE" type="action"/>
+            <lC ref="MESSAGE_DATE_LIMIT" rule="MSG_DATE_LIMIT" type="action"/>
+            <lC ref="Page.sP.rgButtons.Page.btnSorgula_actionPerformed" type="action">
+                <ref>TARIH_KONTROL</ref>
+                <ref rule="!TARIH_GECERLI">MESSAGE_DATE_LIMIT</ref>
+                <p id="Page.tP.tabRapor.JCSJasperReport44813" m="showReport" rule="TARIH_GECERLI">
+                    <function>RaporParametreleri</function>
+                    <function>DataParametreleri</function>
+                </p>
+                <p id="Page.tP" m="setEnabledTabs" rule="TARIH_GECERLI">1</p>
+                <p id="Page.tP" m="setSelectedTab" rule="TARIH_GECERLI">1</p>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.sP.rgButtons.Page.btnSorgula" m="setVisible">true</p>
+                <p id="Page.sP.rgButtons.Page.btnYazdir" m="setEnabled">true</p>
+                <p id="Page.tP" m="setDisabledTabs">1</p>
+                <p id="Page.sP.rgButtons.Page.btnKaydet" m="setEnabled">true</p>
+                <p id="Page.sP.rgButtons.Page.cmbFormat" m="setSelectedText">CSV</p>
+                <p id="Page.sP.rgButtons.Page.fpFile" m="setSelected">C:\RP040.CSV</p>
+                <p id="Page.tP.tabKriter.pnlGenel.ppUye" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.tP.tabKriter.pnlGenel.txtUyeAciklama" m="setText">
+                    <var id="$organizationTitle"/>
+                </p>
+                <p id="Page.tP.tabKriter.pnlGenel.dtTarih_2" m="setText">
+                    <var id="$today"/>
+                </p>
+                <p id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate" m="setText">
+                    <var id="$today"/>
+                </p>
+                <rC s="MKK_COMMON_GET_REPORT_DEFINITION" status="0">
+                    <inputs>
+                        <var id="VAR_REP_CLASS" n="REPORT_NAME"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_REPORT_MESSAGE" n="REPORT_MESSAGE"/>
+                        <var id="VAR_REPORT_MAX_SCREEN_ROWS" n="REPORT_MAX_SCREEN_ROWS"/>
+                        <var id="VAR_REPORT_CODE" n="REPORT_CODE"/>
+                        <var id="VAR_REPORT_TITLE" n="REPORT_TITLE"/>
+                    </outputs>
+                </rC>
+                <rC s="MKK_COMMON_ASK_PRIVILEGE_FOR_MBR_USER_TYPE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="VAR_REP_CLASS" n="REPORT_NAME"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_HAS_PRIVILEGE" n="HAS_PRIVILEGE"/>
+                    </outputs>
+                </rC>
+                <p id="Page.tP.tabKriter.pnlGenel.ppUye" m="setReadOnly" rule="!HAS_PRIVILEGE">true</p>
+                <p id="Page.tP.tabKriter.pnlGenel.ppUye" m="setText" rule="HAS_PRIVILEGE"/>
+                <p id="Page.tP.tabKriter.pnlGenel.txtUyeAciklama" m="setText" rule="HAS_PRIVILEGE"/>
+                <rC s="MKK_RP040_DATE_CONTROL" status="0">
+                    <inputs>
+                        <var id="$today" n="DATE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtTarih" m="getText" n="SCREEN_REPORT_START_DATE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="TARIH_KONTROL" type="action">
+                <rC s="MKK_RP040_DATE_CONTROL" status="0">
+                    <inputs>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtTarih" m="getText" n="DATE"/>
+                        <p id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate" m="getText" n="PROCESS_DATE"/>
+                    </inputs>
+                    <outputs>
+                        <var id="ACCESS_OK" n="ACCESS_OK"/>
+                        <var id="VAR_REPORT_START_DATE" n="REPORT_START_DATE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="ZipReportLink" type="action">
+                <page newFrame="0" popup="0">
+                    <value>ReportZip.ebml</value>
+                    <p name="REPORT_CLASS">
+                        <var id="VAR_REP_CLASS"/>
+                    </p>
+                </page>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.sP.rgButtons.Page.btnSorgula" n="actionPerformed" type="event">
+                <ref>Page.sP.rgButtons.Page.btnSorgula_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgZip.Page.pnlZip.btncreateZipReport" n="actionPerformed" type="event">
+                <ref>GET_ZIP_FILES</ref>
+            </lC>
+            <lC id="Page.rgZip.Page.pnlZip.btnZipScreen" n="actionPerformed" type="event">
+                <ref>ZipReportLink</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACCESS_OK"/>
+        <var id="BAGLANAN_KURUM">MKK</var>
+        <var id="ISIN_DOSYA">temp</var>
+        <var id="MESSAGE"/>
+        <var id="SQL"/>
+        <var id="VAR_FROM"/>
+        <var id="VAR_FROM_SCREEN">0</var>
+        <var id="VAR_FROM_ZIP">1</var>
+        <var id="VAR_HAS_PRIVILEGE"/>
+        <var id="VAR_REP_CLASS">RP040</var>
+        <var id="VAR_REPORT_CODE"/>
+        <var id="VAR_REPORT_ERROR_MESSAGE"/>
+        <var id="VAR_REPORT_MAX_SCREEN_ROWS"/>
+        <var id="VAR_REPORT_MESSAGE"/>
+        <var id="VAR_REPORT_START_DATE"/>
+        <var id="VAR_REPORT_TITLE"/>
+        <var id="ACCESS_OK_ISLEM_TARIH"/>
+        <d id="Page.tP.tabKriter.pnlGenel.cmbAlisSatis">
+            <data n="B">ALIŞ</data>
+            <data n="S">SATIŞ</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="Kaydedildi" messageType="INFO" title="Bilgi Mesajı" type="OK">Raporunuz Başarıyla Kaydedildi</message>
+        <message id="MESSAGE" messageType="WARNING" title="" type="OK">
+            <var id="MESSAGE"/>
+        </message>
+        <message id="MSG_DATE_LIMIT" messageType="WARNING" title="Tarih Hatası" type="OK">Bir &#xf6;nceki hafta başına kadar rapor alınabilir.</message>
+        <rule id="Dosya_Secili" op="NE" source="comp:Page.sP.rgButtons.Page.fpFile" sourceMethod="getSelected" target="const:"/>
+        <rule id="HAS_PRIVILEGE" op="EQ" source="var:VAR_HAS_PRIVILEGE" target="const:1"/>
+        <rule id="TARIH_GECERLI" op="EQ" source="var:ACCESS_OK" target="const:1"/>
+    </ruleset>
+    <methodset>
+        <function id="DataParametreleri">
+            <fp name="FonKoduStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.txtFonKodu" m="getText"/>
+            </fp>
+            <fp name="FonKoduEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.txtFonKodu_2" m="getText"/>
+            </fp>
+            <fp name="TarihStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtTarih" m="getText"/>
+            </fp>
+            <fp name="TarihEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtTarih_2" m="getText"/>
+            </fp>
+            <fp name="MICStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMic" m="getText"/>
+            </fp>
+            <fp name="MICEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMic_2" m="getText"/>
+            </fp>
+            <fp name="ISINStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppIsin" m="getText"/>
+            </fp>
+            <fp name="ISINEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppIsin_2" m="getText"/>
+            </fp>
+            <fp name="EkTanimStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppEkTanim" m="getText"/>
+            </fp>
+            <fp name="EkTanimEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppEkTanim_2" m="getText"/>
+            </fp>
+            <fp name="AlisSatis">
+                <comp id="Page.tP.tabKriter.pnlGenel.cmbAlisSatis" m="getSelectedValue"/>
+            </fp>
+            <fp name="MKKSicilNoStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo" m="getText"/>
+            </fp>
+            <fp name="MKKSicilNoEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2" m="getText"/>
+            </fp>
+            <fp name="HesapNoStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppHesapNo" m="getText"/>
+            </fp>
+            <fp name="HesapNoEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppHesapNo_2" m="getText"/>
+            </fp>
+            <fp name="UyeKodu">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppUye" m="getText"/>
+            </fp>
+            <fp name="MBR_PROC_DATE">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate" m="getText"/>
+            </fp>
+            <fp name="REPORT_MAX_SCREEN_ROWS">
+                <var id="VAR_REPORT_MAX_SCREEN_ROWS"/>
+            </fp>
+            <fp name="REPORT_MEMBER">
+                <var id="$organization"/>
+            </fp>
+            <fp name="REPORT_USER">
+                <var id="$username"/>
+            </fp>
+            <fp name="REPORT_MESSAGE">
+                <var id="VAR_REPORT_MESSAGE"/>
+            </fp>
+            <fp name="UYE_TITLE">
+                <comp id="Page.tP.tabKriter.pnlGenel.txtUyeAciklama" m="getText"/>
+            </fp>
+            <fp name="REPORT_CODE">
+                <var id="VAR_REPORT_CODE"/>
+            </fp>
+            <fp name="REPORT_TITLE">
+                <var id="VAR_REPORT_TITLE"/>
+            </fp>
+        </function>
+        <function id="RaporParametreleri">
+            <fp name="FonKoduStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.txtFonKodu" m="getText"/>
+            </fp>
+            <fp name="FonKoduEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.txtFonKodu_2" m="getText"/>
+            </fp>
+            <fp name="TarihStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtTarih" m="getText"/>
+            </fp>
+            <fp name="TarihEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtTarih_2" m="getText"/>
+            </fp>
+            <fp name="MICStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMic" m="getText"/>
+            </fp>
+            <fp name="MICEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMic_2" m="getText"/>
+            </fp>
+            <fp name="ISINStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppIsin" m="getText"/>
+            </fp>
+            <fp name="ISINEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppIsin_2" m="getText"/>
+            </fp>
+            <fp name="EkTanimStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppEkTanim" m="getText"/>
+            </fp>
+            <fp name="EkTanimEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppEkTanim_2" m="getText"/>
+            </fp>
+            <fp name="AlisSatis">
+                <comp id="Page.tP.tabKriter.pnlGenel.cmbAlisSatis" m="getSelectedText"/>
+            </fp>
+            <fp name="MKKSicilNoStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo" m="getText"/>
+            </fp>
+            <fp name="MKKSicilNoEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppMkkSicilNo_2" m="getText"/>
+            </fp>
+            <fp name="HesapNoStart">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppHesapNo" m="getText"/>
+            </fp>
+            <fp name="HesapNoEnd">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppHesapNo_2" m="getText"/>
+            </fp>
+            <fp name="UyeKodu">
+                <comp id="Page.tP.tabKriter.pnlGenel.ppUye" m="getText"/>
+            </fp>
+            <fp name="MBR_PROC_DATE">
+                <comp id="Page.tP.tabKriter.pnlGenel.dtMbrProcDate" m="getText"/>
+            </fp>
+            <fp name="FROM">
+                <var id="VAR_FROM_SCREEN"/>
+            </fp>
+            <fp name="REPORT_NAME">
+                <var id="VAR_REP_CLASS"/>
+            </fp>
+        </function>
+    </methodset>
+    <fork/>
+    <script/>
+</ebml>

@@ -1,0 +1,123 @@
+<ebml v="@VERSION@" pid="PP_RETENTION_REFERANS.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="iconStyle">1</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="popup">false</p>
+                    <p name="title">Referans Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">220,71,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,110,390,365</p>
+                        <p name="editable">false</p>
+                        <p name="titleLineCount">1</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="RETREFNUM" width="168" editable="false" visible="true" order="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Hapis Referans Numarası">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="RETDESC" width="179" editable="false" visible="true" order="1" foreground="0,0,0" type="TEXT_ADAPTER" title="Hapis Açıklaması">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblRefRefNum">
+                    <style>
+                        <p name="bounds">10,20,114,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hapis Referans No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRetRefNum">
+                    <style>
+                        <p name="bounds">130,20,160,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblRetDesc">
+                    <style>
+                        <p name="bounds">10,50,106,25</p>
+                        <p name="enabled">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hapis Açıklaması</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRetDesc">
+                    <style>
+                        <p name="bounds">130,50,259,25</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnclean">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">55,71,110,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.MEMID">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">310,20,64,25</p>
+                        <p name="editable">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtOpStat">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">10,80,61,25</p>
+                        <p name="editable">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtOpStat2">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">165,85,50,20</p>
+                        <p name="editable">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnclean_actionPerformed">
+                <p m="setText" id="Page.txtRetRefNum"/>
+                <p m="setText" id="Page.txtRetDesc"/>
+                <p m="clear" id="Page.DefaultTable"/>
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnclean">
+                <ref>Page.btnclean_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/cash/message/cash/v0_005"
+  xmlns="http://ksp.mkk.com.tr/cash/message/cash/v0_005"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:cm="http://ksp.mkk.com.tr/common/message/v0_005" elementFormDefault="qualified"
+  attributeFormDefault="unqualified">
+  <xs:import namespace="http://ksp.mkk.com.tr/common/message/v0_005"
+    schemaLocation="Commons.xsd"/>
+  <xs:element name="CashTransaction">
+    <xs:annotation>
+      <xs:documentation>MB : MUHABİR BANKA İŞLEMLERİ</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RootMsg" type="cm:AbstractMessageType"/>
+        <xs:element name="CashTransactionBody">
+          <xs:annotation>
+            <xs:documentation>MB :MUHABİR BANKA İŞLEMLERİ</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:choice>
+              <xs:element name="DividendPaymentDeposit">
+                <xs:annotation>
+                  <xs:documentation>TEMETTÜ İÇİN YATIRILAN FUNCTION : GİRİŞ DEPOSIT_DIVIDEND_PAYMENT</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="CorrespondentBankCode" type="cm:EFTBankCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir Banka EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="CorrespondentBankBranchCode" type="cm:EFTBankBranchCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK hesabının şube EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="MKKAccountNo" type="cm:EFTAccountNumber">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK Hesap no</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ValueDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Valör Tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Currency" type="cm:CurrencyCode">
+                      <xs:annotation>
+                        <xs:documentation>Döviz Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Amount" type="cm:TLAmountType">
+                      <xs:annotation>
+                        <xs:documentation>Temettü dağıtımı yapılacak Tutar</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>TL hareketi için takasbank sisteminde kesilen fiş numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>TL hareketi için takasbank sisteminde kesilen fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="SenderBankCode" type="cm:EFTBankCode">
+                      <xs:annotation>
+                        <xs:documentation>EFT Gönderen Banka Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="SenderBankBranchCode" type="cm:EFTBankBranchCode">
+                      <xs:annotation>
+                        <xs:documentation>EFT Gönderen Banka Şube Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="EFTInquiryNo" type="cm:CRINumber" minOccurs="0">
+                      <xs:annotation>
+                        <xs:documentation>EFT Sorgu no</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="EFTExplanation" type="cm:EFTDescriptionType">
+                      <xs:annotation>
+                        <xs:documentation>Gelen EFT Açıklama</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="DividendPaymentConfirm">
+                <xs:annotation>
+                  <xs:documentation>TEMETTÜ ÖDEME ONAY FUNCTION : ONAY CONFIRM_DIVIDEND_PAYMENT</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MKKPaymentRefNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>MKK ödeme işlemi referans numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation> TL hareketi için Takasbank sisteminde kesilen Fiş Numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank Fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="HataKodu" type="cm:ErrorCode">
+                      <xs:annotation>
+                        <xs:documentation>Hata Kodu </xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="AllotmentRightMbr">
+                <xs:annotation>
+                  <xs:documentation>BEDELLİ KARŞILIKLARINI YATIRAN ÜYELERİ İLET FUNCTION : GİRİŞ NEW_ALLOTMENT_RIGHT_MEMBER</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="CorrespondentBankCode" type="cm:EFTBankCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir Banka EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="CorrespondentBankBranchCode" type="cm:EFTBankBranchCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK hesabının şube EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="MKKAccountNo" type="cm:EFTAccountNumber">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK Hesap no</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="InstCode" type="cm:MemberCode">
+                      <xs:annotation>
+                        <xs:documentation>Kurum Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ValueDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Valör Tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Currency" type="cm:CurrencyCode">
+                      <xs:annotation>
+                        <xs:documentation>Döviz Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Amount" type="cm:TLAmountType">
+                      <xs:annotation>
+                        <xs:documentation>Tutar</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank fiş numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank Fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ConfirmAllotmentRightEntry">
+                <xs:annotation>
+                  <xs:documentation>BEDELLİ KULLANIM ÖDEME ONAY CONFIRM_ALLOTMENT_RIGHT_ENTRY</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MKKPaymentRefNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>MKK ödeme referans numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank fiş  numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank fiş kesim tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="HataKodu" type="cm:ErrorCode">
+                      <xs:annotation>
+                        <xs:documentation>Hata Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ConfirmMemberUnusedCashEntry">
+                <xs:annotation>
+                  <xs:documentation>KULLANILMAYAN NAKİT ÇIKIŞ ONAY CONFIRM_MEMBER_UNUSED_CASH_ENTRY</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MKKPaymentRefNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>MKK ödeme referans numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank fiş  numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>TL hareketi için takasbank sisteminde kesilen fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="HataKodu" type="cm:ErrorCode">
+                      <xs:annotation>
+                        <xs:documentation>Hata Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="DVPCashEntry">
+                <xs:annotation>
+                  <xs:documentation>ŞARTLI VİRMAN GİRİŞ FUNCTION : GİRİŞ NEW_DVP_CASH_ENTRY</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ValueDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Valör Tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="DVPContractNo" type="cm:DVPContractNumber">
+                      <xs:annotation>
+                        <xs:documentation>Şartlı Virman Sözleşme No</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="RcvInstCode" type="cm:MemberCode">
+                      <xs:annotation>
+                        <xs:documentation>Kıymet Alan Kurum Kodu : Şartlı virman sözlşemesinde alacaklı olan üye</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="CurrencyCode" type="cm:CurrencyCode">
+                      <xs:annotation>
+                        <xs:documentation>Para Birimi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Amount" type="cm:TLAmountType">
+                      <xs:annotation>
+                        <xs:documentation>Tutar</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TransferDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Trasnfer tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TransferTime" type="cm:DateTimeType">
+                      <xs:annotation>
+                        <xs:documentation>Trasnfer saati</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="InstRefNo" type="cm:MessageReference">
+                      <xs:annotation>
+                        <xs:documentation>Üye referans numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="OperationType">
+                      <xs:annotation>
+                        <xs:documentation>İşlem Tipi: GİRİŞ</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ReasonCode">
+                      <xs:annotation>
+                        <xs:documentation>Neden Kodu: İşlem tipi Giriş için Şartlı Virman Borç Kapatma</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ConfirmRedemptionPayment">
+                <xs:annotation>
+                  <xs:documentation>İTFA / KUPON ÖDEME ONAY </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="MKKPaymentRefNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>MKK ödeme işlemi referans numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation> TL hareketi için Takasbank sisteminde kesilen Fiş Numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank Fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="HataKodu" type="cm:ErrorCode">
+                      <xs:annotation>
+                        <xs:documentation>Hata Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="RedemptionPaymentDeposit">
+                <xs:annotation>
+                  <xs:documentation>İTFA VE KUPON BEDELLERİNİ İLET</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="CorrespondentBankCode" type="cm:EFTBankCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir Banka EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="CorrespondentBankBranchCode" type="cm:EFTBankBranchCode">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK hesabının şube EFT Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="MKKAccountNo" type="cm:EFTAccountNumber">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir bankadaki MKK Hesap no</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ValueDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Valör Tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ISIN" type="cm:ISIN">
+                      <xs:annotation>
+                        <xs:documentation>İtfa veya Kupon ödeme işlemine konu olan kıymetin ISIN kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Currency" type="cm:CurrencyCode">
+                      <xs:annotation>
+                        <xs:documentation>Döviz Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Amount" type="cm:TLAmountType">
+                      <xs:annotation>
+                        <xs:documentation>TCMB tarafından ilgili hesaba yatırılan tutar</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank fiş numarası</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TakasbankFisTarihi" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Takasbank Fiş tarihi</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="EFTExplanation" type="cm:EFTDescriptionType">
+                      <xs:annotation>
+                        <xs:documentation>Gelen EFT Açıklama</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="InformCorrbankAccBalance">
+                <xs:annotation>
+                  <xs:documentation>MKK Muhabir Banka Bakiye Bilgilerini İlet FUNCTION: INFORM_CORRBANK_ACC_BALANCE</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence maxOccurs="unbounded">
+                    <xs:element name="MKKAccountNo" type="cm:EFTAccountNumber">
+                      <xs:annotation>
+                        <xs:documentation>Muhabir Bankadaki MKK Hesap No</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="TotalBalance" type="cm:TLAmountType">
+                      <xs:annotation>
+                        <xs:documentation>İlgili Hesaba Ait Toplam Bakiye</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="Currency" type="cm:CurrencyCode">
+                      <xs:annotation>
+                        <xs:documentation>Döviz Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="BalanceDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Mesajın Gönderildiği Andaki TVS Günü</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="BalanceTime" type="cm:DateTimeType">
+                      <xs:annotation>
+                        <xs:documentation>Mesajın Gönderildiği Andaki TVS Saati</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ConfirmNparRepaymentCashEntry">
+                <xs:annotation>
+                  <xs:documentation>TAM IADE NAKIT GIRIS ONAY: CONFIRM_NPAR_REPAYMENT_CASH_ENTRY</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="EFTInquiryNo" type="cm:CRINumber">
+                      <xs:annotation>
+                        <xs:documentation>EFT Sorgu No</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="ValueDate" type="cm:DateType">
+                      <xs:annotation>
+                        <xs:documentation>Tarih</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                    <xs:element name="HataKodu" type="cm:ErrorCode">
+                      <xs:annotation>
+                        <xs:documentation>Hata Kodu</xs:documentation>
+                      </xs:annotation>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:choice>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

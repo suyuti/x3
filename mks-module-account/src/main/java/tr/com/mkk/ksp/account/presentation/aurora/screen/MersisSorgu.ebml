@@ -1,0 +1,93 @@
+<ebml language="tr" pid="MersisSorgu.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Mersis Sorgu Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.JCSRegion57766">
+                    <style>
+                        <p name="bounds">5,30,1000,620</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MERSIS</p>
+                        <p name="title">Mersis Bilgileri Sorgulama Alanı</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="cleanPage" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="onLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnTemizle" m="setEnabled">false</p>
+                <ref>JCSRegion57766_generateCaptcha</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>onLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>cleanPage</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_ACC_REP"/>
+        <var id="VAR_EKLE_YETKI"/>
+        <var id="VAR_HSPACMFON_GECIS">FG</var>
+        <var id="VAR_GUNCELLE_YETKI"/>
+        <var id="VAR_HAYIR">N</var>
+        <var id="VAR_HSPACMNDN_NORMAL">N</var>
+        <var id="VAR_HSPISLMDRM_NORMAL">A</var>
+        <var id="VAR_HSPSNF_1">1</var>
+        <var id="VAR_HSPSNF_10">10</var>
+        <var id="VAR_HSPSNF_11">11</var>
+        <var id="VAR_HSPSNF_2">2</var>
+        <var id="VAR_HSPSNF_3">3</var>
+        <var id="VAR_HSPSNF_4">4</var>
+        <var id="VAR_HSPSNF_5">5</var>
+        <var id="VAR_HSPSNF_6">6</var>
+        <var id="VAR_HSPSNF_7">7</var>
+        <var id="VAR_HSPSNF_8">8</var>
+        <var id="VAR_HSPSNF_9">9</var>
+        <var id="VAR_HSPTIPI_HAMILINE">R</var>
+        <var id="VAR_HSPTIPI_NAMA">B</var>
+        <var id="VAR_HSPTUR_MUSTEREK">J</var>
+        <var id="VAR_HSPTUR_TEKIL">I</var>
+        <var id="VAR_HSPYSKDRM_KIMLIKSIZ">K</var>
+        <var id="VAR_HSPYSKDRM_NORMAL">N</var>
+        <var id="VAR_IHRACCI">IH</var>
+        <var id="VAR_MKK">MKK</var>
+        <var id="VAR_MSG_TYPE">TH</var>
+        <var id="VAR_PURPOSE_EKLE">NEW_ACCOUNT</var>
+        <var id="VAR_PURPOSE_GUNCELLE">UPDATE_ACCOUNT</var>
+        <var id="VAR_PURPOSE_SIL">DELETE_ACCOUNT</var>
+        <var id="VAR_SIL_YETKI"/>
+        <var id="VAR_YTRMFON">F</var>
+        <var id="VAR_YTRMORTK">O</var>
+        <var id="VAR_HSPACMNDN"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

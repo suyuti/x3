@@ -1,0 +1,956 @@
+<ebml language="tr" pid="PI10.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">PI10 Periyodik İşler Y&#xf6;netimi</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel">
+                    <style>
+                        <p name="bounds">5,25,1000,640</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTree" id="Page.pnlGenel.tree">
+                        <style>
+                            <p name="bounds">10,50,285,584</p>
+                            <p name="editable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,1,0,0</p>
+                            <p name="onlyLeafEditable">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel.pnlBatch">
+                        <style>
+                            <p name="bounds">310,5,679,294</p>
+                            <p name="title"> İş </p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblName">
+                            <style>
+                                <p name="bounds">10,20,41,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Tanım</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlGenel.pnlBatch.txtJobName">
+                            <style>
+                                <p name="bounds">135,20,310,25</p>
+                                <p name="comment">Tanım alanı boş bırakılamaz.</p>
+                                <p name="mustEnter">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblOrderNo">
+                            <style>
+                                <p name="bounds">530,90,50,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Sıra No</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.pnlGenel.pnlBatch.JCSmsg">
+                            <style>
+                                <p name="bounds">575,50,45,30</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlGenel.pnlBatch.txtCronExpression">
+                            <style>
+                                <p name="bounds">135,55,160,25</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lbCron">
+                            <style>
+                                <p name="bounds">10,55,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Cron</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnSimulateCron">
+                            <style>
+                                <p name="bounds">335,55,140,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">&#xc7;alışma Zamanları</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlGenel.pnlBatch.rgScheduledDatesPopup">
+                            <style>
+                                <p name="bounds">530,50,175,10</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_SCHEDULED_JOBS</p>
+                                <p name="title">&#xc7;alışma Zamanları</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlGenel.pnlBatch.rgCreateCron">
+                            <style>
+                                <p name="bounds">485,35,415,20</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_CREATE_CRON_EXPRESSION</p>
+                                <p name="title">Cron Expression Oluştur</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnCreateCron">
+                            <style>
+                                <p name="bounds">510,55,150,25</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Cron Oluştur</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlGenel.pnlBatch.rgPrePost">
+                            <style>
+                                <p name="bounds">555,0,200,100</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_BATCH_PRE_POST_ENTER</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGenel.pnlBatch.cbServiceNames">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">135,90,390,25</p>
+                                <p name="comment">Servis adı girmelisiniz.</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,9,0,0,0</p>
+                                <p name="mustEnter">true</p>
+                                <p name="referenceDataName">PRM_MKK_SERVICE_NAMES_MKS2</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblServiceName">
+                            <style>
+                                <p name="bounds">10,90,81,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Servis Adı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlGenel.pnlBatch.txtBatchRank">
+                            <style>
+                                <p name="bounds">585,90,85,25</p>
+                                <p name="comment">&#xd6;ncelik alanı boş bırakılamaz. Varsayılan değeri olan 0 kullanılabilir.</p>
+                                <p name="contentType">AlphaNumeric</p>
+                                <p name="mustEnter">true</p>
+                                <p name="text">0</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlGenel.pnlBatch.txtMsgFunc">
+                            <style>
+                                <p name="bounds">135,125,310,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="comment">Mesaj Fonksiyonu alanı zorunludur!</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="letterCase">UpperCase</p>
+                                <p name="minCharCount">0</p>
+                                <p name="mustEnter">true</p>
+                                <p name="popup">PP_MESSAGE_FUNCTION</p>
+                                <p name="inputs">Page.pnlGenel.pnlBatch.txtMsgFunc~Page.pnlGenel.pnlBatch.txtMsgFunc.Page.txtMesajIslevi$</p>
+                                <p name="outputs">Page.pnlGenel.pnlBatch.txtMsgFunc.Page.DefaultTable.CODE~Page.pnlGenel.pnlBatch.txtMsgFunc$</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lbMsgFuncHeader">
+                            <style>
+                                <p name="bounds">10,125,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Mesaj Fonksiyonu</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCheckBox" id="Page.pnlGenel.pnlBatch.checkActive">
+                            <style>
+                                <p name="bounds">490,160,95,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Pasif</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnCalistir">
+                            <style>
+                                <p name="bounds">115,255,100,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/Refresh.gif</p>
+                                <p name="text">&#xc7;alıştır</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnKontrol">
+                            <style>
+                                <p name="bounds">220,255,105,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Pre-Post</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnParameter">
+                            <style>
+                                <p name="bounds">330,255,130,25</p>
+                                <p name="focusable">true</p>
+                                <p name="icon">core/DomainParameters.gif</p>
+                                <p name="text">Parametreler</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlGenel.pnlBatch.rgProcessParam">
+                            <style>
+                                <p name="bounds">135,145,20,15</p>
+                                <p name="closable">true</p>
+                                <p name="foreground">0,0,0</p>
+                                <p name="popup">true</p>
+                                <p name="regionName">RG_ADD_BATCH_PARAMS</p>
+                                <p name="title">Parametre İşlemleri</p>
+                                <p name="visible">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lbNextZincirUyesi">
+                            <style>
+                                <p name="bounds">10,160,110,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Sonraki Zincir Batch</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGenel.pnlBatch.cbNextChain">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">135,160,310,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="sorted">true</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblLastRunTime">
+                            <style>
+                                <p name="bounds">10,195,125,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Son &#xc7;alışma Zamanı</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTimeField" id="Page.pnlGenel.pnlBatch.tmLastRunTime">
+                            <style>
+                                <p name="bounds">135,195,70,25</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblXMarket">
+                            <style>
+                                <p name="bounds">340,195,200,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">İşg&#xfc;n&#xfc; Kontrol&#xfc; Yapılacak Piyasa</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGenel.pnlBatch.cmbXMarket">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">540,195,130,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="sorted">true</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnAktiflestir">
+                            <style>
+                                <p name="background">204,255,153</p>
+                                <p name="bounds">464,255,100,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Aktifleştir</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnPasiflestir">
+                            <style>
+                                <p name="background">255,255,153</p>
+                                <p name="bounds">569,255,100,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Pasifleştir</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.pnlGenel.pnlBatch.cmbBatchType">
+                            <style>
+                                <p name="background">255,255,255</p>
+                                <p name="bounds">583,126,85,25</p>
+                                <p name="directNavigation">false</p>
+                                <p name="focusable">true</p>
+                                <p name="reverseNavigation">false</p>
+                                <p name="searchKeyDelay">700</p>
+                                <p name="useCommonSeparator">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblTur">
+                            <style>
+                                <p name="bounds">455,125,125,25</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Periyodik İşlem T&#xfc;r&#xfc;</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGenel.pnlBatch.btnTarihce">
+                            <style>
+                                <p name="bounds">14,255,95,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Tarih&#xe7;e</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lblPeriyodikI">
+                            <style>
+                                <p name="bounds">465,225,135,25</p>
+                                <p name="font">Dialog,18,0,0,0</p>
+                                <p name="text">Periyodik işlem :</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlGenel.pnlBatch.lPeriyodikII">
+                            <style>
+                                <p name="bounds">600,225,65,25</p>
+                                <p name="font">Dialog,18,0,0,0</p>
+                                <p name="foreground">255,0,0</p>
+                                <p name="text">Pasif</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlGenel.pnlRun">
+                        <style>
+                            <p name="bounds">305,305,684,330</p>
+                            <p name="title"> &#xc7;alışma Ge&#xe7;mişi </p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlGenel.pnlRun.tblRuns">
+                            <style>
+                                <p name="bounds">10,20,665,301</p>
+                                <p name="contextMenuEnable">true</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="excelImportable">false</p>
+                                <p name="focusable">true</p>
+                                <p name="highlightSelectedRow">true</p>
+                                <p name="maxRowCount">0</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="pageSize">0</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="selectAllAllowed">false</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="Date" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Tarih" type="DATETIME_ADAPTER" visible="true" width="103">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="font">MS Sans Serif,11,0,0,0</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="Description" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="372">
+                                            <style>
+                                                <p name="bounds">0,0,110,25</p>
+                                                <p name="font">MS Sans Serif,11,0,0,0</p>
+                                                <p name="foreground">183,0,0</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="BATCH_RUN_OID" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DETAIL" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Detay" type="BUTTON_ADAPTER" visible="true" width="60">
+                                            <style>
+                                                <p name="background">255,255,0</p>
+                                                <p name="bounds">0,0,110,25</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="foreground">224,224,224</p>
+                                                <p name="icon">core/Popup.gif</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTANCE" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Instance" type="TEXT_ADAPTER" visible="true" width="100">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="PARAMS" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Parametreler" type="TEXT_ADAPTER" visible="true" width="100">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlGenel.JCSRegionBatchRunDetail">
+                        <style>
+                            <p name="bounds">405,5,200,100</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="popup">true</p>
+                            <p name="regionName">RG_BATCH_RUN_DETAIL</p>
+                            <p name="title">Periyodik işlem Detay Kayıtları</p>
+                            <p name="visible">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.pnlGenel.JCSButtonGroup04398">
+                        <style>
+                            <p name="bounds">8,5,289,40</p>
+                            <p name="title">Sıralama Şekli</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlGenel.JCSButtonGroup04398.drbIsim">
+                            <style>
+                                <p name="bounds">165,15,105,20</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">İsim</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.pnlGenel.JCSButtonGroup04398.rdbRank">
+                            <style>
+                                <p name="bounds">30,15,110,20</p>
+                                <p name="focusable">true</p>
+                                <p name="font">Dialog,12,0,0,0</p>
+                                <p name="text">Sıra No</p>
+                            </style>
+                        </bean>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="BATCH_ACTIVE" type="action">
+                <var id="PROCESS_TYPE">ACTIVE</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="getText" n="LAST_EXECUTION_TIME"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="getSelectedText" n="BATCH_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_PASSIVE_ACTIVE_UPDATE</ref>
+            </lC>
+            <lC ref="BATCH_EKLE" type="action">
+                <var id="PROCESS_TYPE">INSERT</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="getText" n="LAST_EXECUTION_TIME"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="getSelectedText" n="BATCH_STATUS"/>
+                    </inputs>
+                    <outputs>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </outputs>
+                </rC>
+                <ref rule="IS_CHAIN_COMBO_SELECTED">LOAD_TREE</ref>
+            </lC>
+            <lC ref="BATCH_GUNCELLE" type="action">
+                <var id="PROCESS_TYPE">UPDATE</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="getText" n="LAST_EXECUTION_TIME"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="getSelectedText" n="BATCH_TYPE"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="getSelectedText" n="BATCH_STATUS"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_PASSIVE_ACTIVE_UPDATE</ref>
+            </lC>
+            <lC ref="BATCH_PASSIVE" type="action">
+                <var id="PROCESS_TYPE">PASSIVE</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                        <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="getText" n="LAST_EXECUTION_TIME"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="getSelectedText" n="BATCH_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LOAD_PASSIVE_ACTIVE_UPDATE</ref>
+            </lC>
+            <lC ref="BATCH_RESET" type="action">
+                <rC s="MKK_BATCH_RESET_BATCH" status="0">
+                    <inputs/>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="BATCH_SIL" rule="areYouSure2" type="action">
+                <var id="PROCESS_TYPE">DELETE</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <p id="Page.pnlGenel.tree" m="removeNode"/>
+                <ref>LOAD_TREE</ref>
+            </lC>
+            <lC ref="BATCH_ZINCIRDEN_KALDIR" type="action">
+                <var id="PROCESS_TYPE">REMOVE_CHAIN</var>
+                <rC s="MKK_BATCH_PROCESS_BATCH_DEFINITIONS" status="0">
+                    <inputs>
+                        <p id="Page.pnlGenel.pnlBatch.txtJobName" m="getText" n="BATCH_NAME"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText" n="CRON_EXPRESSION"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getText" n="MKS_SERVICE"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText" n="MSG_FUNCTION"/>
+                        <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText" n="BATCH_RANK"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="NEXT_CHAIN"/>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="X_MARKET_CODE_OID"/>
+                        <var id="PROCESS_TYPE" n="PROCESS_TYPE"/>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <p id="Page.pnlGenel.tree" m="removeNode"/>
+                <ref>LOAD_TREE</ref>
+            </lC>
+            <lC ref="BatchSelected" type="action">
+                <p id="Page.pnlGenel.pnlBatch.txtJobName" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>CORE_PARENTOID</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.txtJobName" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>CORE_NAME</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>BATCH_RANK</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>CRON_EXPRESSION</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="setSelectedText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>MKS_SERVICE</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>MSG_FUNCTION</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="setSelectedText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>NEXT_CHAIN</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="setSelectedText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>X_MARKET_CODE_OID</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlRun.tblRuns" m="clear"/>
+                <p id="Page.pnlGenel.pnlRun" m="setVisible">true</p>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">true</p>
+                <p id="Page.pnlGenel.pnlBatch.btnCalistir" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.btnAktiflestir" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.btnPasiflestir" m="setVisible">true</p>
+                <var id="areYouSureMsg">
+                    <comp id="Page.pnlGenel.pnlBatch.JCSmsg" m="concat">
+                        <comp id="Page.pnlGenel.pnlBatch.txtJobName" m="getText"/>
+                        <value> periyodik işlemini &#xe7;alıştırmak istediğinizden emin misiniz?</value>
+                    </comp>
+                </var>
+                <var id="areYouSureMsg2">
+                    <comp id="Page.pnlGenel.pnlBatch.JCSmsg" m="concat">
+                        <comp id="Page.pnlGenel.pnlBatch.txtJobName" m="getText"/>
+                        <value> periyodik işlemini silmek istediğinizden emin misiniz?</value>
+                    </comp>
+                </var>
+                <p id="Page.pnlGenel.pnlBatch.JCSmsg" m="trimLeftZeros">
+                    <var id="areYouSureMsg"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.JCSmsg" m="trimLeftZeros">
+                    <var id="areYouSureMsg2"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>LAST_EXECUTION_TIME</value>
+                    </comp>
+                </p>
+                <var id="BATCH_PASSIVE">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>ACTIVATION_STATUS</value>
+                    </comp>
+                </var>
+                <p id="Page.pnlGenel.pnlBatch.btnPasiflestir" m="setVisible" rule="IS_BATCH_PASSIVE">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnAktiflestir" m="setVisible" rule="IS_BATCH_PASSIVE">true</p>
+                <p id="Page.pnlGenel.pnlBatch.lPeriyodikII" m="setText" rule="IS_BATCH_PASSIVE">PASİF</p>
+                <p id="Page.pnlGenel.pnlBatch.lPeriyodikII" m="setText" rule="!IS_BATCH_PASSIVE">AKTİF</p>
+                <p id="Page.pnlGenel.pnlBatch.lblPeriyodikI" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.lPeriyodikII" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.btnPasiflestir" m="setVisible" rule="!IS_BATCH_PASSIVE">true</p>
+                <p id="Page.pnlGenel.pnlBatch.btnAktiflestir" m="setVisible" rule="!IS_BATCH_PASSIVE">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnTarihce" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="setSelectedIndex">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>BATCH_TYPE</value>
+                    </comp>
+                </p>
+            </lC>
+            <lC ref="CREATE_CRON" type="action">
+                <p id="Page.pnlGenel.pnlBatch.rgCreateCron.rgCreateCron.lbTempCron" m="setText">
+                    <comp id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgCreateCron" m="showPopup"/>
+                <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="setText" rule="!IS_CRON_TRANSFER">
+                    <comp id="Page.pnlGenel.pnlBatch.rgCreateCron.rgCreateCron.lbTempCron" m="getText"/>
+                </p>
+            </lC>
+            <lC ref="DEFINE_PRE_POST" type="action">
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost.Page.JCSPanel0893.txtBatchTask" m="setText">
+                    <comp id="Page.pnlGenel.pnlBatch.txtJobName" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost.Page.JCSPanel0893.txtTaskOid" m="setText">
+                    <var id="varBatchOid"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost.Page.JCSPanel0893.JCSTimeField18463" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>LAST_EXECUTION_TIME</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost.Page.JCSPanel0893.txtTekrarPeriyodu" m="setText">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>TIME_PERIOD</value>
+                    </comp>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost" m="setVisible">true</p>
+                <p id="Page.pnlGenel.pnlBatch.rgPrePost" m="showPopup"/>
+            </lC>
+            <lC ref="ExecuteTask" rule="areYouSure" type="action">
+                <rC s="CONTROL_BATCH_DEF_REL" status="0">
+                    <inputs>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_RESULT" n="RESULT"/>
+                        <var id="VAR_TEXT_MESSAGE" n="TEXT"/>
+                    </outputs>
+                </rC>
+                <rC rule="CNTRL_BATCH_DEF_REL" s="MKK_BATCH_EXECUTE_BATCH" status="0">
+                    <inputs>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGenel.pnlRun.tblRuns" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="FILL_XMARKET_COMBO" type="action">
+                <rC s="MKK_GET_XMARKET_CODES_BY_OID" status="0">
+                    <inputs/>
+                    <outputs>
+                        <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText" n="XMARKET_LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="GET_BATCH_RUN_HISTORY" type="action">
+                <rC s="MKK_BATCH_GET_EXECUTION_HISTORY_OF_BATCH" status="0">
+                    <inputs>
+                        <var id="varBatchOid" n="BATCH_DEF_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGenel.pnlRun.tblRuns" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="LOAD_PASSIVE_ACTIVE_UPDATE" type="action">
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>CORE_NAME</value>
+                    <comp id="Page.pnlGenel.pnlBatch.txtJobName" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>BATCH_RANK</value>
+                    <comp id="Page.pnlGenel.pnlBatch.txtBatchRank" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>MSG_FUNCTION</value>
+                    <comp id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>MKS_SERVICE</value>
+                    <comp id="Page.pnlGenel.pnlBatch.cbServiceNames" m="getSelectedText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>CRON_EXPRESSION</value>
+                    <comp id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>NEXT_CHAIN</value>
+                    <comp id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText"/>
+                </p>
+                <p id="Page.pnlGenel.tree" m="setNodeData">
+                    <value>X_MARKET_CODE_OID</value>
+                    <comp id="Page.pnlGenel.pnlBatch.cmbXMarket" m="getSelectedText"/>
+                </p>
+                <ref>LOAD_TREE</ref>
+            </lC>
+            <lC ref="LOAD_TREE" type="action">
+                <var id="varOrderType" rule="!isOrderTypeName">RANK</var>
+                <var id="varOrderType" rule="isOrderTypeName">ISIM</var>
+                <rC s="MKK_BATCH_GET_BATCH_RELATION_TREE" status="0">
+                    <inputs>
+                        <var id="varOrderType" n="ORDER_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlGenel.tree" n="TREE"/>
+                        <p id="Page.pnlGenel.pnlBatch.cbNextChain" m="getSelectedText" n="BATCH_LIST"/>
+                    </outputs>
+                </rC>
+                <ref>RootSelected</ref>
+                <p id="Page.pnlGenel.tree" m="sortAscAll" rule="!isOrderTypeName">BATCH_RANK</p>
+                <p id="Page.pnlGenel.tree" m="sortAscAll" rule="isOrderTypeName">CORE_NAME</p>
+            </lC>
+            <lC ref="Page.pnlGenel.tree_valueChanged" type="action">
+                <var id="NodeType">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>TYPE</value>
+                    </comp>
+                </var>
+                <var id="varBatchOid">
+                    <comp id="Page.pnlGenel.tree" m="getNodeData">
+                        <value>CORE_OID</value>
+                    </comp>
+                </var>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="isChain">true</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled" rule="!isChain">false</p>
+                <ref rule="isChain">BatchSelected</ref>
+                <ref rule="isBatch">BatchSelected</ref>
+                <ref rule="isRoot">RootSelected</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.pnlGenel.JCSButtonGroup04398.rdbRank" m="setSelected">true</p>
+                <ref>LOAD_TREE</ref>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setText">Zincirden Kaldir</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnCalistir" m="setVisible">false</p>
+                <p id="Page.pnlGenel.tree" m="setSelectedNode">Root</p>
+                <p id="Page.rgButtons.Page.btnIptal" m="setWidth">160</p>
+                <p id="Page.rgButtons.Page.btnTemizle" m="setBounds">540,7,110,25</p>
+                <p id="Page.pnlGenel.tree" m="sortAscAll" rule="isOrderTypeName">CORE_NAME</p>
+                <p id="Page.pnlGenel.tree" m="sortAscAll" rule="!isOrderTypeName">BATCH_RANK</p>
+                <ref>FILL_XMARKET_COMBO</ref>
+            </lC>
+            <lC ref="RootSelected" type="action">
+                <p id="Page.pnlGenel.pnlRun.tblRuns" m="clear"/>
+                <p id="Page.rgButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnCalistir" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnAktiflestir" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnPasiflestir" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.lblPeriyodikI" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.lPeriyodikII" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.btnTarihce" m="setVisible">false</p>
+                <p id="Page.pnlGenel.tree" m="setSelectedNode">Root</p>
+                <p id="Page.pnlGenel.pnlBatch.txtJobName" m="setText"/>
+                <p id="Page.pnlGenel.pnlBatch.txtMsgFunc" m="setText"/>
+                <p id="Page.pnlGenel.pnlBatch.cbServiceNames" m="setSelectedText"/>
+                <p id="Page.pnlGenel.pnlBatch.txtBatchRank" m="setText"/>
+                <p id="Page.pnlGenel.pnlBatch.txtCronExpression" m="setText"/>
+                <p id="Page.pnlGenel.pnlRun" m="setVisible">false</p>
+                <p id="Page.pnlGenel.pnlBatch.JCSmsg" m="trimLeftZeros">
+                    <var id="areYouSureMsg"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.JCSmsg" m="trimLeftZeros">
+                    <var id="areYouSureMsg2"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.tmLastRunTime" m="setText"/>
+                <p id="Page.pnlGenel.pnlBatch.cmbXMarket" m="setSelectedText"/>
+                <p id="Page.pnlGenel.pnlBatch.cmbBatchType" m="setSelectedText"/>
+            </lC>
+            <lC ref="SHOW_DETAIL" type="action">
+                <p id="Page.pnlGenel.JCSRegionBatchRunDetail.rgRunDetail.oid" m="setText">
+                    <table col="BATCH_RUN_OID" id="Page.pnlGenel.pnlRun.tblRuns"/>
+                </p>
+                <p id="Page.pnlGenel.JCSRegionBatchRunDetail" m="setVisible">true</p>
+                <p id="Page.pnlGenel.JCSRegionBatchRunDetail" m="showPopup"/>
+            </lC>
+            <lC ref="SHOW_PARAMETER_POPUP" type="action">
+                <p id="Page.pnlGenel.pnlBatch.rgProcessParam.rgAddParams.lblTaskOid" m="setText">
+                    <var id="varBatchOid"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgProcessParam" m="showPopup"/>
+            </lC>
+            <lC ref="SIMULATE_CRON" type="action">
+                <p id="Page.pnlGenel.pnlBatch.rgScheduledDatesPopup.rgScheduledTimes.tblScheduledJobDates" m="clear"/>
+                <p id="Page.pnlGenel.pnlBatch.rgScheduledDatesPopup.rgScheduledTimes.txtCronExpression" m="setText">
+                    <comp id="Page.pnlGenel.pnlBatch.txtCronExpression" m="getText"/>
+                </p>
+                <p id="Page.pnlGenel.pnlBatch.rgScheduledDatesPopup" m="showPopup"/>
+            </lC>
+            <lC ref="Temizle" type="action">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlGenel.tree" n="valueChanged" type="event">
+                <ref>Page.pnlGenel.tree_valueChanged</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>BATCH_EKLE</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>BATCH_GUNCELLE</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnSil" n="actionPerformed" type="event">
+                <ref>BATCH_SIL</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>BATCH_ZINCIRDEN_KALDIR</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnCalistir" n="actionPerformed" type="event">
+                <ref>ExecuteTask</ref>
+            </lC>
+            <lC id="Page.rgButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>Temizle</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnSimulateCron" n="actionPerformed" type="event">
+                <ref>SIMULATE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnCreateCron" n="actionPerformed" type="event">
+                <ref>CREATE_CRON</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlRun.tblRuns.DETAIL" n="actionPerformed" type="event">
+                <ref>SHOW_DETAIL</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnKontrol" n="actionPerformed" type="event">
+                <ref>DEFINE_PRE_POST</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnParameter" n="actionPerformed" type="event">
+                <ref>SHOW_PARAMETER_POPUP</ref>
+            </lC>
+            <lC id="Page.pnlGenel.JCSButtonGroup04398.drbIsim" n="actionPerformed" type="event">
+                <ref>LOAD_TREE</ref>
+            </lC>
+            <lC id="Page.pnlGenel.JCSButtonGroup04398.rdbRank" n="actionPerformed" type="event">
+                <ref>LOAD_TREE</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnPasiflestir" n="actionPerformed" type="event">
+                <ref>BATCH_PASSIVE</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnAktiflestir" n="actionPerformed" type="event">
+                <ref>BATCH_ACTIVE</ref>
+            </lC>
+            <lC id="Page.pnlGenel.pnlBatch.btnTarihce" n="actionPerformed" type="event">
+                <ref>GET_BATCH_RUN_HISTORY</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="areYouSureMsg"/>
+        <var id="areYouSureMsg2"/>
+        <var id="BATCH_PASSIVE"/>
+        <var id="CRON_EXPRESSION"/>
+        <var id="DEFAULT_MESG_TYPE">XB</var>
+        <var id="errorCode"/>
+        <var id="errorOccured"/>
+        <var id="JOB_NAME"/>
+        <var id="JOB_RANK"/>
+        <var id="maxValidDay">31</var>
+        <var id="minValidDay">1</var>
+        <var id="NodeJobName"/>
+        <var id="NodeJobOid"/>
+        <var id="NodeType">Root</var>
+        <var id="PROCESS_TYPE"/>
+        <var id="VAR_RESULT"/>
+        <var id="VAR_TEXT_MESSAGE"/>
+        <var id="varBatchOid"/>
+        <var id="varOrderType">RANK</var>
+        <d id="Page.pnlGenel.pnlBatch.cmbBatchType">
+            <data n="0">ASENK</data>
+            <data n="1">TVS</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="areYouSure" messageType="WARNING" title="Uyarı" type="YES_NO">
+            <var id="areYouSureMsg"/>
+        </message>
+        <message id="areYouSure2" messageType="WARNING" title="Uyarı" type="YES_NO">
+            <var id="areYouSureMsg2"/>
+        </message>
+        <message id="CONTROL_BATCH_DEF_REL_MSJ" messageType="WARNING" title="Uyarı" type="YES_NO">
+            <var id="VAR_TEXT_MESSAGE"/>
+        </message>
+        <rule id="CONTROL_BATCH_DEF_REL" op="EQ" source="var:VAR_RESULT" target="const:1"/>
+        <rule id="ERROR_OCCURED" op="EQ" source="var:errorOccured" target="const:true"/>
+        <rule id="IS_CHAIN_COMBO_SELECTED" op="NE" source="comp:Page.pnlGenel.pnlBatch.cbNextChain" sourceMethod="getSelectedText" target="const:"/>
+        <rule id="IS_CRON_TRANSFER" op="ISEMPTY" source="comp:Page.pnlGenel.pnlBatch.rgCreateCron.rgCreateCron.lbTempCron" sourceMethod="getText"/>
+        <rule id="isBatch" op="EQ" source="var:NodeType" target="const:Batch"/>
+        <rule id="isChain" op="EQ" source="var:NodeType" target="const:Chain"/>
+        <rule id="isOrderTypeName" op="EQ" source="comp:Page.pnlGenel.JCSButtonGroup04398.drbIsim" sourceMethod="isSelected" target="const:true"/>
+        <rule id="isRoot" op="EQ" source="var:NodeType" target="const:Root"/>
+        <rule id="IS_BATCH_PASSIVE" op="EQ" source="var:BATCH_PASSIVE" target="const:1"/>
+        <rule id="CNTRL_BATCH_DEF_REL"> ( CONTROL_BATCH_DEF_REL AND CONTROL_BATCH_DEF_REL_MSJ ) OR ( ! CONTROL_BATCH_DEF_REL ) </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

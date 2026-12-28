@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSPY v2004 rel. 3 U (http://www.xmlspy.com) by mustafa ekici (Merkezi Kayit Kurulusu) -->
+<xs:schema targetNamespace="http://ksp.mkk.com.tr/common/message/spbean/v0_001" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:annotation>
+		<xs:documentation>Value'daki Row ve Col attribute'lari required ya da prohibited olarak tanimlanirsa, Java tarafinda, pair icin olan opsiyonelligi bozuyor. Yani, en kisitlayici ayar, tumune uygulaniyor. Bu nedenle Row ve Col optional olarak tanimlandi.</xs:documentation>
+	</xs:annotation>
+	<xs:element name="SPBean">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ServiceName" type="xs:string" minOccurs="0"/>
+				<xs:element name="Keys" minOccurs="0">
+					<xs:complexType>
+						<xs:choice maxOccurs="unbounded">
+							<xs:element name="Pair" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Value">
+											<xs:annotation>
+												<xs:documentation>Row ve Col dikkate alinmaz. Java tarafindaki zorunluluk yuzunden eklendi.</xs:documentation>
+											</xs:annotation>
+											<xs:complexType>
+												<xs:simpleContent>
+													<xs:extension base="xs:string">
+														<xs:attribute name="Row" type="xs:nonNegativeInteger" use="optional"/>
+														<xs:attribute name="Col" type="xs:string" use="optional"/>
+													</xs:extension>
+												</xs:simpleContent>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="Name" type="xs:string" use="required"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Vector" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Size" type="xs:positiveInteger">
+											<xs:annotation>
+												<xs:documentation>row count</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Values">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Value" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Row zorunlu, Col dikkate alinmaz. Row girilmese bile XML parse edilir ancak, uygulama tarafinda hata alinir. Col ise, Java tarafindaki zorunluluk yuzunden eklendi. </xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Row" type="xs:nonNegativeInteger" use="optional"/>
+																	<xs:attribute name="Col" type="xs:string" use="optional"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="Name" type="xs:string" use="required"/>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="Matrix" minOccurs="0" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="Size" type="xs:positiveInteger">
+											<xs:annotation>
+												<xs:documentation>row count</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+										<xs:element name="Values">
+											<xs:complexType>
+												<xs:sequence>
+													<xs:element name="Value" maxOccurs="unbounded">
+														<xs:annotation>
+															<xs:documentation>Row ve Col zorunlu. Bunlar girilmese bile XML parse edilir ancak, uygulama tarafinda hata alinir. Java tarafindaki zorunluluk yuzunden optional olarak tanimlandi. Col, ayni zamanda sutun isimleri de icerebileceginden xs:string olarak tanimlandi..</xs:documentation>
+														</xs:annotation>
+														<xs:complexType>
+															<xs:simpleContent>
+																<xs:extension base="xs:string">
+																	<xs:attribute name="Row" type="xs:nonNegativeInteger" use="optional"/>
+																	<xs:attribute name="Col" type="xs:string" use="optional"/>
+																</xs:extension>
+															</xs:simpleContent>
+														</xs:complexType>
+													</xs:element>
+												</xs:sequence>
+											</xs:complexType>
+										</xs:element>
+									</xs:sequence>
+									<xs:attribute name="Name" type="xs:string" use="required"/>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

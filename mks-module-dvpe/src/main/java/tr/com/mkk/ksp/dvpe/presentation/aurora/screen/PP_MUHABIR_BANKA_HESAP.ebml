@@ -1,0 +1,88 @@
+<ebml v="@VERSION@" pid="PP_MUHABIR_BANKA_HESAP.ebml" size="400x550" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,550</p>
+                    <p name="title">Hesap Sorgulama </p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">260,65,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">10,105,362,399</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="tabOrder">0</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="ACC_NO" width="315" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="Muhabir Banka Hesap No">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="OID" width="75" editable="true" menuVisible="true" visible="false" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OID">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">10,25,148,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Muhabir Banka Hesap No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtAccNo">
+                    <style>
+                        <p name="bounds">155,25,212,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">8</p>
+                        <p name="tabOrder">0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnClear">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">140,65,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnClear_actionPerformed">
+                <p m="clear" id="Page.DefaultTable"/>
+                <p m="setText" id="Page.txtAccNo"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnClear">
+                <ref>Page.btnClear_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

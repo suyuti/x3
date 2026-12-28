@@ -1,0 +1,315 @@
+<ebml language="tr" pid="TM79.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TM79 K&#xdc;P&#xdc;R İMHA ONAY/İPTAL</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlAll">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,5,1000,625</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlAll.pnlData">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">5,15,980,100</p>
+                            <p name="title">Kıymet Biglileri</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlAll.pnlData.lblIsin">
+                            <style>
+                                <p name="bounds">20,25,75,25</p>
+                                <p name="text">ISIN</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.pnlAll.pnlData.ppIsin">
+                            <style>
+                                <p name="bounds">100,25,140,25</p>
+                                <p name="buttonVisible">true</p>
+                                <p name="closable">true</p>
+                                <p name="contentType">AlphaNumeric</p>
+                                <p name="dontBindWithButton">false</p>
+                                <p name="letterCase">UpperCase</p>
+                                <p name="limit">12</p>
+                                <p name="minCharCount">0</p>
+                                <p name="popup">PP_ISIN_MIC</p>
+                                <p name="inputs">Page.pnlAll.pnlData.ppIsin~Page.pnlAll.pnlData.ppIsin.Page.ISIN_KODU$VAR_MEMBER~Page.pnlAll.pnlData.ppIsin.Page.txtMbrId$</p>
+                                <p name="outputs">Page.pnlAll.pnlData.ppIsin.Page.DefaultTable.ISIN_KODU~Page.pnlAll.pnlData.ppIsin$Page.pnlAll.pnlData.ppIsin.Page.DefaultTable.ISIN_ADI~Page.pnlAll.pnlData.txtIsin$</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlAll.pnlData.txtIsin">
+                            <style>
+                                <p name="bounds">245,25,380,25</p>
+                                <p name="readOnly">true</p>
+                                <p name="useTrimmed">false</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlAll.pnlData.btnSorgula">
+                            <style>
+                                <p name="background">224,224,224</p>
+                                <p name="bounds">535,60,90,25</p>
+                                <p name="focusable">true</p>
+                                <p name="text">Sorgula</p>
+                            </style>
+                        </bean>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlAll.pnlTable">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">10,120,980,495</p>
+                            <p name="title">Kıymet K&#xfc;p&#xfc;r Bilgileri</p>
+                        </style>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlAll.pnlTable.tblKupur">
+                            <style>
+                                <p name="bounds">5,20,970,435</p>
+                                <p name="contextMenuEnable">true</p>
+                                <p name="csvExportSeparator">,</p>
+                                <p name="deletable">false</p>
+                                <p name="excelImportable">false</p>
+                                <p name="focusable">true</p>
+                                <p name="highlightSelectedRow">true</p>
+                                <p name="maxRowCount">0</p>
+                                <p name="minimumRowCount">300</p>
+                                <p name="multiSelectionEnabled">false</p>
+                                <p name="pageSize">0</p>
+                                <p name="reorderingAllowed">true</p>
+                                <p name="selectAllAllowed">false</p>
+                                <p name="sendColumnWise">true</p>
+                                <p name="adapterInfo">
+                                    <columns>
+                                        <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECKED" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="26">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SEC_ADD_DEF_CODE" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Ek Tanım" type="TEXT_ADAPTER" visible="true" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="horizontalAlignment">2</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SERIES" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Tertip" type="TEXT_ADAPTER" visible="true" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="contentType">AlphaNumeric</p>
+                                                <p name="horizontalAlignment">2</p>
+                                                <p name="limit">20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SERIES_GROUP" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Tertip Grubu" type="TEXT_ADAPTER" visible="true" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="contentType">AlphaNumeric</p>
+                                                <p name="horizontalAlignment">2</p>
+                                                <p name="limit">20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="CURRENCY_CODE" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="D&#xf6;viz kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NOMINEE_BEARER" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Nevi" type="COMBO_ADAPTER" visible="true" width="90">
+                                            <style>
+                                                <p name="background">255,255,255</p>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="directNavigation">false</p>
+                                                <p name="focusable">true</p>
+                                                <p name="font">Dialog,12,0,0,0</p>
+                                                <p name="reverseNavigation">false</p>
+                                                <p name="searchKeyDelay">700</p>
+                                                <p name="useCommonSeparator">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KUPUR" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="K&#xfc;p&#xfc;r" type="CURRENCY_ADAPTER" visible="true" width="90">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="buttonVisible">false</p>
+                                                <p name="decimalSeparator">.</p>
+                                                <p name="pattern">20,3</p>
+                                                <p name="text">0.000</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="START_SERIAL_NO" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Başlangı&#xe7; Seri No" type="TEXT_ADAPTER" visible="true" width="110">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="contentType">Numeric</p>
+                                                <p name="horizontalAlignment">2</p>
+                                                <p name="limit">15</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="END_SERIAL_NO" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Bitiş Seri No" type="TEXT_ADAPTER" visible="true" width="110">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="contentType">Numeric</p>
+                                                <p name="horizontalAlignment">2</p>
+                                                <p name="limit">15</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="AMOUNT" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Adet" type="TEXT_ADAPTER" visible="true" width="100">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="contentType">Numeric</p>
+                                                <p name="horizontalAlignment">4</p>
+                                                <p name="limit">23</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="NOMINAL" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Nominal" type="CURRENCY_ADAPTER" visible="true" width="120">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="buttonVisible">false</p>
+                                                <p name="decimalSeparator">.</p>
+                                                <p name="pattern">23,4</p>
+                                                <p name="text">0.0000</p>
+                                            </style>
+                                        </column>
+                                        <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="objid" type="TEXT_ADAPTER" visible="false" width="75">
+                                            <style>
+                                                <p name="bounds">0,0,110,20</p>
+                                                <p name="useTrimmed">false</p>
+                                            </style>
+                                        </column>
+                                    </columns>
+                                </p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlAll.pnlTable.lblToplamNominal">
+                            <style>
+                                <p name="bounds">740,460,105,25</p>
+                                <p name="text">Toplam Nominal</p>
+                            </style>
+                        </bean>
+                        <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSCurrencyField" id="Page.pnlAll.pnlTable.cfToplamNominal">
+                            <style>
+                                <p name="bounds">840,460,125,25</p>
+                                <p name="buttonVisible">false</p>
+                                <p name="decimalSeparator">.</p>
+                                <p name="editable">false</p>
+                                <p name="pattern">23,4</p>
+                                <p name="text">0.0000</p>
+                            </style>
+                        </bean>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButton">
+                    <style>
+                        <p name="bounds">5,675,1000,35</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="APPROVE" type="action">
+                <rC s="MKK_TM79_APPROVE_DEN_DEST_INFO" status="0">
+                    <inputs>
+                        <p id="Page.pnlAll.pnlData.ppIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlAll.pnlTable.tblKupur" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="CANCEL" type="action">
+                <rC s="MKK_TM79_CANCEL_DEN_DEST_INFO" status="0">
+                    <inputs>
+                        <p id="Page.pnlAll.pnlData.ppIsin" m="getText" n="ISIN"/>
+                        <p id="Page.pnlAll.pnlTable.tblKupur" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>LIST</ref>
+            </lC>
+            <lC ref="CLEAN" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC ref="LIST" type="action">
+                <rC s="MKK_TM79_LIST_DEN_DEST_INFO" status="0">
+                    <inputs>
+                        <p id="Page.pnlAll.pnlData.ppIsin" m="getText" n="ISIN"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlAll.pnlTable.tblKupur" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+                <ref>CALCULATE_TOTAL_NOMINAL</ref>
+            </lC>
+            <lC ref="PAGE_LOAD" type="action">
+                <ref>SET_MEMBER</ref>
+                <p id="Page.rgnButton.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnOnay" m="setVisible">true</p>
+                <p id="Page.rgnButton.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnRed" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnYazdir" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnSorgula" m="setVisible">false</p>
+                <p id="Page.rgnButton.Page.btnIptal" m="setLocation">130,7</p>
+                <p id="Page.rgnButton.Page.btnTemizle" m="setLocation">650,7</p>
+            </lC>
+            <lC ref="SET_MEMBER" type="action">
+                <var id="VAR_MEMBER" rule="IS_MEMBER_MKK"/>
+                <var id="VAR_MEMBER" rule="!IS_MEMBER_MKK">
+                    <var id="$organization"/>
+                </var>
+            </lC>
+            <lC ref="CALCULATE_TOTAL_NOMINAL" type="action">
+                <var id="VAR_TOTAL_NOMINAL">
+                    <comp id="Page.pnlAll.pnlTable.tblKupur" m="sumColumn">
+                        <value>NOMINAL</value>
+                    </comp>
+                </var>
+                <p id="Page.pnlAll.pnlTable.cfToplamNominal" m="setText">
+                    <var id="VAR_TOTAL_NOMINAL"/>
+                </p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>PAGE_LOAD</ref>
+            </lC>
+            <lC id="Page.pnlAll.pnlData.btnSorgula" n="actionPerformed" type="event">
+                <ref>LIST</ref>
+            </lC>
+            <lC id="Page.rgnButton.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>APPROVE</ref>
+            </lC>
+            <lC id="Page.rgnButton.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>CANCEL</ref>
+            </lC>
+            <lC id="Page.rgnButton.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>CLEAN</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_MEMBER"/>
+        <var id="VAR_TOTAL_NOMINAL"/>
+        <d id="Page.pnlAll.pnlTable.tblKupur">
+            <d id="NOMINEE_BEARER">
+                <data n="H">Hamiline</data>
+                <data n="N">Nama</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <rule id="IS_MEMBER_MKK" op="EQ" source="var:$organization" target="const:MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

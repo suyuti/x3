@@ -1,0 +1,114 @@
+<ebml v="@VERSION@" pid="PP_MFISIN_YF70.ebml" size="400x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">400,500</p>
+                    <p name="title">ISIN Sorgulama</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">240,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">0,140,391,341</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="ISIN" width="130" editable="true" menuVisible="true" visible="true" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN_DESC" width="207" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN_ACIKLAMA">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.temizleButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">60,90,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Temizle</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblMbrCode">
+                    <style>
+                        <p name="bounds">25,15,100,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">İhra&#xe7;&#xe7;ı &#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUyeKodu">
+                    <style>
+                        <p name="bounds">126,11,125,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_IHRACCI_UYE_SORGU</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppUyeKodu.Page.txtihracciuyeadi$</p>
+                        <p name="outputs">Page.ppUyeKodu.Page.DefaultTable.UYEKODU~Page.ppUyeKodu$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.JCSLabel1914">
+                    <style>
+                        <p name="bounds">25,50,90,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtISIN">
+                    <style>
+                        <p name="bounds">125,45,125,25</p>
+                        <p name="letterCase">UpperCase</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="pageLoad">
+                <p m="setText" rule="!R_MKK" id="Page.ppUyeKodu">
+                    <var id="$organization"/>
+                </p>
+                <p m="setReadOnly" rule="!R_MKK" id="Page.ppUyeKodu">true</p>
+            </lC>
+            <lC type="action" ref="temizle">
+                <ref>pageLoad</ref>
+                <p m="setText" rule="R_MKK" id="Page.ppUyeKodu"/>
+                <p m="setText" id="Page.txtISIN"/>
+                <p m="clear" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="event" n="pageLoad" id="Page">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.temizleButton">
+                <ref>temizle</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset>
+        <rule source="var:$organization" target="const:MKK" op="EQ" id="R_MKK"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+</ebml>

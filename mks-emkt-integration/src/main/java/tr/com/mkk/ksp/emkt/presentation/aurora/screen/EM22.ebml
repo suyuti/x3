@@ -1,0 +1,159 @@
+<ebml language="tr" pid="EM22.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">EM22 EMKT Şube Tanımlama/G&#xfc;ncelleme/Silme Giriş</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnGroup">
+                    <style>
+                        <p name="bounds">25,80,450,80</p>
+                        <p name="title">İşlev T&#xfc;r&#xfc;</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroup.rdbEkleme">
+                        <style>
+                            <p name="bounds">20,35,145,20</p>
+                            <p name="focusable">true</p>
+                            <p name="selected">true</p>
+                            <p name="text">Ekleme</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroup.rdbDuzeltme">
+                        <style>
+                            <p name="bounds">165,35,110,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">D&#xfc;zeltme</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroup.rdbSilme">
+                        <style>
+                            <p name="bounds">325,35,110,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Silme</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSubeBilgileri">
+                    <style>
+                        <p name="bounds">25,220,910,210</p>
+                        <p name="title">Şube Bilgileri</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSubeBilgileri.JCSLabel03681">
+                        <style>
+                            <p name="bounds">30,45,110,25</p>
+                            <p name="text">Şube Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSubeBilgileri.JCSLabel32890">
+                        <style>
+                            <p name="bounds">30,75,110,25</p>
+                            <p name="text">Şube Adı</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSubeBilgileri.JCSLabel45163">
+                        <style>
+                            <p name="bounds">30,110,110,25</p>
+                            <p name="text">Şube İl Kodu</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSubeBilgileri.txtBranchCode">
+                        <style>
+                            <p name="bounds">150,45,110,25</p>
+                            <p name="comment">İşlem yapılacak şube kodu girilmelidir.</p>
+                            <p name="contentType">Numeric</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSubeBilgileri.txtBranchDesc">
+                        <style>
+                            <p name="bounds">150,80,340,25</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSubeBilgileri.txtBranchCityCode">
+                        <style>
+                            <p name="bounds">150,115,110,25</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ISLEV_DUZELTME" type="action">
+                <var id="FUNC_TYPE">D</var>
+            </lC>
+            <lC ref="ISLEV_EKLEME" type="action">
+                <var id="FUNC_TYPE">E</var>
+            </lC>
+            <lC ref="ISLEV_SILME" type="action">
+                <var id="FUNC_TYPE">S</var>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">true</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <var id="FUNC_TYPE">E</var>
+            </lC>
+            <lC ref="PROCESS" type="action">
+                <rC s="MKK_EM22_PROCESS_EMKT_BRANCH_ENTRY" status="0">
+                    <inputs>
+                        <p id="Page.pnlSubeBilgileri.txtBranchCode" m="getText" n="BRANCH_CODE"/>
+                        <p id="Page.pnlSubeBilgileri.txtBranchDesc" m="getText" n="BRANCH_DESC"/>
+                        <p id="Page.pnlSubeBilgileri.txtBranchCityCode" m="getText" n="BRANCH_CITY_CODE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                        <var id="FUNC_TYPE" n="FUNC_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnEkle" n="actionPerformed" type="event">
+                <ref>PROCESS</ref>
+            </lC>
+            <lC id="Page.btnGroup.rdbEkleme" n="itemStateSelected" type="event">
+                <ref>ISLEV_EKLEME</ref>
+            </lC>
+            <lC id="Page.btnGroup.rdbDuzeltme" n="itemStateSelected" type="event">
+                <ref>ISLEV_DUZELTME</ref>
+            </lC>
+            <lC id="Page.btnGroup.rdbSilme" n="itemStateSelected" type="event">
+                <ref>ISLEV_SILME</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="FUNC_TYPE"/>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

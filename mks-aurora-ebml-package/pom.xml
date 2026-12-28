@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>tr.com.mkk</groupId>
+    <artifactId>mks</artifactId>
+    <version>3.22.4-SNAPSHOT</version>
+  </parent>
+  <groupId>tr.com.mkk.mks</groupId>
+  <artifactId>mks-aurora-ebml-package</artifactId>
+  <packaging>pom</packaging>
+  <name>mks-aurora-ebml-package</name>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+          <execution>
+            <phase>prepare-package</phase>
+            <configuration>
+              <target>
+              	<filterset id="version-filter" begintoken="@" endtoken="@">
+                     <filter token="VERSION" value="${project.version}-${BUILD_NUMBER}" />
+                </filterset>
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/ebml/page/tr" flatten="true" overwrite="true" failonerror="false">
+                  <fileset dir="${basedir}/..">
+                    <include name="**/*.ebml" />
+                  </fileset>
+                  <filterset refid="version-filter" />
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/ebml/popup/tr" flatten="true" overwrite="true" failonerror="false">
+                  <fileset dir="${basedir}/..">
+                    <include name="**/tr/com/mkk/ksp/*/presentation/aurora/screen/PP*" />
+                    <include name="**/tr/com/mkk/ksp/*/presentation/aurora/screen/*.sql" />
+                  </fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/ebml/region/tr" flatten="true" overwrite="true" failonerror="false">
+                  <fileset dir="${basedir}/..">
+                    <include name="**/tr/com/mkk/ksp/*/presentation/aurora/screen/RG*" />
+                  </fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/Report/cache/tr" flatten="true" overwrite="true" failonerror="false">
+                  <fileset dir="${basedir}/..">
+                    <include name="**/tr/com/mkk/ksp/*/presentation/aurora/report/*.jrxml" />
+                    <include name="**/tr/com/mkk/ksp/*/presentation/aurora/report/*.dsxml" />
+                    <!-- Elus Forms -->
+                    <include name="**/resources/forms/*.jrxml" />
+                    <include name="**/resources/forms/*.dsxml" />
+                  </fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/ebml/preferences/tr" flatten="true" overwrite="true" failonerror="false">
+                  <fileset dir="${basedir}/..">
+                    <include name="**/preferences/*.xml" />
+                  </fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/report_images" flatten="true" overwrite="true" failonerror="false">
+                	<fileset dir="${basedir}/..">
+                    	<include name="**/report_images/*.jpg" />
+                	</fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/signatures" flatten="true" overwrite="true" failonerror="false">
+                	<fileset dir="${basedir}/..">
+                    	<include name="**/signatures/*.jpg" />
+                	</fileset>
+                </copy>              
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/image" flatten="true" overwrite="true" failonerror="false">
+                	<fileset dir="${basedir}/..">
+                    	<include name="**/image/core/logo/*.gif" />
+                	</fileset>
+                </copy>
+                <copy toDir="${basedir}/target/ADS/CMS/Server/Cache/image/buttonset" flatten="true" overwrite="true" failonerror="false">
+                	<fileset dir="${basedir}/..">
+                    	<include name="**/image/core/buttonset/*.gif" />
+                	</fileset>
+                </copy>  
+              </target>
+            </configuration>
+            <goals>
+              <goal>run</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>mks-aurora-distro</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <descriptors>
+                <descriptor>src/main/assembly/packaging.xml</descriptor>
+              </descriptors>
+              <attach>true</attach>
+              <finalName>mks-aurora-ebml-package</finalName>
+              <appendAssemblyId>false</appendAssemblyId>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-resources</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${basedir}/target</outputDirectory>
+              <encoding>UTF-8</encoding>
+              <includeEmptyDirs>true</includeEmptyDirs>
+              <resources>
+                <resource>
+                  <directory>src/main/resources</directory>
+                  <filtering>false</filtering>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+	<profiles>
+		<profile>
+			<id>copyebml</id>
+			<activation>
+				<property>
+					<name>copyebml</name>
+					<value>true</value>
+				</property>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-resources-plugin</artifactId>
+						<executions>
+							<execution>
+								<id>copy-ebml</id>
+								<phase>package</phase>
+								<goals>
+									<goal>copy-resources</goal>
+								</goals>
+								<configuration>
+									<overwrite>true</overwrite>
+									<outputDirectory>../../../mks/shared/mkk/ADS</outputDirectory>
+									<encoding>UTF-8</encoding>
+									<includeEmptyDirs>true</includeEmptyDirs>
+									<resources>
+										<resource>
+											<directory>${basedir}/target/ADS</directory>
+										</resource>
+									</resources>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>  
+  <dependencies>
+    <dependency>
+      <groupId>tr.com.mkk.aurora</groupId>
+      <artifactId>aurora-server</artifactId>
+      <version>${aurora.version}</version>
+      <classifier>ebml</classifier>
+      <type>tar.gz</type>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-accesscontrol</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-instruction</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-notification</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-account</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-member</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-emkt-integration</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-bankrupt</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-cash</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-collateral</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-redemption</artifactId>
+    </dependency> 
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-dibs</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-distress</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-dvp</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-dvpe</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-exchangeban</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-exchangetradefund</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-generalassembly</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-income</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-invblockage</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-management</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-mevitas</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-mutualfund</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-ohsp</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-pon</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-retention</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-rightusing</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-sdd</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-securities</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-security</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-trade</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-transfer</artifactId>
+    </dependency>
+     <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-fop</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-unknownshare</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-ecommodity</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-ecommodity-trade</artifactId>
+    </dependency>    
+    <dependency>
+      <groupId>tr.com.mkk.ksp</groupId>
+      <artifactId>mks-module-erec</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+		<groupId>tr.com.mkk.ksp</groupId>
+		<artifactId>mks-kap-integration</artifactId>
+	</dependency>
+	<dependency>
+		<groupId>tr.com.mkk.ksp</groupId>
+		<artifactId>mks-module-commonprocess</artifactId>
+	</dependency>
+  </dependencies>
+</project>

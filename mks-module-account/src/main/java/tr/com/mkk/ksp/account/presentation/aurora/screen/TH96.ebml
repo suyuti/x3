@@ -1,0 +1,168 @@
+<ebml language="tr" pid="TH96.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TH96 - MKK Yatırımcı İrtibat Adres Posta Kodu, İl&#xe7;e, İl Bilgisi G&#xfc;ncelleme İşlemleri Giriş</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlSicil">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="borderVisible">false</p>
+                        <p name="bounds">5,20,1000,584</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.pnlSicil.lblRegNo">
+                        <style>
+                            <p name="bounds">25,35,110,25</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sicil No</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.pnlSicil.txtRegNo">
+                        <style>
+                            <p name="bounds">115,35,150,25</p>
+                            <p name="comment">Sicil No giriniz.</p>
+                            <p name="mustEnter">true</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.pnlSicil.rgnAdres">
+                        <style>
+                            <p name="bounds">5,80,980,500</p>
+                            <p name="closable">true</p>
+                            <p name="foreground">0,0,0</p>
+                            <p name="regionName">RG_ADDRESS</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="clean" type="action">
+                <p id="Page" m="cleanup"/>
+                <var id="VAR_ADDRESS_LOADED">0</var>
+            </lC>
+            <lC ref="getEntry" type="action">
+                <rC s="ACCOUNT_TH96_GET_INV_ADDRESS" status="0">
+                    <inputs>
+                        <p id="Page.pnlSicil.txtRegNo" m="getText" n="REG_NO"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresTur" m="getSelectedText" n="ADDRESS_TYPE"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtCepNo" m="getText" n="MOBILE"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtEmail1" m="getText" n="EMAIL1"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtEmail2" m="getText" n="EMAIL2"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtEmail3" m="getText" n="EMAIL3"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtAdresPostaKodu" m="getText" n="POSTAL_CODE"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtSemt" m="getText" n="DISTRICT"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtMahalle" m="getText" n="WARD"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtAdres1" m="getText" n="ADDRESS1"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtAdres2" m="getText" n="ADDRESS2"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtAdres3" m="getText" n="ADDRESS3"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresUlke" m="getSelectedText" n="COUNTRY_CODE"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresIl" m="getSelectedText" n="CITY"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresIlce" m="getSelectedText" n="TOWNSHIP"/>
+                    </outputs>
+                </rC>
+                <var id="VAR_POSTA_KODU">
+                    <comp id="Page.pnlSicil.rgnAdres.Page.txtAdresPostaKodu" m="getText"/>
+                </var>
+                <var id="VAR_IL">
+                    <comp id="Page.pnlSicil.rgnAdres.Page.cmbAdresIl" m="getSelectedText"/>
+                </var>
+                <var id="VAR_ILCE">
+                    <comp id="Page.pnlSicil.rgnAdres.Page.cmbAdresIlce" m="getSelectedText"/>
+                </var>
+                <var id="VAR_ADDRESS_LOADED">1</var>
+            </lC>
+            <lC ref="notUpdatedMessage" rule="M_NOT_UPDATED" type="action"/>
+            <lC ref="pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <ref>setBtnStates</ref>
+                <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresTur" m="setEnabled">false</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresUlke" m="setEnabled">false</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtAdres1" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtAdres2" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtMahalle" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtSemt" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtCepNo" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtEmail1" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtEmail2" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtEmail3" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtYabanciIl" m="setReadOnly">true</p>
+                <p id="Page.pnlSicil.rgnAdres.Page.txtAdres3" m="setReadOnly">true</p>
+            </lC>
+            <lC ref="save" type="action">
+                <rC rule="R_ENTRY_UPDATED" s="ACCOUNT_TH96_NEW_MKK_INV_ADDRESS_UPDATE" status="0">
+                    <inputs>
+                        <p id="Page.pnlSicil.txtRegNo" m="getText" n="SICIL_NO"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresIl" m="getSelectedText" n="IL"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.cmbAdresIlce" m="getSelectedText" n="ILCE"/>
+                        <p id="Page.pnlSicil.rgnAdres.Page.txtAdresPostaKodu" m="getText" n="POSTA_KODU"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref rule="!R_ENTRY_UPDATED">notUpdatedMessage</ref>
+                <ref rule="R_ENTRY_UPDATED">clean</ref>
+            </lC>
+            <lC ref="setBtnStates" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">
+                    <rule id="!R_ENTRY_EXIST"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setVisible">
+                    <rule id="R_ENTRY_EXIST"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">
+                    <rule id="R_ENTRY_EXIST"/>
+                </p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>pageLoad</ref>
+            </lC>
+            <lC id="Page.pnlSicil.txtRegNo" n="actionPerformed" type="event">
+                <ref>getEntry</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnGuncelle" n="actionPerformed" type="event">
+                <ref>save</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>clean</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="EXIST">0</var>
+        <var id="VAR_ADDRESS_LOADED">0</var>
+        <var id="VAR_IL"/>
+        <var id="VAR_ILCE"/>
+        <var id="VAR_POSTA_KODU"/>
+    </data>
+    <ruleset>
+        <message id="M_NOT_UPDATED" messageType="INFO" title="Hata" type="OK">Herhangi bir değişiklik yapılmadı</message>
+        <rule id="R_ADDRESS_LOADED" op="EQ" source="var:VAR_ADDRESS_LOADED" target="const:1"/>
+        <rule id="R_ENTRY_EXIST" op="EQ" source="var:EXIST" target="const:true"/>
+        <rule id="R_IL_CHANGED" op="NE" source="var:VAR_IL" target="comp:Page.pnlSicil.rgnAdres.Page.cmbAdresIl" targetMethod="getSelectedText"/>
+        <rule id="R_ILCE_CHANGED" op="NE" source="var:VAR_ILCE" target="comp:Page.pnlSicil.rgnAdres.Page.cmbAdresIlce" targetMethod="getSelectedText"/>
+        <rule id="R_POSTA_KODU_CHANGED" op="NE" source="var:VAR_POSTA_KODU" target="comp:Page.pnlSicil.rgnAdres.Page.txtAdresPostaKodu" targetMethod="getText"/>
+        <rule id="R_REG_NO_EMPTY" op="EQ" source="comp:Page.pnlSicil.txtRegNo" sourceMethod="getText" target="const:"/>
+        <rule id="R_ANY_EMPTY_REG_NO"> R_REG_NO_EMPTY </rule>
+        <rule id="R_ENTRY_UPDATED"> R_POSTA_KODU_CHANGED OR R_ILCE_CHANGED OR R_IL_CHANGED </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

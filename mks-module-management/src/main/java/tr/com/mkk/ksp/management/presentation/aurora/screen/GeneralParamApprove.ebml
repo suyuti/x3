@@ -1,0 +1,298 @@
+<ebml language="tr" pid="GeneralParamApprove.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Genel Parametre Onay/İptal Ekranı</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.RG_MKK_BUTTON_SET">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnGroupParamType">
+                    <style>
+                        <p name="bounds">5,17,1000,50</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroupParamType.rbAppParam">
+                        <style>
+                            <p name="bounds">275,15,210,20</p>
+                            <p name="focusable">true</p>
+                            <p name="selected">true</p>
+                            <p name="text">Uygulama Parametreleri</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroupParamType.rbSystemParam">
+                        <style>
+                            <p name="bounds">535,15,220,20</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Sistem Parametreleri</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnGroupOpType">
+                    <style>
+                        <p name="bounds">5,67,1000,50</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroupOpType.rbOpTypeGR">
+                        <style>
+                            <p name="bounds">175,15,120,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="selected">true</p>
+                            <p name="text">Yeni Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroupOpType.rbOpTypeGN">
+                        <style>
+                            <p name="bounds">410,15,220,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">G&#xfc;ncelleme Giriş</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.btnGroupOpType.rbOpTypeSG">
+                        <style>
+                            <p name="bounds">700,15,140,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Silme Giriş</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.tblParamList">
+                    <style>
+                        <p name="bounds">5,139,1000,525</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="excelImportable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="CHECK" importable="false" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="25">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="PARAM_TYPE" importable="false" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Parametre T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="99">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OP_STAT" importable="false" menuVisible="true" order="2" searchFilter="false" sortState="0" title="İşlem T&#xfc;r&#xfc;" type="COMBO_ADAPTER" visible="true" width="75">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KEY_CODE" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Anahtar" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="readOnly">true</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KEY_VALUE" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Değer" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="readOnly">true</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KEY_DESC" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="A&#xe7;ıklama" type="TEXT_ADAPTER" visible="true" width="200">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="readOnly">true</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="OBJID" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="" type="TEXT_ADAPTER" visible="false" width="75">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="UPDATE_REASON" importable="false" menuVisible="true" order="7" searchFilter="false" sortState="0" title="G&#xfc;ncelleme Nedeni" type="TEXT_ADAPTER" visible="true" width="155">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="font">Tahoma,11,0,0,0</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.StringUtils">
+                    <style>
+                        <p name="bounds">955,120,30,30</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="onApproveButtonClick" type="action">
+                <ref rule="IS_APP_PARAM_SELECTED">approveWithMessage</ref>
+                <ref rule="!IS_APP_PARAM_SELECTED">approve</ref>
+            </lC>
+            <lC ref="approve" type="action">
+                <rC s="MKK_COMMON_APPROVE_GENERAL_PARAM" status="0">
+                    <inputs>
+                        <p id="Page.tblParamList" m="getName" n="ENTRY_LIST"/>
+                        <var id="VAR_PARAM_TYPE" n="PARAM_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>getEntryList</ref>
+            </lC>
+            <lC ref="approveWithMessage" type="action">
+                <rC s="MKK_COMMON_GET_GENERAL_PARAM_WARNING_MSG" status="0">
+                    <inputs>
+                        <p id="Page.tblParamList" m="getName" n="ENTRY_LIST"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_APPROVE_MSG" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+                <ref rule="APPROVE_WARNING">approve</ref>
+            </lC>
+            <lC ref="cancel" type="action">
+                <rC s="MKK_COMMON_CANCEL_GENERAL_PARAM" status="0">
+                    <inputs>
+                        <p id="Page.tblParamList" m="getName" n="ENTRY_LIST"/>
+                        <var id="VAR_PARAM_TYPE" n="PARAM_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>getEntryList</ref>
+            </lC>
+            <lC ref="getEntryList" type="action">
+                <var id="VAR_PARAM_TYPE" rule="IS_APP_PARAM_SELECTED">U</var>
+                <var id="VAR_PARAM_TYPE" rule="!IS_APP_PARAM_SELECTED">S</var>
+                <var id="VAR_OP_TYPE" rule="IS_OP_TYPE_NEW_SELECTED">GR</var>
+                <var id="VAR_OP_TYPE" rule="IS_OP_TYPE_UPDATE_SELECTED">GN</var>
+                <var id="VAR_OP_TYPE" rule="IS_OP_TYPE_DELETE_SELECTED">SG</var>
+                <rC s="MKK_COMMON_LOAD_GENERAL_PARAM_ENTRIES" status="0">
+                    <inputs>
+                        <var id="VAR_PARAM_TYPE" n="PARAM_TYPE"/>
+                        <var id="VAR_OP_TYPE" n="OP_STAT"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.tblParamList" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="loadPage" type="action">
+                <ref>getEntryList</ref>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnOnay" m="setVisible">true</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnGuncelle" m="setVisible">false</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnSil" m="setVisible">false</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnRed" m="setVisible">true</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnIptal" m="setVisible">false</p>
+                <p id="Page.RG_MKK_BUTTON_SET.Page.btnTemizle" m="setVisible">false</p>
+            </lC>
+            <lC ref="cancelWithMessage" type="action">
+                <rC s="MKK_COMMON_GET_GENERAL_PARAM_WARNING_MSG" status="0">
+                    <inputs>
+                        <p id="Page.tblParamList" m="getName" n="ENTRY_LIST"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_APPROVE_MSG" n="MESSAGE"/>
+                    </outputs>
+                </rC>
+                <ref rule="APPROVE_WARNING">cancel</ref>
+            </lC>
+            <lC ref="onCancelButtonClick" type="action">
+                <ref rule="IS_APP_PARAM_SELECTED">cancelWithMessage</ref>
+                <ref rule="!IS_APP_PARAM_SELECTED">cancel</ref>
+            </lC>
+            <lC id="Page.btnGroupParamType.rbAppParam" n="actionPerformed" type="event">
+                <ref>getEntryList</ref>
+            </lC>
+            <lC id="Page.btnGroupParamType.rbSystemParam" n="actionPerformed" type="event">
+                <ref>getEntryList</ref>
+            </lC>
+            <lC id="Page.btnGroupOpType.rbOpTypeGR" n="actionPerformed" type="event">
+                <ref>getEntryList</ref>
+            </lC>
+            <lC id="Page.btnGroupOpType.rbOpTypeGN" n="actionPerformed" type="event">
+                <ref>getEntryList</ref>
+            </lC>
+            <lC id="Page.btnGroupOpType.rbOpTypeSG" n="actionPerformed" type="event">
+                <ref>getEntryList</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>loadPage</ref>
+            </lC>
+            <lC id="Page.RG_MKK_BUTTON_SET.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>onApproveButtonClick</ref>
+            </lC>
+            <lC id="Page.RG_MKK_BUTTON_SET.Page.btnRed" n="actionPerformed" type="event">
+                <ref>onCancelButtonClick</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="VAR_APPROVE_MSG"/>
+        <var id="VAR_APPROVE_MSG_POST_FIX"> parametresinde işlem yaptınız. Devam etmek istiyor musunuz?</var>
+        <var id="VAR_GP_KEY"/>
+        <var id="VAR_OP_TYPE"/>
+        <var id="VAR_PARAM_TYPE"/>
+        <d id="Page.tblParamList">
+            <d id="PARAM_TYPE">
+                <data n="U">Uygulama</data>
+                <data n="S">Sistem</data>
+            </d>
+        </d>
+        <d id="Page.tblParamList">
+            <d id="OP_STAT">
+                <data n="GR">Yeni</data>
+                <data n="GN">G&#xfc;ncelleme</data>
+                <data n="SG">Silme</data>
+            </d>
+        </d>
+    </data>
+    <ruleset>
+        <message id="APPROVE_WARNING" messageType="WARNING" title="Uyarı Mesajı" type="YES_NO">
+            <var id="VAR_APPROVE_MSG"/>
+        </message>
+        <rule id="IS_APP_PARAM_SELECTED" op="EQ" source="comp:Page.btnGroupParamType.rbAppParam" sourceMethod="isSelected" target="const:true"/>
+        <rule id="IS_OP_TYPE_DELETE_SELECTED" op="EQ" source="comp:Page.btnGroupOpType.rbOpTypeSG" sourceMethod="isSelected" target="const:true"/>
+        <rule id="IS_OP_TYPE_NEW_SELECTED" op="EQ" source="comp:Page.btnGroupOpType.rbOpTypeGR" sourceMethod="isSelected" target="const:true"/>
+        <rule id="IS_OP_TYPE_UPDATE_SELECTED" op="EQ" source="comp:Page.btnGroupOpType.rbOpTypeGN" sourceMethod="isSelected" target="const:true"/>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

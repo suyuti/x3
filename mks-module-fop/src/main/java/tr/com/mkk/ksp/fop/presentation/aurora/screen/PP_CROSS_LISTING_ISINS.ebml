@@ -1,0 +1,92 @@
+<ebml v="@VERSION@" pid="PP_CROSS_LISTING_ISINS.ebml" size="450x500" type="1" techVersion="3.0.0" language="tr">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="background">224,224,224</p>
+                    <p name="pageSize">450,500</p>
+                    <p name="title">&#xdc;ye Sorgulama </p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.DefaultButton">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">305,80,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">SORGULA</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.DefaultTable">
+                    <style>
+                        <p name="bounds">5,120,427,334</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="editable">false</p>
+                        <p name="focusable">true</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="tabOrder">0</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column background="255,255,255" id="OID" width="75" editable="true" menuVisible="true" visible="false" order="0" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="OID">
+                                    <style>
+                                        <p name="bounds">0,0,110,25</p>
+                                        <p name="foreground">183,0,0</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN" width="150" editable="true" menuVisible="true" visible="true" order="1" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column background="255,255,255" id="ISIN_DESC" width="225" editable="true" menuVisible="true" visible="true" order="2" alignment="0" foreground="0,0,0" type="TEXT_ADAPTER" title="ISIN A&#xe7;ıklama">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIsin">
+                    <style>
+                        <p name="bounds">10,25,58,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">ISIN</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtIsin">
+                    <style>
+                        <p name="bounds">110,25,165,25</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="limit">0</p>
+                        <p name="tabOrder">0</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnClear">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">185,80,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="tabOrder">0</p>
+                        <p name="text">TEMİZLE</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC type="action" ref="Page.btnClear_actionPerformed">
+                <p m="setText" id="Page.txtIsin"/>
+                <p m="clear" id="Page.DefaultTable"/>
+            </lC>
+            <lC type="event" n="actionPerformed" id="Page.btnClear">
+                <ref>Page.btnClear_actionPerformed</ref>
+            </lC>
+        </events>
+    </interface>
+    <data/>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+</ebml>

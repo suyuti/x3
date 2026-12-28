@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration status="info">
+
+
+	<!-- mail server configuration -->
+	<properties>
+		<property name="receipients">sug@mkk.com.tr</property>
+		<property name="from">@TEMPLATE_COMMON_VAR.LOG4J_FROM_EMAIL@</property>
+		<property name="smtpHost">bvmsmtp.mkk.com.tr</property>
+		<property name="smtpPort">25</property>
+		<property name="smtpProtocol">smtp</property>
+		<property name="smtpUser">svc.mkklogger</property>
+		<property name="smtpPassword">Mail+Relay14.</property>
+		<property name="subject">MKS Logger Bildirim: @TEMPLATE_COMMON_VAR.MKS_DOMAIN@ - @TEMPLATE_INSTANCE_VAR.INSTANCE@</property>
+	</properties>
+
+	<Appenders>
+		<Console name="console" target="SYSTEM_OUT">
+			<PatternLayout>
+				<pattern>
+					[%d{dd.MM.yyyy HH:mm:ss}] [%-5p] %m%n
+				</pattern>
+			</PatternLayout>
+
+		</Console>
+
+		<RollingRandomAccessFile name="defaultAppender"
+			fileName="@TEMPLATE_COMMON_VAR.MKKLOGGER_BUSINESS_LOG_FILE_DIR@/@TEMPLATE_INSTANCE_VAR.INSTANCE@/default/business.out"
+			filePattern="@TEMPLATE_COMMON_VAR.MKKLOGGER_BUSINESS_LOG_FILE_DIR@/@TEMPLATE_INSTANCE_VAR.INSTANCE@/default/$${date:yyyyMMdd}/business.%d{yyyyMMdd}.out.%i.gz">
+			<PatternLayout
+				pattern="[%d]  [%-5p]  [%t]  [%c]  [%X{AD.requestGUID}]  %m%n" />
+			<Policies>
+				<TimeBasedTriggeringPolicy />
+				<SizeBasedTriggeringPolicy size="200 MB" />
+			</Policies>
+			<DefaultRolloverStrategy max="@TEMPLATE_COMMON_VAR.LOG4J_MAX_BACKUP_INDEX@" />
+		</RollingRandomAccessFile>
+		
+
+		<Gelf name="gelf" host="@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_HOST@" port="@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_PORT@"
+			version="1.1" extractStackTrace="true" filterStackTrace="false"
+			mdcProfiling="true" includeFullMdc="true" maximumMessageSize="8192" facility="MKS"
+			originHost="@TEMPLATE_COMMON_VAR.LOG4J_GRAYLOG_ORIGIN_HOST@" >
+			<Field name="timestamp" pattern="%d{yyyy-MM-dd HH:mm:ss,SSS}" type="date" />
+			<Field name="level" pattern="%level" />
+			<Field name="className" pattern="%replace{%replace{%msg}{\][\s\S]*}{}}{\[}{}" />
+			<Field name="server" pattern="%host" />
+
+			<!-- This is a static field -->
+			
+			<Field name = "environment" literal="@TEMPLATE_COMMON_VAR.MKS_DOMAIN@"/>
+			<Field name = "application" literal="MKS3"/>
+			<Field name = "instanceName" literal="@TEMPLATE_INSTANCE_VAR.INSTANCE@"/>
+			
+
+			<!-- This is a field using MDC -->
+			<!--
+			<Field name="mdcField2" mdc="mdcField2" />
+			<DynamicMdcFields regex="mdc.*" />
+			<DynamicMdcFields regex="(mdc|MDC)fields" />
+			-->
+		</Gelf>
+
+
+
+
+		<SMTP name="mailer" subject="${subject}" to="${receipients}" from="${from}"
+			smtpHost="${smtpHost}" smtpPort="${smtpPort}" smtpProtocol="${smtpProtocol}"
+			smtpUsername="${smtpUser}" smtpPassword="${smtpPassword}" smtpDebug="false">
+		</SMTP>
+
+	</Appenders>
+
+	<Loggers>
+		<Root level="info" additivity="false">
+			<AppenderRef ref="defaultAppender" level="error" />
+			<AppenderRef ref="mailer" level="fatal" />
+			<AppenderRef ref="gelf" />
+		</Root>
+	</Loggers>
+
+</Configuration>

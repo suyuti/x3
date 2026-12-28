@@ -1,0 +1,280 @@
+<ebml language="tr" pid="EM44.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">EM44 EMKT Sistemine G&#xf6;nderilen Mesajların Sorgulanması</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSComboBox" id="Page.cbmIslemTuru">
+                    <style>
+                        <p name="background">255,255,255</p>
+                        <p name="bounds">185,35,140,25</p>
+                        <p name="directNavigation">false</p>
+                        <p name="focusable">true</p>
+                        <p name="reverseNavigation">false</p>
+                        <p name="searchKeyDelay">700</p>
+                        <p name="useCommonSeparator">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblIslemTuru">
+                    <style>
+                        <p name="bounds">55,40,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">İşlem T&#xfc;r&#xfc;</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtGrupNumarasi">
+                    <style>
+                        <p name="bounds">185,135,140,25</p>
+                        <p name="comment">L&#xfc;tfen Grup Numarası Giriniz</p>
+                        <p name="contentType">Numeric</p>
+                        <p name="limit">10</p>
+                        <p name="mustEnter">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblGrupNumarası">
+                    <style>
+                        <p name="bounds">50,135,110,20</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Grup Numarası</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.btnSorgula">
+                    <style>
+                        <p name="bounds">5,5,1000,80</p>
+                        <p name="title">Mesaj Durumu Sorgulama</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSorgula.btnSorgula">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">325,30,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Sorgula</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.pnlGoruntule">
+                    <style>
+                        <p name="bounds">5,90,1000,80</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="title">Sorgulanan Mesajların G&#xf6;r&#xfc;nt&#xfc;lenmesi</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlGoruntule.btnListele">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">325,35,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="text">Listele</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlMesajDurumu">
+                    <style>
+                        <p name="bounds">5,175,1000,495</p>
+                        <p name="title">Mesaj Durumu</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlMesajDurumu.table">
+                        <style>
+                            <p name="bounds">10,20,980,460</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">true</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GRUP_NUMARASI" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Grup Numarası" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="TARIH" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Tarih" type="DATE_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SORGU_NUMARASI" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Sorgu Numarası" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISLEM_TURU" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="İşlem T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ISLEM_DURUMU" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="İşlem Durumu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SATIS_TURU" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Satış T&#xfc;r&#xfc;" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GODEREN_SUBE" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="G&#xf6;nderen Şube" type="TEXT_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ALAN_KATILIMCI" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Alan Katılımcı" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ALAN_SUBE" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Alan Şube" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="KIYMET_KODU" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="Kıymet Kodu" type="TEXT_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MIKTAR" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="Miktar" type="CURRENCY_ADAPTER" visible="true" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">26,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="GERCEKLESMIS_MIKTAR" importable="true" menuVisible="true" order="11" searchFilter="false" sortState="0" title="Ger&#xe7;ekleşmiş Miktar" type="CURRENCY_ADAPTER" visible="true" width="100">
+                                        <style>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="buttonVisible">false</p>
+                                            <p name="decimalSeparator">.</p>
+                                            <p name="pattern">26,3</p>
+                                            <p name="text">0.000</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="ISLEM_TURU_SORGULA" type="action">
+                <rC s="EMK44_EMKT_MESSAGE_QUERY" status="0">
+                    <inputs>
+                        <var id="VAR_SORGU" n="PROCESS_TYPE"/>
+                        <p id="Page.cbmIslemTuru" m="getSelectedText" n="ISLEM_TURU"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+            </lC>
+            <lC ref="MESAJ_GORUNTELEME" type="action">
+                <rC s="EMK44_EMKT_MESSAGE_QUERY" status="0">
+                    <inputs>
+                        <p id="Page.txtGrupNumarasi" m="getText" n="GRUP_NUMARASI"/>
+                        <var id="VAR_LIST" n="PROCESS_TYPE"/>
+                        <var id="$organization" n="SENDER_MEMBER"/>
+                        <var id="$username" n="SENDER"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlMesajDurumu.table" m="getName" n="LIST"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.rgnButtons.Page.btnEkle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnRed" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.btnSorgula.btnSorgula" n="actionPerformed" type="event">
+                <ref>ISLEM_TURU_SORGULA</ref>
+            </lC>
+            <lC id="Page.pnlGoruntule.btnListele" n="actionPerformed" type="event">
+                <ref>MESAJ_GORUNTELEME</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="ACCOUNT"/>
+        <var id="GONDERIM_ALIM"/>
+        <var id="HESAPTA_BAKIYE_VAR"/>
+        <var id="MEMBER_CODE"/>
+        <var id="SUB_ACCOUNT"/>
+        <var id="VAR_ACIKLAMA"/>
+        <var id="VAR_ADET"/>
+        <var id="VAR_ALAN_HESAP"/>
+        <var id="VAR_ALAN_UYE"/>
+        <var id="VAR_ALIS_MALIYETI"/>
+        <var id="VAR_ALIS_TARIHI"/>
+        <var id="VAR_EK_TANIM"/>
+        <var id="VAR_EMKT_DEPO"/>
+        <var id="VAR_EMKT_HESAP"/>
+        <var id="VAR_EMKT_SUBE"/>
+        <var id="VAR_EMKT_UYE"/>
+        <var id="VAR_FOP_ORDER_OID"/>
+        <var id="VAR_GONDEREN_HESAP"/>
+        <var id="VAR_GONDEREN_UYE"/>
+        <var id="VAR_ISIN"/>
+        <var id="VAR_ISLEM_REF"/>
+        <var id="VAR_KUSURAT_FARK_KABUL"/>
+        <var id="VAR_PARA_BIRIMI"/>
+        <var id="VAR_SVE14"/>
+        <var id="VAR_TUTAR"/>
+        <var id="VAR_VALOR_TARIHI"/>
+        <var id="VAR_VERGI_NO"/>
+        <var id="VAR_VERGI_ORANI"/>
+        <var id="VAR_YATIRIMCI_REF"/>
+        <var id="VAR_SORGU">SORGU</var>
+        <var id="VAR_LIST">LIST</var>
+        <d id="Page.cbmIslemTuru">
+            <data n="D02">D02</data>
+            <data n="D06">D06</data>
+        </d>
+    </data>
+    <ruleset>
+        <message id="HESAPTA_BAKIYE_YOK_MESAJ" messageType="INFO" title="HESAPTA BAKIYE YOK" type="OK">Se&#xe7;ilen hesaba ait bakiye bilgisi bulunmamaktadır.</message>
+        <rule id="ALIM_ISLEMI" op="EQ" source="var:GONDERIM_ALIM" target="const:B"/>
+        <rule id="GONDERIM_ALIM_BOS" op="ISEMPTY" source="var:GONDERIM_ALIM"/>
+        <rule id="GONDERIM_ISLEMI" op="EQ" source="var:GONDERIM_ALIM" target="const:S"/>
+        <rule id="HESAPTA_BAKIYE_VAR" op="EQ" source="var:HESAPTA_BAKIYE_VAR" target="const:Y"/>
+        <rule id="HESAPTA_BAKIYE_VAR_MI_KONTROL"> ! HESAPTA_BAKIYE_VAR AND HESAPTA_BAKIYE_YOK_MESAJ </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

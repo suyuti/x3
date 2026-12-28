@@ -1,0 +1,617 @@
+<ebml language="tr" pid="TH22.ebml" size="1024x768" techVersion="3.0.0" type="0" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="Page">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="background">224,224,224</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">1024,768</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">TH22 Vergi Kimlik No Onay / İptal</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRegion" id="Page.rgnButtons">
+                    <style>
+                        <p name="bounds">5,675,1000,40</p>
+                        <p name="closable">true</p>
+                        <p name="foreground">0,0,0</p>
+                        <p name="regionName">RG_MKK_BUTTONSET</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeKodu">
+                    <style>
+                        <p name="bounds">20,20,78,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Kodu</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblHspNo">
+                    <style>
+                        <p name="bounds">20,100,68,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Hesap No</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppHspNo">
+                    <style>
+                        <p name="bounds">90,100,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYE_HESAP_NEW</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppHspNo.Page.UYE_KODU$Page.ppHspNo~Page.ppHspNo.Page.HESAP_NO$Page.txtUyeAdi~Page.ppHspNo.Page.txtUyeAdi$</p>
+                        <p name="outputs">Page.ppHspNo.Page.DefaultTable.MBR_ID~Page.ppUyeKodu$Page.ppHspNo.Page.DefaultTable.ACC_NO~Page.ppHspNo$Page.ppHspNo.Page.DefaultTable.TITLE~Page.txtUyeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSHandleButtonField" id="Page.ppUyeKodu">
+                    <style>
+                        <p name="bounds">90,20,130,25</p>
+                        <p name="buttonVisible">true</p>
+                        <p name="closable">true</p>
+                        <p name="dontBindWithButton">false</p>
+                        <p name="letterCase">UpperCase</p>
+                        <p name="minCharCount">0</p>
+                        <p name="popup">PP_UYELER</p>
+                        <p name="inputs">Page.ppUyeKodu~Page.ppUyeKodu.Page.txtMemberId$</p>
+                        <p name="outputs">Page.ppUyeKodu.Page.DefaultTable.MEMBER_ID~Page.ppUyeKodu$Page.ppUyeKodu.Page.DefaultTable.MEMBER_TITLE~Page.txtUyeAdi$</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtUyeAdi">
+                    <style>
+                        <p name="bounds">90,60,288,25</p>
+                        <p name="readOnly">true</p>
+                        <p name="useTrimmed">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.pnlKmlk">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,140,1000,476</p>
+                        <p name="title"> Kimlik Bilgileri </p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="Page.pnlKmlk.tblKmlk">
+                        <style>
+                            <p name="bounds">4,40,980,422</p>
+                            <p name="contextMenuEnable">true</p>
+                            <p name="csvExportSeparator">,</p>
+                            <p name="deletable">false</p>
+                            <p name="excelImportable">false</p>
+                            <p name="focusable">true</p>
+                            <p name="highlightSelectedRow">true</p>
+                            <p name="insertable">false</p>
+                            <p name="maxRowCount">0</p>
+                            <p name="multiSelectionEnabled">false</p>
+                            <p name="pageSize">0</p>
+                            <p name="reorderingAllowed">false</p>
+                            <p name="rowHeaderVisible">false</p>
+                            <p name="selectAllAllowed">false</p>
+                            <p name="sendColumnWise">true</p>
+                            <p name="adapterInfo">
+                                <columns>
+                                    <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="ONAY_IPTAL" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="" type="CHECKBOX_ADAPTER" visible="true" width="23">
+                                        <style>
+                                            <p name="background">255,255,255</p>
+                                            <p name="bounds">0,0,110,20</p>
+                                            <p name="focusable">true</p>
+                                            <p name="font">Dialog,12,0,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="HESAP_NO" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Hesap No" type="TEXT_ADAPTER" visible="true" width="59">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="VERGI_KIMLIK_NO" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Vergi No" type="TEXT_ADAPTER" visible="true" width="66">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="ADI" importable="true" menuVisible="true" order="3" searchFilter="false" sortState="0" title="Adı / &#xdc;nvanı" type="TEXT_ADAPTER" visible="true" width="146">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="SOYADI" importable="true" menuVisible="true" order="4" searchFilter="false" sortState="0" title="Soyadı " type="TEXT_ADAPTER" visible="true" width="103">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="DOGUM_TARIHI" importable="true" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Doğum Tarihi" type="DATE_ADAPTER" visible="true" width="150">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MALIYE_ADI" importable="true" menuVisible="true" order="6" searchFilter="false" sortState="0" title="Adı / &#xdc;nvanı" type="TEXT_ADAPTER" visible="true" width="155">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MALIYE_SOYADI" importable="true" menuVisible="true" order="7" searchFilter="false" sortState="0" title="Soyadı " type="TEXT_ADAPTER" visible="true" width="105">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MALIYE_DOGUM_TARIHI" importable="true" menuVisible="true" order="8" searchFilter="false" sortState="0" title="Doğum Tarihi" type="DATE_ADAPTER" visible="true" width="150">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="OID" importable="true" menuVisible="true" order="9" searchFilter="false" sortState="0" title="OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                    <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="MALIYE_OID" importable="true" menuVisible="true" order="10" searchFilter="false" sortState="0" title="OID" type="TEXT_ADAPTER" visible="false" width="75">
+                                        <style>
+                                            <p name="bounds">0,0,110,25</p>
+                                            <p name="foreground">183,0,0</p>
+                                            <p name="useTrimmed">false</p>
+                                        </style>
+                                    </column>
+                                </columns>
+                            </p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKmlk.ekranBilgileri">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">548,20,354,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,13,0,0,0</p>
+                            <p name="text">M a l i y e   B i l g i l e r i</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.pnlKmlk.maliyeBilgileri">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">150,20,339,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,13,0,0,0</p>
+                            <p name="text">E k r a n   B i l g i l e r i</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.btnSorgula">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">270,100,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Sorgula</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSLabel" id="Page.lblUyeAd">
+                    <style>
+                        <p name="bounds">20,60,70,25</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">&#xdc;ye Adı</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.txtRuleMKK">
+                    <style>
+                        <p name="bounds">307,23,55,20</p>
+                        <p name="text">false</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.Kaydet">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">220,635,110,25</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Dialog,12,0,0,0</p>
+                        <p name="text">Kaydet</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSStringUtility" id="Page.StringUtility">
+                    <style>
+                        <p name="bounds">345,635,45,25</p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPanel" id="Page.panelPages">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">5,631,1000,35</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.panelPages.btnNext">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">860,5,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Sonraki &gt;&gt;</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButton" id="Page.panelPages.btnPrev">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">645,5,110,25</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">&lt;&lt; &#xd6;nceki</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="Page.panelPages.txtPageIndex">
+                        <style>
+                            <p name="bounds">772,5,70,25</p>
+                            <p name="editable">false</p>
+                            <p name="horizontalAlignment">0</p>
+                            <p name="useTrimmed">false</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.utility.JCSMath" id="Page.panelPages.MathUtil">
+                        <style>
+                            <p name="bounds">390,5,55,25</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSFilePicker" id="Page.panelPages.dosyaAdi">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">50,4,150,25</p>
+                            <p name="createFolders">false</p>
+                            <p name="dialogType">0</p>
+                            <p name="fileSelectionMode">2</p>
+                            <p name="fileSizeLimit">0</p>
+                            <p name="focusable">true</p>
+                            <p name="saveOverride">false</p>
+                            <p name="selected">C:\TH22_1.CSV</p>
+                        </style>
+                    </bean>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSButtonGroup" id="Page.grpRadio">
+                    <style>
+                        <p name="background">224,224,224</p>
+                        <p name="bounds">500,12,265,95</p>
+                        <p name="title">İşlem Tipi</p>
+                    </style>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.grpRadio.rb22">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">56,24,110,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="selected">true</p>
+                            <p name="text">Hatalı (Red)</p>
+                        </style>
+                    </bean>
+                    <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSRadioButton" id="Page.grpRadio.rb23">
+                        <style>
+                            <p name="background">224,224,224</p>
+                            <p name="bounds">55,59,145,20</p>
+                            <p name="focusable">true</p>
+                            <p name="font">Dialog,12,0,0,0</p>
+                            <p name="text">Onaylı (Sorulacak)</p>
+                        </style>
+                    </bean>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="cancelTaxNo" type="action">
+                <rC s="ACCOUNT_CANCEL_TAXNO" status="0">
+                    <inputs>
+                        <p id="Page.ppUyeKodu" m="getText" n="MEMBER_ID"/>
+                        <p id="Page.pnlKmlk.tblKmlk" m="getName" n="TABLE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>GET_INVESTORS</ref>
+            </lC>
+            <lC ref="exportDoneMessage" rule="M_EXPORT_DONE" type="action"/>
+            <lC ref="GET_INVESTORS" type="action">
+                <rC s="MKK_TM38_GET_TEMP_INVESTORS_AND_MALIYE" status="0">
+                    <inputs>
+                        <p id="Page.ppUyeKodu" m="getText" n="MEMBER_ID"/>
+                        <p id="Page.ppHspNo" m="getText" n="ACC_NO"/>
+                        <p id="Page.panelPages.txtPageIndex" m="getText" n="PAGE_INDEX"/>
+                        <var id="VAR_OP_TYPE" n="OP_TYPE"/>
+                    </inputs>
+                    <outputs>
+                        <p id="Page.pnlKmlk.tblKmlk" m="getName" n="TABLE"/>
+                        <var id="VAR_HAS_NEXT_PAGE" n="HAS_NEXT_PAGE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="nextPage" type="action">
+                <var id="VAR_PAGE_INDEX">
+                    <comp id="Page.panelPages.MathUtil" m="add">
+                        <var id="VAR_PAGE_INDEX"/>
+                        <value>1</value>
+                    </comp>
+                </var>
+                <p id="Page.panelPages.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>GET_INVESTORS</ref>
+                <ref>organizePageIndexPanel</ref>
+                <var id="VAR_FILE_PATTERN">
+                    <comp id="Page.StringUtility" m="concat">
+                        <comp id="Page.panelPages.dosyaAdi" m="getDirectory"/>
+                        <value>\TH22_</value>
+                    </comp>
+                </var>
+                <var id="VAR_SELECTED_FILE_NAME">
+                    <comp id="Page.StringUtility" m="concat">
+                        <var id="VAR_FILE_PATTERN"/>
+                        <comp id="Page.panelPages.txtPageIndex" m="getText"/>
+                    </comp>
+                </var>
+                <var id="VAR_SELECTED_FILE">
+                    <comp id="Page.StringUtility" m="concat">
+                        <var id="VAR_SELECTED_FILE_NAME"/>
+                        <value>.CSV</value>
+                    </comp>
+                </var>
+                <p id="Page.panelPages.dosyaAdi" m="setSelected">
+                    <var id="VAR_SELECTED_FILE"/>
+                </p>
+            </lC>
+            <lC ref="ONAYLA_YETKI_KONTROL" type="action">
+                <rC s="MKK_YT14_HAS_PRIVILAGE" status="0">
+                    <inputs>
+                        <var id="$username" n="USER_CODE"/>
+                        <var id="$organization" n="MBR_ID"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_0"/>
+                        <var id="VAR_PURPOSE_ONAYLA" n="PURPOSE_0"/>
+                        <var id="VAR_MSG_TYPE" n="MSG_TYPE_1"/>
+                        <var id="VAR_PURPOSE_IPTAL" n="PURPOSE_1"/>
+                    </inputs>
+                    <outputs>
+                        <var id="VAR_ONAYLA_YETKI" n="HAS_PRIVILAGE_0"/>
+                        <var id="VAR_IPTAL_YETKI" n="HAS_PRIVILAGE_1"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC ref="OpType22Selected" type="action">
+                <var id="VAR_OP_TYPE">TH22</var>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">
+                    <rule id="R_ONAYLA_YETKI_VAR"/>
+                </p>
+                <p id="Page.pnlKmlk.tblKmlk" m="cleanup"/>
+                <ref>GET_INVESTORS</ref>
+            </lC>
+            <lC ref="OpType23Selected" type="action">
+                <var id="VAR_OP_TYPE">TH23</var>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">
+                    <rule id="R_IPTAL_YETKI_VAR"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">
+                    <rule id="!R__DISABLE_TH23_ONAY_BTN"/>
+                </p>
+                <p id="Page.pnlKmlk" m="cleanup"/>
+                <ref>GET_INVESTORS</ref>
+            </lC>
+            <lC ref="organizePageIndexPanel" type="action">
+                <p id="Page.panelPages.btnNext" m="setEnabled">
+                    <rule id="R_HAS_NEXT_PAGE"/>
+                </p>
+                <p id="Page.panelPages.btnPrev" m="setEnabled">
+                    <rule id="R_HAS_PREV_PAGE"/>
+                </p>
+            </lC>
+            <lC ref="Page.btnSorgula_actionPerformed" type="action">
+                <ref>GET_INVESTORS</ref>
+                <ref>organizePageIndexPanel</ref>
+            </lC>
+            <lC ref="Page.ppHspNo_onShowPopup" type="action">
+                <p id="Page.ppHspNo.Page.UYE_KODU" m="setReadOnly">
+                    <rule id="!R_MKK"/>
+                </p>
+            </lC>
+            <lC ref="Page.rgnButtons.Page.btnOnay_actionPerformed" type="action">
+                <rC s="MKK_TM38_CONFIRM_TAXNO" status="0">
+                    <inputs>
+                        <p id="Page.pnlKmlk.tblKmlk" m="getName" n="TABLE"/>
+                        <p id="Page.ppUyeKodu" m="getText" n="MEMBER_ID"/>
+                        <var id="VAR_OP_TYPE" n="OP_TYPE"/>
+                    </inputs>
+                    <outputs/>
+                </rC>
+                <ref>GET_INVESTORS</ref>
+            </lC>
+            <lC ref="Page_pageLoad" type="action">
+                <p id="Page.ppUyeKodu" m="setText">
+                    <var id="$organization"/>
+                </p>
+                <p id="Page.txtUyeAdi" m="setText">
+                    <var id="$organizationTitle"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="setReadOnly">
+                    <rule id="!R_MKK"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnEkle" m="setVisible">false</p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setVisible">true</p>
+                <ref>ONAYLA_YETKI_KONTROL</ref>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setEnabled">
+                    <rule id="R_ONAYLA_YETKI_VAR"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnGuncelle" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnSil" m="setEnabled">false</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setEnabled">false</p>
+                <p id="Page.ppHspNo" m="setText" rule="R_PAGE_CALLED">
+                    <var id="PAR_ACC_NO"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="setText" rule="R_PAGE_CALLED">
+                    <var id="PAR_MBR_ID"/>
+                </p>
+                <p id="Page.ppUyeKodu" m="executeQuery" rule="R_PAGE_CALLED"/>
+                <p id="Page.grpRadio.rb22" m="setSelected" rule="R_PAGE_CALLED">
+                    <rule id="R_TH22_SELECTED"/>
+                </p>
+                <p id="Page.grpRadio.rb23" m="setSelected" rule="R_PAGE_CALLED">
+                    <rule id="!IS_PAR_OP_TYPE_TH22"/>
+                </p>
+                <ref rule="R_PAGE_CALLED">GET_INVESTORS</ref>
+                <ref>organizePageIndexPanel</ref>
+                <p id="Page.txtRuleMKK" m="setText">
+                    <rule id="R_MKK"/>
+                </p>
+                <p id="Page.rgnButtons.Page.btnOnay" m="setText">Onay</p>
+                <p id="Page.panelPages.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <p id="Page.panelPages.btnNext" m="setEnabled">false</p>
+                <p id="Page.panelPages.btnPrev" m="setEnabled">false</p>
+                <p id="Page.panelPages.dosyaAdi" m="setSelected">C:\TH22_1.CSV</p>
+                <p id="Page.rgnButtons.Page.btnIptal" m="setText">Red</p>
+            </lC>
+            <lC ref="prevPage" type="action">
+                <var id="VAR_PAGE_INDEX">
+                    <comp id="Page.panelPages.MathUtil" m="add">
+                        <var id="VAR_PAGE_INDEX"/>
+                        <value>-1</value>
+                    </comp>
+                </var>
+                <p id="Page.panelPages.txtPageIndex" m="setText">
+                    <var id="VAR_PAGE_INDEX"/>
+                </p>
+                <ref>GET_INVESTORS</ref>
+                <ref>organizePageIndexPanel</ref>
+                <var id="VAR_FILE_PATTERN">
+                    <comp id="Page.StringUtility" m="concat">
+                        <comp id="Page.panelPages.dosyaAdi" m="getDirectory"/>
+                        <value>\TH22_</value>
+                    </comp>
+                </var>
+                <var id="VAR_SELECTED_FILE_NAME">
+                    <comp id="Page.StringUtility" m="concat">
+                        <var id="VAR_FILE_PATTERN"/>
+                        <comp id="Page.panelPages.txtPageIndex" m="getText"/>
+                    </comp>
+                </var>
+                <var id="VAR_SELECTED_FILE">
+                    <comp id="Page.StringUtility" m="concat">
+                        <var id="VAR_SELECTED_FILE_NAME"/>
+                        <value>.CSV</value>
+                    </comp>
+                </var>
+                <p id="Page.panelPages.dosyaAdi" m="setSelected">
+                    <var id="VAR_SELECTED_FILE"/>
+                </p>
+            </lC>
+            <lC ref="setSelectedFile" type="action"/>
+            <lC ref="tableEmptyMessage" rule="M_TABLE_EMPTY" type="action"/>
+            <lC ref="TEMIZLE" type="action">
+                <p id="Page" m="cleanup"/>
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC ref="writeToFile" type="action">
+                <var id="VAR_FILE_PATH">
+                    <comp id="Page.StringUtility" m="concat">
+                        <comp id="Page.panelPages.dosyaAdi" m="getDirectory"/>
+                        <value>\</value>
+                    </comp>
+                </var>
+                <var id="FILE_NAME">
+                    <comp id="Page.StringUtility" m="concat">
+                        <var id="VAR_FILE_PATH"/>
+                        <comp id="Page.panelPages.dosyaAdi" m="getFileName"/>
+                    </comp>
+                </var>
+                <ref rule="R_TBL_EMPTY">tableEmptyMessage</ref>
+                <p id="Page.pnlKmlk.tblKmlk" m="export" rule="!R_TBL_EMPTY">
+                    <comp id="Page.panelPages.dosyaAdi" m="getFileExtension"/>
+                    <var id="FILE_NAME"/>
+                </p>
+                <ref rule="!R_TBL_EMPTY">exportDoneMessage</ref>
+            </lC>
+            <lC id="Page" n="pageLoad" type="event">
+                <ref>Page_pageLoad</ref>
+            </lC>
+            <lC id="Page.ppHspNo" n="onShowPopup" type="event">
+                <ref>Page.ppHspNo_onShowPopup</ref>
+            </lC>
+            <lC id="Page.btnSorgula" n="actionPerformed" type="event">
+                <ref>Page.btnSorgula_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnOnay" n="actionPerformed" type="event">
+                <ref>Page.rgnButtons.Page.btnOnay_actionPerformed</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnTemizle" n="actionPerformed" type="event">
+                <ref>TEMIZLE</ref>
+            </lC>
+            <lC id="Page.panelPages.btnNext" n="actionPerformed" type="event">
+                <ref>nextPage</ref>
+            </lC>
+            <lC id="Page.panelPages.btnPrev" n="actionPerformed" type="event">
+                <ref>prevPage</ref>
+            </lC>
+            <lC id="Page.Kaydet" n="actionPerformed" type="event">
+                <ref>writeToFile</ref>
+            </lC>
+            <lC id="Page.grpRadio.rb22" n="itemStateSelected" type="event">
+                <ref>OpType22Selected</ref>
+            </lC>
+            <lC id="Page.grpRadio.rb23" n="itemStateSelected" type="event">
+                <ref>OpType23Selected</ref>
+            </lC>
+            <lC id="Page.rgnButtons.Page.btnIptal" n="actionPerformed" type="event">
+                <ref>cancelTaxNo</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="FILE_NAME"/>
+        <var id="FILE_TYPE"/>
+        <var id="PAR_ACC_NO"/>
+        <var id="PAR_MBR_ID"/>
+        <var id="PAR_MBR_TITLE"/>
+        <var id="PAR_OP_TYPE"/>
+        <var id="PAR_PAGE_CALL"/>
+        <var id="VAR_ACC_NO"/>
+        <var id="VAR_FILE_PATH">C:\</var>
+        <var id="VAR_FILE_PATTERN"/>
+        <var id="VAR_GRID_SATIR"/>
+        <var id="VAR_HAS_NEXT_PAGE">0</var>
+        <var id="VAR_HSPTIP_NAMA">B</var>
+        <var id="VAR_IPTAL_YETKI"/>
+        <var id="VAR_MBR_ID"/>
+        <var id="VAR_MKK">MKK</var>
+        <var id="VAR_MSG_TYPE">TH</var>
+        <var id="VAR_ONAYLA_YETKI"/>
+        <var id="VAR_OP_TYPE">TH22</var>
+        <var id="VAR_PAGE_INDEX">1</var>
+        <var id="VAR_PURPOSE_IPTAL">CANCEL_TAXNO</var>
+        <var id="VAR_PURPOSE_ONAYLA">CONFIRM_TAXNO</var>
+        <var id="VAR_SELECTED_FILE"/>
+        <var id="VAR_SELECTED_FILE_NAME"/>
+    </data>
+    <ruleset>
+        <message id="M_EXPORT_DONE" messageType="INFO" title="" type="OK">Kayıtlar dosyaya aktarılmıştır</message>
+        <message id="M_TABLE_EMPTY" messageType="ERROR" title="Hata" type="OK">Aktarılacak kayıt yok!</message>
+        <rule id="IS_MKK_USER" op="EQ" source="var:$userType" target="const:1"/>
+        <rule id="R_HAS_NEXT_PAGE" op="EQ" source="var:VAR_HAS_NEXT_PAGE" target="const:1"/>
+        <rule id="R_HAS_PREV_PAGE" op="GT" source="var:VAR_PAGE_INDEX" target="const:1"/>
+        <rule id="R_IPTAL_YETKI_VAR" op="EQ" source="var:VAR_IPTAL_YETKI" target="const:1"/>
+        <rule id="R_MKK" op="EQ" source="comp:Page.ppUyeKodu" sourceMethod="getText" target="var:VAR_MKK"/>
+        <rule id="R_ONAYLA_YETKI_VAR" op="EQ" source="var:VAR_ONAYLA_YETKI" target="const:1"/>
+        <rule id="R_PAGE_CALLED" op="EQ" source="var:PAR_PAGE_CALL" target="const:true"/>
+        <rule id="R_TBL_EMPTY" op="EQ" source="comp:Page.pnlKmlk.tblKmlk" sourceMethod="getActualRowCount" target="const:0"/>
+        <rule id="R_TH22_SELECTED" op="EQ" source="comp:Page.grpRadio.rb22" sourceMethod="isSelected" target="const:1"/>
+        <rule id="SATIR_SECILI" op="NE" source="var:VAR_GRID_SATIR" target="const:-1"/>
+        <rule id="IS_PAR_OP_TYPE_TH22" op="EQ" source="var:PAR_OP_TYPE" target="const:TH22"/>
+        <rule id="R__DISABLE_TH23_ONAY_BTN"> ! IS_MKK_USER OR ! R_ONAYLA_YETKI_VAR </rule>
+    </ruleset>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>

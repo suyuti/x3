@@ -1,0 +1,120 @@
+<ebml language="tr" pid="RG_BATCH_RUN_DETAIL.ebml" size="700x400" techVersion="3.0.0" type="2" v="@VERSION@">
+    <interface>
+        <structure>
+            <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSPage" id="rgRunDetail">
+                <style>
+                    <p name="alwaysOnTop">false</p>
+                    <p name="modal">false</p>
+                    <p name="pageSize">700,400</p>
+                    <p name="popup">true</p>
+                    <p name="resizeable">false</p>
+                    <p name="title">Periyodik işlem Detay Kayıtları</p>
+                </style>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTable" id="rgRunDetail.tblRunDetails">
+                    <style>
+                        <p name="bounds">5,20,680,365</p>
+                        <p name="contextMenuEnable">true</p>
+                        <p name="csvExportSeparator">,</p>
+                        <p name="deletable">false</p>
+                        <p name="editable">false</p>
+                        <p name="excelImportable">true</p>
+                        <p name="focusable">true</p>
+                        <p name="font">Microsoft Sans Serif,12,0,0,0</p>
+                        <p name="highlightSelectedRow">true</p>
+                        <p name="insertable">false</p>
+                        <p name="maxRowCount">0</p>
+                        <p name="multiSelectionEnabled">false</p>
+                        <p name="pageSize">0</p>
+                        <p name="reorderingAllowed">true</p>
+                        <p name="selectAllAllowed">false</p>
+                        <p name="sendColumnWise">true</p>
+                        <p name="adapterInfo">
+                            <columns>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DETAIL" importable="true" menuVisible="true" order="0" searchFilter="false" sortState="0" title="Detay" type="TEXT_ADAPTER" visible="true" width="240">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="STATUS" importable="true" menuVisible="true" order="1" searchFilter="false" sortState="0" title="Durum" type="COMBO_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="background">255,255,255</p>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="directNavigation">false</p>
+                                        <p name="enabled">false</p>
+                                        <p name="focusable">true</p>
+                                        <p name="font">Dialog,12,0,0,0</p>
+                                        <p name="readOnly">true</p>
+                                        <p name="reverseNavigation">false</p>
+                                        <p name="searchKeyDelay">700</p>
+                                        <p name="useCommonSeparator">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="false" foreground="0,0,0" id="INSTANCE" importable="true" menuVisible="true" order="2" searchFilter="false" sortState="0" title="Instance" type="TEXT_ADAPTER" visible="true" width="95">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="readOnly">true</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="DATE" importable="false" menuVisible="true" order="3" searchFilter="false" sortState="0" title="&#xc7;alışma Zamanı" type="DATE_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="readOnly">true</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="TIME" importable="false" menuVisible="true" order="4" searchFilter="false" sortState="0" title="&#xc7;alışma Saati" type="TIME_ADAPTER" visible="true" width="100">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                    </style>
+                                </column>
+                                <column alignment="0" background="255,255,255" editable="true" foreground="0,0,0" id="BATCH_NAME" importable="false" menuVisible="true" order="5" searchFilter="false" sortState="0" title="Periyodik İşlem Adı" type="TEXT_ADAPTER" visible="true" width="400">
+                                    <style>
+                                        <p name="bounds">0,0,110,20</p>
+                                        <p name="useTrimmed">false</p>
+                                    </style>
+                                </column>
+                            </columns>
+                        </p>
+                    </style>
+                </bean>
+                <bean class="tr.com.mkk.aurora.ebml.bean.swing.JCSTextField" id="rgRunDetail.oid">
+                    <style>
+                        <p name="bounds">230,10,110,20</p>
+                        <p name="useTrimmed">false</p>
+                        <p name="visible">false</p>
+                    </style>
+                </bean>
+            </bean>
+        </structure>
+        <events>
+            <lC ref="RUN_DETAIL" type="action">
+                <rC s="MKK_GET_BATCH_RUN_DETAILS" status="0">
+                    <inputs>
+                        <p id="rgRunDetail.oid" m="getText" n="BATCH_RUN_OID"/>
+                    </inputs>
+                    <outputs>
+                        <p id="rgRunDetail.tblRunDetails" m="getName" n="TABLE"/>
+                    </outputs>
+                </rC>
+            </lC>
+            <lC id="rgRunDetail" n="pageLoad" type="event">
+                <ref>RUN_DETAIL</ref>
+            </lC>
+        </events>
+    </interface>
+    <data>
+        <var id="BATCH_RUN_OID"/>
+        <d id="rgRunDetail.tblRunDetails">
+            <d id="STATUS">
+                <data n="2">Tamamlandı</data>
+                <data n="1">&#xc7;alışıyor</data>
+                <data n="0">Hatalı Sonu&#xe7;landı</data>
+            </d>
+        </d>
+    </data>
+    <ruleset/>
+    <methodset/>
+    <fork/>
+    <script/>
+</ebml>
